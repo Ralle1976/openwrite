@@ -1,0 +1,207 @@
+/* Mail merge (`AT-F34`, `AT-U28`): the record navigator rides the find-bar
+   pattern, the source modal and its field list, and the import menu entry. */
+
+.ow-merge-bar {
+  position: static;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: min(960px, 100%);
+  margin: 0 auto 12px;
+  padding: 8px 10px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
+}
+
+/* While a band is open its tools own the top of the canvas: the navigator
+   stands in the flow under them instead of covering them. */
+.ow-canvas-scroll.has-open-band > .ow-merge-bar {
+  position: static;
+  max-width: none;
+  margin: 0 var(--ow-canvas-pad-x) 12px;
+}
+
+.ow-merge-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.ow-merge-fields .ow-btn-compact {
+  font-family: var(--ow-font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+}
+
+/* The steps and the exports have no box of their own on a wide screen: their
+   controls are laid out as the bar's own. */
+.ow-merge-step,
+.ow-merge-export {
+  display: contents;
+}
+
+/* An export that runs blocks both exports by `aria-disabled`, not by `disabled`:
+   the control keeps the focus and looks out of reach the same way. */
+.ow-merge-bar .ow-btn[aria-disabled='true'],
+.ow-merge-bar .ow-btn[aria-disabled='true']:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--ow-paper);
+  border-color: var(--ow-border);
+}
+
+.ow-merge-hint {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--ow-text-muted);
+}
+
+.ow-merge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ow-merge-error {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border: 1px solid var(--ow-danger);
+  border-radius: 4px;
+  background: rgba(185, 28, 28, 0.06);
+  color: var(--ow-danger);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+/* The fields no record fills: named while the navigator stands, on a line of its own. */
+.ow-merge-unknown {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ow-warning);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.ow-merge-source {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ow-border);
+}
+
+.ow-merge-summary {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.ow-merge-fields-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--ow-text-muted);
+}
+
+.ow-merge-field-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-family: var(--ow-font-mono);
+  font-size: 12px;
+}
+
+.ow-merge-field-name {
+  margin-bottom: 2px;
+}
+
+/* Below 900 px the source modal obeys the rule of the overlay surfaces: it
+   never covers more than 70 % of the screen, however long the field list
+   grows — the body scrolls instead. */
+@media (max-width: 900px) {
+  .ow-merge-modal {
+    max-height: 70vh;
+  }
+}
+
+.ow-import {
+  position: relative;
+}
+
+.ow-import-menu {
+  right: auto;
+  left: 0;
+}
+
+@media (max-width: 768px) {
+  /* A phone has no room for a bar over the page: three lines would cover the
+     header of the first page. The navigator stands in the flow above it and
+     keeps its place while a page wider than the phone scrolls sideways. */
+  .ow-merge-bar,
+  .ow-canvas-scroll.has-open-band > .ow-merge-bar {
+    position: sticky;
+    top: auto;
+    right: auto;
+    left: var(--ow-canvas-pad-x);
+    max-width: none;
+    max-height: 40vh;
+    overflow-y: auto;
+    margin: 0 0 12px;
+  }
+
+  /* A phone reads the navigator in three lines: the field list with the close
+     beside it, the steps, the exports. A line that runs out of width wraps
+     inside itself; the close keeps its place. */
+  .ow-merge-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'fields close'
+      'step step'
+      'exports exports';
+  }
+
+  .ow-merge-fields {
+    grid-area: fields;
+    min-width: 0;
+  }
+
+  .ow-merge-step,
+  .ow-merge-export {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ow-merge-step {
+    grid-area: step;
+  }
+
+  .ow-merge-export {
+    grid-area: exports;
+  }
+
+  .ow-merge-export > button:nth-of-type(n + 3) {
+    display: none;
+  }
+
+  .ow-merge-close {
+    grid-area: close;
+  }
+
+  .ow-merge-unknown {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  .ow-merge-bar,
+  .ow-import-menu {
+    display: none !important;
+  }
+}

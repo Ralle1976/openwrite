@@ -1,0 +1,92 @@
+/* Image resize handles */
+/* Proportional corner resize handles + alignment for images */
+.ow-image-figure[data-align='left'] {
+  align-items: flex-start;
+}
+
+.ow-image-figure[data-align='right'] {
+  align-items: flex-end;
+}
+
+.ow-image-block:has(.ow-image-figure[data-align='inline']) {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  margin: 0.35em 0.65em 0.35em 0;
+}
+
+.ow-image-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.ow-image-frame .ow-image-img {
+  width: 100%;
+}
+
+.ow-image-frame.is-resizing {
+  outline: 2px dashed var(--ow-accent);
+  outline-offset: 2px;
+}
+
+.ow-image-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1.5px solid #ffffff;
+  border-radius: 2px;
+  background: var(--ow-accent);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 3;
+}
+
+.ow-image-block:hover .ow-image-handle,
+.ow-image-block.is-selected .ow-image-handle,
+.ow-image-frame.is-resizing .ow-image-handle {
+  opacity: 1;
+}
+
+.ow-image-handle.is-nw {
+  top: -5px;
+  left: -5px;
+  cursor: nwse-resize;
+}
+
+.ow-image-handle.is-ne {
+  top: -5px;
+  right: -5px;
+  cursor: nesw-resize;
+}
+
+.ow-image-handle.is-sw {
+  bottom: -5px;
+  left: -5px;
+  cursor: nesw-resize;
+}
+
+.ow-image-handle.is-se {
+  bottom: -5px;
+  right: -5px;
+  cursor: nwse-resize;
+}
+
+.ow-image-width-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #ffffff;
+  font-family: var(--ow-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+}
+

@@ -1,0 +1,85 @@
+/* Paged print preview */
+/* Paged Print Preview */
+.ow-paged-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  min-width: fit-content;
+  width: 100%;
+  gap: 24px;
+}
+
+.ow-page-card {
+  background: var(--ow-paper);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18mm 20mm;
+}
+
+.ow-page-card.is-a4 {
+  width: 210mm;
+  min-height: 297mm;
+}
+
+.ow-page-card.is-letter {
+  width: 215.9mm;
+  min-height: 279.4mm;
+}
+
+.ow-page-card.is-a5 {
+  width: 148mm;
+  min-height: 210mm;
+}
+
+.ow-page-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ow-text-muted);
+  border-bottom: 1px solid var(--ow-border);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+.ow-page-body {
+  flex: 1;
+}
+
+/* The notes area of a paginated page: each note carries its baked number. */
+.ow-paged-notes {
+  margin-top: 1.5em;
+  border-top: 1px solid var(--ow-border);
+  padding-top: 0.5em;
+  font-size: 0.82em;
+}
+.ow-paged-note {
+  position: relative;
+  padding-left: 1.8em;
+}
+.ow-paged-note::before {
+  content: attr(data-footnote-number);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  font-size: 0.82em;
+  color: var(--ow-text-muted);
+}
+.ow-paged-note p {
+  margin: 0.15em 0;
+}
+
+.ow-page-footer {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ow-text-muted);
+  border-top: 1px solid var(--ow-border);
+  padding-top: 6px;
+  margin-top: 14px;
+}
+

@@ -1,0 +1,100 @@
+/* Typography bar */
+/* Typography bar (font, size, colours, alignment, line spacing) */
+.ow-typography-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.ow-typography-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ow-typography-label {
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* A select takes the width of its widest option: a cap cut off "Standard"
+   and "Default" in the narrow lists. The bar wraps when the row is full. */
+.ow-typography-select {
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+}
+
+.ow-typography-select:disabled {
+  opacity: 0.55;
+}
+
+.ow-color-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.ow-color-field:hover {
+  background: var(--ow-surface-hover);
+}
+
+/* The invisible input keeps the focus, so the field around it has to show it. */
+.ow-color-field:focus-within {
+  outline: 2px solid var(--ow-accent);
+  outline-offset: 1px;
+}
+
+/* The icon with a strip beneath it that shows the colour in use. */
+.ow-color-swatch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-family: var(--ow-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ow-text);
+  pointer-events: none;
+}
+
+.ow-color-swatch-highlight {
+  color: var(--ow-text-muted);
+}
+
+.ow-color-indicator {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ow-border);
+}
+
+.ow-color-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+}
+

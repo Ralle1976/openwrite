@@ -1,0 +1,11 @@
+/* Margin note touch targets at phone width */
+/* Touch targets of the margin notes at phone width */
+@media (max-width: 768px) {
+  .ow-comment-actions .ow-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .ow-comment-composer-actions .ow-btn {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,114 @@
+/* Export menu and floating table bar */
+/* Export menu ---------------------------------------------------------- */
+
+.ow-export {
+  position: relative;
+  display: inline-flex;
+}
+
+.ow-export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 4px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(28, 25, 23, 0.16);
+}
+
+.ow-export-menu[hidden] {
+  display: none;
+}
+
+.ow-export-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ow-export-item:hover {
+  background: var(--ow-chrome-hover);
+}
+
+/* Floating table bar --------------------------------------------------- */
+
+.ow-table-bar {
+  position: fixed;
+  /* The status bar publishes its height; a fixed offset laid the bar over
+     the word count on a phone, where the status bar wraps. */
+  bottom: calc(var(--ow-statusbar-h, 30px) + 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(28, 25, 23, 0.16);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .ow-table-bar .ow-tool-btn {
+    min-height: 34px;
+    height: 34px;
+    min-width: 28px;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ow-table-bar {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    bottom: calc(var(--ow-statusbar-h, 30px) + 8px);
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 4px 6px;
+    white-space: normal;
+  }
+}
+
+.ow-table-bar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ow-table-bar-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  color: var(--ow-text-muted);
+}
+
+.ow-table-bar-color {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+

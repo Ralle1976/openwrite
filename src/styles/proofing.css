@@ -1,0 +1,334 @@
+/*
+ * Schreibprüfung — the look of the proofing marks and of its panel.
+ *
+ * A finding is a wavy underline under the words it covers; the kind decides
+ * the colour. The marks are decorations of the view: they are never printed
+ * and never written into an export.
+ */
+
+.ow-prose .ow-proof-mark {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  background: transparent;
+}
+
+.ow-prose .ow-proof-mark.is-misspelling {
+  text-decoration-color: var(--ow-danger);
+}
+
+.ow-prose .ow-proof-mark.is-repeated {
+  text-decoration-color: var(--ow-warning);
+}
+
+.ow-prose .ow-proof-mark.is-phrase {
+  text-decoration-color: var(--ow-accent);
+}
+
+.ow-prose .ow-proof-mark.is-confusable {
+  text-decoration-color: var(--ow-info);
+}
+
+.ow-proofing {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ow-proofing-open {
+  position: relative;
+}
+
+.ow-proofing-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--ow-danger);
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ow-proofing-panel {
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* The toolbar popover measures the status bar boundary on the small
+     screen; the viewport budget stays the cap on the desktop. */
+  max-height: min(60vh, var(--ow-popover-max, 60vh));
+  overflow-y: auto;
+  padding: 10px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(28, 25, 23, 0.16);
+  text-align: left;
+}
+
+.ow-proofing-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ow-proofing-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ow-text);
+}
+
+.ow-proofing-subtitle {
+  font-size: 12px;
+  color: var(--ow-text-muted);
+}
+
+.ow-proofing-language {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ow-text-muted);
+}
+
+.ow-proofing-language select {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-size: 12px;
+}
+
+.ow-proofing-detected,
+.ow-proofing-hint,
+.ow-proofing-empty {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ow-text-muted);
+}
+
+.ow-proofing-empty {
+  padding: 8px 0;
+  font-size: 12px;
+}
+
+.ow-proofing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ow-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--ow-border);
+  border-radius: 5px;
+  background: var(--ow-chrome);
+}
+
+.ow-proof-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ow-proof-kind {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ow-text-muted);
+}
+
+.ow-proof.is-misspelling .ow-proof-kind {
+  color: var(--ow-danger);
+}
+
+.ow-proof.is-repeated .ow-proof-kind {
+  color: var(--ow-warning);
+}
+
+.ow-proof.is-phrase .ow-proof-kind {
+  color: var(--ow-accent);
+}
+
+.ow-proof.is-confusable .ow-proof-kind {
+  color: var(--ow-info);
+}
+
+.ow-proof-excerpt {
+  font-size: 12px;
+  color: var(--ow-text);
+  overflow-wrap: anywhere;
+}
+
+.ow-proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/*
+ * The chips of the dictionary tier sit under their finding, named by the
+ * caption. The rows wrap — a panel 340px wide cannot hold the caption, three
+ * spellings and the Ignore button in one line — and a chip never grows wider
+ * than the panel: a long spelling wraps inside its chip instead of pushing
+ * the row out of the panel.
+ */
+.ow-proof-suggestions {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ow-proof-suggestions-caption {
+  font-size: 11px;
+  color: var(--ow-text-muted);
+}
+
+.ow-proof-suggestions .ow-btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ow-proofing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ow-border);
+  font-size: 11px;
+  color: var(--ow-text-muted);
+}
+
+.ow-dict {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ow-border);
+  font-size: 11px;
+  color: var(--ow-text-muted);
+}
+
+.ow-dict-header,
+.ow-dict-add,
+.ow-dict-files {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ow-dict-title {
+  font-weight: 600;
+  color: var(--ow-text);
+}
+
+.ow-dict-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 6px;
+  background: var(--ow-surface);
+  color: var(--ow-text);
+  font-size: 12px;
+}
+
+.ow-dict-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ow-dict-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 999px;
+  background: var(--ow-surface);
+  color: var(--ow-text);
+}
+
+.ow-dict-remove {
+  border: none;
+  background: none;
+  padding: 0 4px;
+  line-height: 1;
+  color: var(--ow-text-muted);
+  cursor: pointer;
+}
+
+.ow-dict-remove:hover {
+  color: var(--ow-danger);
+}
+
+.ow-dict-error {
+  margin: 0;
+  color: var(--ow-danger);
+}
+
+.ow-dict-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--ow-text-muted);
+}
+
+.ow-dict-suggest-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 999px;
+  background: var(--ow-surface-hover);
+  color: var(--ow-text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ow-dict-suggest-chip:hover {
+  border-color: var(--ow-border-strong);
+}
+
+@media print {
+  .ow-prose .ow-proof-mark {
+    text-decoration: none !important;
+  }
+
+  .ow-proofing-panel {
+    display: none !important;
+  }
+}

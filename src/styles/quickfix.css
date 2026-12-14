@@ -1,0 +1,111 @@
+/* Status bar live spellcheck quickfix */
+/* StatusBar Live Spellcheck Quickfix */
+.ow-status-quickfix-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ow-status-quickfix-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 21px;
+  max-width: 170px;
+  padding: 0 7px;
+  border: 1px solid rgba(161, 73, 8, 0.35);
+  border-radius: 4px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-family: var(--ow-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ow-status-quickfix-pill:hover {
+  background: #ffedd5;
+  border-color: #c2410c;
+}
+
+.ow-status-quickfix-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 40;
+  width: min(320px, calc(100vw - 24px));
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  background: var(--ow-paper);
+  box-shadow: 0 10px 26px rgba(28, 25, 23, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ow-status-quickfix-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ow-status-quickfix-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-chrome);
+}
+
+.ow-status-quickfix-jump {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  color: var(--ow-text);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ow-status-quickfix-from {
+  text-decoration: underline wavy var(--ow-danger);
+  color: var(--ow-danger);
+  font-weight: 600;
+}
+
+.ow-status-quickfix-to {
+  color: var(--ow-accent);
+  font-weight: 600;
+}
+
+.ow-status-quickfix-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.ow-status-quickfix-full {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .ow-status-quickfix-pill {
+    display: none;
+  }
+}
+

@@ -1,0 +1,68 @@
+/* Design tokens, base reset and app shell */
+:root {
+  /* @open-suite/ui semantic Desktop Workbench tokens */
+  --os-canvas: #e8ebf0;
+  --os-paper: #ffffff;
+  --os-chrome: #f4f5f7;
+  --os-chrome-hover: #e6e9ef;
+  --os-border: #d5dbe4;
+  --os-border-strong: #bcc5d3;
+  --os-text: #1c1917;
+  --os-text-muted: #525866;
+  --os-accent: #1f5e4b;
+  --os-accent-hover: #174839;
+  --os-accent-soft: #eaf3ef;
+  --os-warning: #a14908;
+  --os-danger: #b91c1c;
+  --os-info: #1d4ed8;
+  --os-font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --os-font-serif: 'Georgia', 'Cambria', serif;
+  --os-font-mono: 'Cascadia Code', 'Consolas', monospace;
+
+  /* App-level aliases */
+  --ow-canvas: var(--os-canvas);
+  --ow-paper: var(--os-paper);
+  --ow-chrome: var(--os-chrome);
+  --ow-chrome-hover: var(--os-chrome-hover);
+  --ow-border: var(--os-border);
+  --ow-border-strong: var(--os-border-strong);
+  --ow-text: var(--os-text);
+  --ow-text-muted: var(--os-text-muted);
+  --ow-accent: var(--os-accent);
+  --ow-accent-hover: var(--os-accent-hover);
+  --ow-accent-soft: var(--os-accent-soft);
+  --ow-warning: var(--os-warning);
+  --ow-danger: var(--os-danger);
+  --ow-info: var(--os-info);
+  --ow-font-ui: var(--os-font-ui);
+  --ow-font-serif: var(--os-font-serif);
+  --ow-font-mono: var(--os-font-mono);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--ow-canvas);
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ow-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+

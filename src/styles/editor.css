@@ -1,0 +1,347 @@
+/* Editor canvas, margin ruler and on-page header/footer bands */
+/* Editor Canvas */
+.ow-canvas-scroll {
+  --ow-canvas-pad-x: 20px;
+  --ow-canvas-pad-top: 16px;
+  position: relative;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: var(--ow-canvas-pad-top) var(--ow-canvas-pad-x) 56px;
+  background: var(--ow-canvas);
+}
+
+.ow-sheet-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Horizontal Margin Ruler */
+.ow-ruler-wrap {
+  margin: 0 auto 8px;
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.ow-ruler {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  background: var(--ow-paper);
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  overflow: visible;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ow-ruler-margin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #dde2ea;
+}
+
+.ow-ruler-margin.is-left {
+  left: 0;
+  border-right: 1px solid #b6c0cf;
+}
+
+.ow-ruler-margin.is-right {
+  right: 0;
+  border-left: 1px solid #b6c0cf;
+}
+
+.ow-ruler-handle {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--ow-accent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ow-ruler-handle.is-interactive {
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+
+.ow-ruler-handle.is-interactive::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -8px;
+  width: 16px;
+  height: 24px;
+}
+
+.ow-ruler-handle.is-interactive:focus-visible {
+  outline: 2px solid var(--ow-accent);
+  outline-offset: 2px;
+}
+
+.ow-ruler-drag-tip {
+  position: absolute;
+  top: -22px;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ow-accent);
+  color: #ffffff;
+  font-family: var(--ow-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.ow-ruler-tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background: #94a3b8;
+  pointer-events: none;
+}
+
+.ow-ruler-tick.is-major {
+  height: 7px;
+  background: #64748b;
+}
+
+.ow-ruler-tick.is-half {
+  height: 5px;
+}
+
+.ow-ruler-tick.is-quarter {
+  height: 3px;
+  background: #cbd5e1;
+}
+
+.ow-ruler-num {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  transform: translateX(-50%);
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 9.5px;
+  line-height: 1;
+  color: var(--ow-text-muted);
+}
+
+.ow-ruler-unit {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  font-family: var(--ow-font-mono);
+  font-size: 8.5px;
+  color: var(--ow-text-muted);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.ow-sheet-container {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* The sheet keeps the proportions of the paper and is scaled into the
+   container, so a narrow window never cuts the page off. */
+.ow-sheet-scale {
+  transform-origin: top left;
+}
+
+.ow-sheet {
+  background: var(--ow-paper);
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.ow-sheet-body {
+  flex: 1;
+}
+
+.ow-live-header,
+.ow-live-footer {
+  user-select: none;
+}
+
+/* On-page header & footer editing */
+.ow-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ow-band.is-open {
+  outline: 1px solid var(--ow-accent);
+  outline-offset: 2px;
+}
+
+.ow-band-half {
+  display: inline-block;
+  min-width: 0;
+  max-width: 50%;
+  line-height: 18px;
+  min-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ow-band-half.is-empty {
+  color: var(--ow-text-muted);
+  font-style: italic;
+}
+
+.ow-band-half:hover {
+  box-shadow: inset 0 0 0 1px var(--ow-border-strong);
+}
+
+.ow-band-half:focus-visible {
+  outline: 1px solid var(--ow-accent);
+  outline-offset: 1px;
+}
+
+/* A band half carries its changes marked while the band is closed, like the
+   text of the document does: an insertion in the accent colour, a deletion
+   struck through in the danger colour. */
+.ow-band .ow-band-mark.is-insertion {
+  color: var(--ow-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.ow-band .ow-band-mark.is-deletion {
+  color: var(--ow-danger);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* While a band is open its fields carry the band's own type size and the
+   primary text colour; the document text is dimmed without a transition. */
+.ow-band-field {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 18px;
+  line-height: 16px;
+  padding: 0 3px;
+  border: 1px solid var(--ow-accent);
+  border-radius: 2px;
+  background: var(--ow-paper);
+  font: inherit;
+  font-size: 11px;
+  color: var(--ow-text);
+}
+
+.ow-band-print {
+  display: none;
+}
+
+.ow-band-editing .ow-sheet-body,
+.ow-band-editing .ow-page-body {
+  opacity: 0.5;
+  transition: none;
+}
+
+/* The row stays at the top of the work area while the pages pass under it:
+   the band of an even page is always opened below the first sheet, and the
+   row is what names it and takes the writer back. The bar takes the width
+   and the colour of the work area, so no page shows around the row. A sticky
+   box is held at the inner edge of the scroll area, hence the padding. */
+.ow-band-row-bar {
+  position: sticky;
+  top: calc(-1 * var(--ow-canvas-pad-top));
+  z-index: 5;
+  display: flex;
+  margin: -8px calc(-1 * var(--ow-canvas-pad-x)) 0;
+  padding: 8px var(--ow-canvas-pad-x) 10px;
+  background: var(--ow-canvas);
+}
+
+.ow-band-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 3px 10px;
+  background: var(--ow-chrome);
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  font-size: 11.5px;
+  color: var(--ow-text-muted);
+}
+
+.ow-band-row-name {
+  font-weight: 600;
+  color: var(--ow-text);
+  white-space: nowrap;
+}
+
+.ow-band-token-btn {
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.ow-band-token-btn:hover {
+  border-color: var(--ow-border-strong);
+  background: var(--ow-canvas);
+}
+
+.ow-band-row-preview {
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ow-band-row-done {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ow-band-row-done:hover {
+  background: var(--ow-canvas);
+}
+

@@ -1,0 +1,67 @@
+/* Table autoformat menu */
+/* Table AutoFormat menu */
+.ow-table-autoformat-label {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.ow-table-autoformat-panel {
+  width: 210px;
+}
+
+.ow-table-autoformat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ow-table-autoformat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 7px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ow-table-autoformat-item:hover {
+  border-color: var(--ow-accent);
+  background: #e6f2ed;
+}
+
+.ow-table-autoformat-preview {
+  display: inline-flex;
+  flex-direction: column;
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ow-table-autoformat-head {
+  height: 7px;
+  border: 1px solid;
+  border-bottom: none;
+}
+
+.ow-table-autoformat-row {
+  height: 9px;
+  border: 1px solid;
+}
+
+.ow-table-autoformat-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

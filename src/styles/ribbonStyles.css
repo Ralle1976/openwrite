@@ -1,0 +1,174 @@
+/* Formatting ribbon body: style tiles and actions */
+.ow-style-actions {
+  justify-content: center;
+}
+
+.ow-style-more-btn,
+.ow-style-clear-btn {
+  height: 23px !important;
+  width: 24px;
+  min-width: 24px !important;
+}
+
+.ow-style-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 40;
+  min-width: 210px;
+  padding: 5px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(28, 25, 23, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ow-style-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ow-style-menu-item:hover {
+  background: var(--ow-chrome);
+}
+
+.ow-style-menu-item.is-active {
+  background: var(--ow-accent-soft);
+  color: var(--ow-accent);
+  font-weight: 600;
+}
+
+.ow-style-menu-sample {
+  display: inline-block;
+  min-width: 44px;
+  line-height: 1.1;
+}
+
+.ow-style-menu-sample.is-title {
+  font-family: var(--ow-font-serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ow-style-menu-sample.is-subtitle {
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ow-text-muted);
+}
+
+.ow-style-menu-sample.is-h1 {
+  font-family: var(--ow-font-serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ow-style-menu-sample.is-h2 {
+  font-family: var(--ow-font-serif);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ow-style-menu-sample.is-h3 {
+  font-family: var(--ow-font-serif);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ow-style-menu-sample.is-quote {
+  font-style: italic;
+  color: var(--ow-text-muted);
+  border-left: 2px solid var(--ow-accent);
+  padding-left: 4px;
+}
+
+.ow-style-menu-sample.is-code {
+  font-family: var(--ow-font-mono);
+  font-size: 11px;
+  background: var(--ow-chrome);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.ow-icon-minus-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ow-icon-minus-badge svg:last-child {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  background: var(--ow-paper);
+  border-radius: 50%;
+}
+
+.ow-tool-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ow-tool-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--ow-border);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+.ow-tool-btn,
+.ow-align-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.ow-tool-btn:hover:not(:disabled),
+.ow-align-btn:hover:not(:disabled) {
+  background: var(--ow-chrome);
+  color: var(--ow-text);
+}
+
+.ow-tool-btn.is-active,
+.ow-align-btn.is-active {
+  background: var(--ow-accent-soft);
+  color: var(--ow-accent);
+  border-color: rgba(31, 94, 75, 0.22);
+}
+
+.ow-tool-btn:disabled,
+.ow-align-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+

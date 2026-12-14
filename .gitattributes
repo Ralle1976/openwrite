@@ -1,0 +1,8 @@
+# The git hooks are POSIX shell scripts: a CRLF checkout breaks the shebang
+# (`#!/usr/bin/env sh\r` is not a program) and would fail on Linux too.
+.githooks/* text eol=lf
+*.sh text eol=lf
+
+# A PDF is bytes, not lines: a checkout with `core.autocrlf=true` would slide
+# a CR before every LF and move the cross reference table off its `startxref`.
+*.pdf binary

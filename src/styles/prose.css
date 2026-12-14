@@ -1,0 +1,332 @@
+/* TipTap prose styling, page breaks, footnotes and image blocks */
+/* TipTap Prose Styling */
+.ow-prose.ProseMirror {
+  outline: none;
+  font-family: var(--ow-font-ui);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ow-text);
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+.ow-prose.ProseMirror ::selection {
+  background: rgba(31, 94, 75, 0.16);
+}
+
+.ow-prose.ProseMirror p {
+  orphans: 3;
+  widows: 3;
+}
+
+.ow-prose.ProseMirror p[data-style='title'] {
+  font-family: var(--ow-font-serif);
+  font-size: 24pt;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-top: 0.1em;
+  margin-bottom: 0.35em;
+  color: var(--ow-text);
+}
+
+.ow-prose.ProseMirror p[data-style='subtitle'] {
+  font-family: var(--ow-font-ui);
+  font-size: 13pt;
+  font-style: italic;
+  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: 1em;
+  color: var(--ow-text-muted);
+}
+
+.ow-prose.ProseMirror > * + * {
+  margin-top: 0.75em;
+}
+
+.ow-prose.ProseMirror h1 {
+  font-family: var(--ow-font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  margin-top: 0.2em;
+  margin-bottom: 0.45em;
+  color: var(--ow-text);
+}
+
+.ow-prose.ProseMirror h2 {
+  font-family: var(--ow-font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-top: 1.35em;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ow-border);
+}
+
+.ow-prose.ProseMirror h3 {
+  font-family: var(--ow-font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.1em;
+}
+
+.ow-prose.ProseMirror blockquote {
+  margin: 1.1em 0;
+  padding: 8px 16px;
+  border-left: 3px solid var(--ow-accent);
+  background: rgba(243, 241, 236, 0.45);
+  color: var(--ow-text-muted);
+  font-style: italic;
+}
+
+.ow-prose.ProseMirror code {
+  font-family: var(--ow-font-mono);
+  font-size: 0.88em;
+  background: var(--ow-chrome);
+  border: 1px solid var(--ow-border);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+
+.ow-prose.ProseMirror pre {
+  font-family: var(--ow-font-mono);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  background: var(--ow-chrome);
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  padding: 12px 14px;
+  overflow-x: auto;
+}
+
+.ow-prose.ProseMirror pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.ow-prose.ProseMirror ul,
+.ow-prose.ProseMirror ol {
+  padding-left: 1.45em;
+}
+
+.ow-prose.ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ow-prose.ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ow-prose.ProseMirror ul[data-type='taskList'] li > label {
+  margin-top: 3px;
+  accent-color: var(--ow-accent);
+}
+
+.ow-prose.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.1em 0;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.ow-prose.ProseMirror th,
+.ow-prose.ProseMirror td {
+  border: 1px solid var(--ow-border-strong);
+  padding: 7px 10px;
+  vertical-align: top;
+  text-align: left;
+  font-size: 14px;
+}
+
+.ow-prose.ProseMirror th {
+  background: var(--ow-chrome);
+  font-weight: 600;
+}
+
+.ow-prose.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--ow-border);
+  margin: 1.5em 0;
+}
+
+.ow-prose.ProseMirror a {
+  color: var(--ow-accent);
+  text-decoration: underline;
+}
+
+/* Margin Note Highlight Marks */
+.ow-comment-mark {
+  background: rgba(180, 83, 9, 0.14);
+  border-bottom: 2px solid rgba(180, 83, 9, 0.45);
+  color: inherit;
+  padding: 1px 0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ow-comment-mark[data-active='true'] {
+  background: rgba(31, 94, 75, 0.18);
+  border-bottom-color: var(--ow-accent);
+}
+
+.ow-comment-mark[data-resolved='true'] {
+  background: transparent;
+  border-bottom: 1px dashed var(--ow-border-strong);
+}
+
+/* Manual page break: a dashed rule the writer can see and select, never printed */
+.ow-page-break {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.4em 0;
+  border-top: 1px dashed var(--ow-border-strong);
+  border-radius: 0;
+  user-select: none;
+  break-after: page;
+  page-break-after: always;
+}
+
+.ow-page-break.is-selected {
+  border-top-color: var(--ow-accent);
+  outline: 1px solid var(--ow-accent);
+  outline-offset: 3px;
+}
+
+.ow-page-break-label {
+  position: relative;
+  top: -0.72em;
+  padding: 0 0.6em;
+  background: var(--ow-paper);
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ow-page-break-remove {
+  position: absolute;
+  right: 0;
+  top: -0.95em;
+}
+
+/* Footnotes: the reference number is a CSS counter in the editor (one flow,
+   one counter) and a baked number in the preview, whose pages would reset the
+   counter per page. */
+.ow-prose {
+  counter-reset: owfn;
+}
+.ProseMirror.ow-prose sup.ow-footnote-ref {
+  counter-increment: owfn;
+  font-size: 0.72em;
+  line-height: 0;
+}
+.ProseMirror.ow-prose sup.ow-footnote-ref::before {
+  content: counter(owfn);
+}
+.ow-prose .ow-footnotes {
+  margin-top: 2em;
+  border-top: 1px solid var(--ow-border-strong);
+  padding-top: 0.75em;
+  font-size: 0.85em;
+}
+.ow-prose .ow-footnote {
+  position: relative;
+  padding-left: 1.8em;
+  counter-increment: owfn-note;
+}
+.ow-prose .ow-footnote::before {
+  content: counter(owfn-note);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  font-size: 0.78em;
+  color: var(--ow-text-muted);
+}
+.ow-prose .ow-footnotes {
+  counter-reset: owfn-note;
+}
+
+/* Embedded Image Block */
+.ow-image-block {
+  margin: 1.1em 0;
+}
+
+.ow-image-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ow-image-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+  border: 1px solid var(--ow-border);
+}
+
+.ow-image-block.is-selected .ow-image-img {
+  outline: 2px solid var(--ow-accent);
+  outline-offset: 2px;
+}
+
+.ow-image-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--ow-chrome);
+  border: 1px solid var(--ow-border);
+  border-radius: 6px;
+  width: 100%;
+}
+
+.ow-image-width-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ow-image-meta-input {
+  flex: 1;
+  min-width: 130px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+}
+
+.ow-image-meta-input:focus {
+  outline: none;
+  border-color: var(--ow-accent);
+}
+
+.ow-image-caption {
+  font-size: 12px;
+  color: var(--ow-text-muted);
+  text-align: center;
+}
+

@@ -1,0 +1,218 @@
+/* Status bar */
+/* Status Bar */
+.ow-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* A fixed 30px height clipped the legal links: with imprint/privacy/hub
+     injected the row is exactly full, the middle group dropped "OpenWrite
+     Suite" to a second line, and that line hung ~6px below the bar bottom
+     (scrollHeight 35 vs clientHeight 29 at 1280-1440). The bar now grows
+     with its content and wraps whole groups instead of squeezing them, like
+     it already does below the mobile breakpoint. */
+  flex-wrap: wrap;
+  min-height: 30px;
+  row-gap: 2px;
+  padding: 2px 14px;
+  background: var(--ow-chrome);
+  border-top: 1px solid var(--ow-border);
+  font-size: 11.5px;
+  color: var(--ow-text-muted);
+  flex-shrink: 0;
+}
+
+.ow-stats-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ow-status-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ow-status-metrics-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.ow-status-metrics-btn:hover,
+.ow-status-metrics-btn.is-active {
+  background: var(--ow-paper);
+  border-color: var(--ow-border);
+  color: var(--ow-text);
+}
+
+.ow-stats-popover {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  width: 264px;
+  max-width: calc(100vw - 20px);
+  padding: 10px 12px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
+  color: var(--ow-text);
+}
+
+.ow-stats-popover-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ow-text-muted);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--ow-border);
+}
+
+.ow-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.ow-stats-grid dt {
+  color: var(--ow-text-muted);
+}
+
+.ow-stats-grid dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ow-text);
+}
+
+.ow-status-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Legal footer: local-first notice plus the optional imprint/privacy links. */
+.ow-status-legal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.ow-status-local {
+  white-space: nowrap;
+}
+
+.ow-status-link {
+  color: var(--ow-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.ow-status-link:hover {
+  color: var(--ow-accent);
+}
+
+.ow-status-proofing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 21px;
+  padding: 0 6px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ow-status-proofing-btn:hover {
+  background: var(--ow-chrome-hover);
+  color: var(--ow-text);
+}
+
+.ow-status-proofing-btn.has-issues {
+  color: var(--ow-warning);
+  border-color: rgba(161, 73, 8, 0.35);
+}
+
+.ow-status-mode {
+  white-space: nowrap;
+}
+
+.ow-status-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ow-status-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text-muted);
+  cursor: pointer;
+}
+
+.ow-status-zoom-btn:hover:not(:disabled) {
+  background: var(--ow-chrome-hover);
+  color: var(--ow-text);
+}
+
+.ow-status-zoom-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ow-select {
+  height: 22px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  padding: 0 6px;
+}
+
+.ow-version-badge {
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--ow-text-muted);
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  cursor: default;
+  user-select: text;
+}
+

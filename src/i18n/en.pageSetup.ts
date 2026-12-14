@@ -1,0 +1,61 @@
+/**
+ * English strings of the page setup dialog.
+ *
+ * Kept in its own file so the dictionaries stay inside the file-size budget.
+ * The keys become part of the `Dictionary` type through the spread in
+ * `en.ts`, so a typo here fails the build gate.
+ */
+export const enPageSetup = {
+  'pageSetup.title': 'Page Setup',
+  'pageSetup.closeLabel': 'Close Page Setup',
+  'pageSetup.reset': 'Reset Defaults',
+  'pageSetup.done': 'Done',
+  'pageSetup.paperSize': 'Paper Size',
+  'pageSetup.a4': 'A4',
+  'pageSetup.a5': 'A5',
+  'pageSetup.letter': 'Letter',
+  'pageSetup.orientation': 'Orientation',
+  'pageSetup.orientationAriaLabel': 'Page Orientation',
+  'pageSetup.portrait': 'Portrait',
+  'pageSetup.landscape': 'Landscape',
+  'pageSetup.margins': 'Margins (mm)',
+  'pageSetup.presetNormal': 'Normal',
+  'pageSetup.presetNarrow': 'Narrow',
+  'pageSetup.presetWide': 'Wide',
+  'pageSetup.marginTop': 'Top',
+  'pageSetup.marginRight': 'Right',
+  'pageSetup.marginBottom': 'Bottom',
+  'pageSetup.marginLeft': 'Left',
+  'pageSetup.marginTopAriaLabel': 'top margin in millimeters',
+  'pageSetup.marginRightAriaLabel': 'right margin in millimeters',
+  'pageSetup.marginBottomAriaLabel': 'bottom margin in millimeters',
+  'pageSetup.marginLeftAriaLabel': 'left margin in millimeters',
+  'pageSetup.showHeader': 'Show Header',
+  'pageSetup.headerLeft': 'Header Left',
+  'pageSetup.headerRight': 'Header Right',
+  'pageSetup.showFooter': 'Show Footer',
+  'pageSetup.footerLeft': 'Footer Left',
+  'pageSetup.footerRight': 'Footer Right',
+  'pageSetup.firstPage': 'Different first page',
+  'pageSetup.firstPageHint':
+    'The first page carries its own header and footer; every other page shows the running ones.',
+  'pageSetup.firstPageHeader': 'Header of the first page',
+  'pageSetup.firstPageFooter': 'Footer of the first page',
+  'pageSetup.showFirstPageHeader': 'Show a header on the first page',
+  'pageSetup.showFirstPageFooter': 'Show a footer on the first page',
+  'pageSetup.evenPage': 'Different even pages',
+  'pageSetup.evenPageHint':
+    'The even pages carry their own header and footer, for a document printed on both sides of the sheet.',
+  'pageSetup.evenPageHeader': 'Header of the even pages',
+  'pageSetup.evenPageFooter': 'Footer of the even pages',
+  'pageSetup.showEvenPageHeader': 'Show a header on the even pages',
+  'pageSetup.showEvenPageFooter': 'Show a footer on the even pages',
+  'pageSetup.tokensLabel': 'Tokens',
+  'pageSetup.tokensHint': 'Placeholders you can use in the header and footer fields.',
+  'pageSetup.tokenTitle': 'Document title',
+  'pageSetup.tokenPage': 'Current page number',
+  'pageSetup.tokenTotal': 'Total number of pages',
+  'pageSetup.tokenSize': 'Page size',
+  'pageSetup.tokenDate': 'Current date',
+  'pageSetup.tokenAuthor': 'Author of the recorded changes',
+} as const;

@@ -1,0 +1,61 @@
+/* TopBar track changes quick pill and clean export toggle */
+/* TopBar Track Changes quick pill + Clean Export toggle */
+.ow-topbar-track-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid var(--ow-border);
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ow-topbar-track-btn.is-active {
+  background: #e6f2ed;
+  border-color: var(--ow-accent);
+  color: var(--ow-accent);
+}
+
+.ow-topbar-track-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--ow-accent);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .ow-topbar-track-label {
+    display: none;
+  }
+}
+
+.ow-export-clean-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--ow-border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ow-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ow-export-clean-toggle input[type='checkbox'] {
+  accent-color: var(--ow-accent);
+}
+

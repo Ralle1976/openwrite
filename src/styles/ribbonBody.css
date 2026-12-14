@@ -1,0 +1,190 @@
+/* Formatting ribbon body: groups, tools, style gallery */
+/* Formatting Ribbon Body */
+.ow-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px 0;
+  min-height: 44px;
+  padding: 6px 6px 4px;
+  background: var(--ow-paper);
+  flex-shrink: 0;
+}
+
+.ow-ribbon-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-right: 1px solid var(--ow-border);
+  gap: 4px;
+}
+
+.ow-ribbon-group:last-child {
+  border-right: none;
+}
+
+.ow-ribbon-group-body {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.ow-ribbon-stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ow-ribbon-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.ow-ribbon-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ow-ribbon-clipboard {
+  align-items: stretch;
+  gap: 4px;
+}
+
+.ow-ribbon-hero-btn {
+  flex-direction: column;
+  height: auto;
+  min-height: 48px;
+  padding: 4px 10px;
+  font-size: 11px;
+  gap: 3px;
+}
+
+.ow-ribbon-text-btn {
+  padding: 0 8px;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ow-text);
+}
+
+.ow-tool-btn-sm {
+  height: 23px;
+  min-width: 24px;
+  padding: 0 5px;
+}
+
+.ow-ribbon-mini-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--ow-border);
+  margin: 0 3px;
+}
+
+.ow-ribbon-group-label {
+  font-size: 10px;
+  line-height: 1.15;
+  color: var(--ow-text-muted);
+  text-align: center;
+  letter-spacing: 0.02em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ow-ribbon-select {
+  height: 26px;
+  font-size: 12px;
+}
+
+.ow-ribbon-metric-pill {
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ow-text-muted);
+  padding: 0 6px;
+}
+
+.ow-style-gallery {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.ow-style-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  height: 48px;
+  padding: 4px 7px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  cursor: pointer;
+  gap: 2px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.ow-style-tile:hover:not(:disabled) {
+  background: var(--ow-chrome);
+  border-color: var(--ow-border-strong);
+}
+
+.ow-style-tile.is-active {
+  background: var(--ow-accent-soft);
+  border-color: var(--ow-accent);
+  color: var(--ow-accent);
+}
+
+.ow-style-tile:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ow-style-tile-sample {
+  line-height: 1.1;
+  color: inherit;
+}
+
+.ow-style-tile-sample.is-normal {
+  font-family: var(--ow-font-ui);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ow-style-tile-sample.is-h1 {
+  font-family: var(--ow-font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ow-style-tile-sample.is-h2 {
+  font-family: var(--ow-font-serif);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ow-style-tile-sample.is-h3 {
+  font-family: var(--ow-font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.ow-style-tile-name {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ow-text-muted);
+}
+
+.ow-style-tile.is-active .ow-style-tile-name {
+  color: var(--ow-accent);
+  font-weight: 600;
+}
+

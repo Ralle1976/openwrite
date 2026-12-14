@@ -1,0 +1,103 @@
+import { useMemo, type Dispatch, type RefObject, type SetStateAction } from 'react';
+import { createLocalSessionStore, type LocalSessionStore } from '../core/sessionStore';
+import {
+  DEFAULT_COMMENTS,
+  DEFAULT_DOCUMENT_CONTENT,
+  DEFAULT_DOCUMENT_TITLE,
+} from '../core/defaultDocument';
+import { DEFAULT_PAGE_SETUP, normalizePageSetup } from '../core/pageSetup';
+import {
+  COMMENTS_KEY,
+  DOCUMENT_KEY,
+  PAGE_SETUP_KEY,
+  SOURCES_KEY,
+  TITLE_KEY,
+} from '../core/sessionKeys';
+import { normalizeSources } from '../core/sources';
+import type { DocumentComment, DocumentSource, PageSetup, TipTapNode } from '../types/document';
+import type { TranslationKey } from '../i18n/types';
+
+export interface SessionStores {
+  docStore: LocalSessionStore<unknown>;
+  titleStore: LocalSessionStore<string>;
+  commentsStore: LocalSessionStore<DocumentComment[]>;
+  pageSetupStore: LocalSessionStore<PageSetup>;
+  sourcesStore: LocalSessionStore<DocumentSource[]>;
+}
+
+/**
+ * The four IndexedDB-backed stores a session consists of, created once.
+ *
+ * A stored document is passed through untouched: the schema check in
+ * `applySessionDocument` decides whether the editor can read it, so that a
+ * value it cannot read is reported and kept instead of being swapped for the
+ * demo document.
+ */
+export function useSessionStores(
+  setStatusMessage: Dispatch<SetStateAction<string>>,
+  /** Read through a ref so the once-created stores stay correct after a language switch. */
+  translateRef: RefObject<(key: TranslationKey) => string>,
+): SessionStores {
+  const docStore = useMemo(
+    () =>
+      createLocalSessionStore<unknown>({
+        key: DOCUMENT_KEY,
+        fallback: DEFAULT_DOCUMENT_CONTENT,
+        onQuotaError: () => setStatusMessage(translateRef.current('status.autosaveUnavailable')),
+      }),
+    [],
+  );
+
+  const titleStore = useMemo(
+    () =>
+      createLocalSessionStore<string>({
+        key: TITLE_KEY,
+        fallback: DEFAULT_DOCUMENT_TITLE,
+        normalize: (raw) =>
+          typeof raw === 'string' && raw.trim() ? raw : DEFAULT_DOCUMENT_TITLE,
+        serialize: (v) => v,
+        deserialize: (raw) => raw,
+      }),
+    [],
+  );
+
+  const commentsStore = useMemo(
+    () =>
+      createLocalSessionStore<DocumentComment[]>({
+        key: COMMENTS_KEY,
+        fallback: DEFAULT_COMMENTS,
+        normalize: (raw) => (Array.isArray(raw) ? (raw as DocumentComment[]) : DEFAULT_COMMENTS),
+      }),
+    [],
+  );
+
+  const pageSetupStore = useMemo(
+    () =>
+      createLocalSessionStore<PageSetup>({
+        key: PAGE_SETUP_KEY,
+        fallback: DEFAULT_PAGE_SETUP,
+        normalize: (raw) => normalizePageSetup((raw ?? {}) as Partial<PageSetup>),
+      }),
+    [],
+  );
+
+  const sourcesStore = useMemo(
+    () =>
+      createLocalSessionStore<DocumentSource[]>({
+        key: SOURCES_KEY,
+        fallback: [],
+        normalize: (raw) => normalizeSources(raw),
+      }),
+    [],
+  );
+
+  return { docStore, titleStore, commentsStore, pageSetupStore, sourcesStore };
+}
+
+/** What the editor shows, read-only, until the stored session has been loaded. */
+export function initialDocumentContent(docStore: LocalSessionStore<unknown>): TipTapNode {
+  const stored = docStore.readSync();
+  return stored && typeof stored === 'object' && (stored as TipTapNode).type === 'doc'
+    ? (stored as TipTapNode)
+    : DEFAULT_DOCUMENT_CONTENT;
+}

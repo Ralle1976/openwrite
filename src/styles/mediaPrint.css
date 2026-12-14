@@ -1,0 +1,134 @@
+/* Small-screen table bar, reduced motion and print media rules */
+/* The table bar wraps onto a second row on a phone instead of running past
+   the edge of the viewport. */
+@media (max-width: 560px) {
+  .ow-table-bar {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    bottom: calc(var(--ow-statusbar-h, 30px) + 8px);
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 4px 6px;
+    max-width: none;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .ow-topbar,
+  .ow-ribbon,
+  .ow-ribbon-tabs,
+  .ow-ruler-wrap,
+  .ow-toolbar,
+  .ow-typography-bar,
+  .ow-outline-rail,
+  .ow-comments-rail,
+  .ow-statusbar,
+  .ow-find-bar,
+  .ow-image-controls,
+  .ow-band-row-bar,
+  .ow-band-row,
+  .ow-band-field,
+  .ow-modal-backdrop,
+  .ow-table-bar,
+  .ow-export-menu,
+  .ow-link-panel,
+  .ow-drawer-backdrop {
+    display: none !important;
+  }
+  /* A manual break stays in the flow so it breaks the printed paper, but it
+     is neither drawn nor selectable: the sheet is what gets printed. */
+  .ow-page-break {
+    display: block !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    visibility: hidden !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  .ow-page-break-label,
+  .ow-page-break-remove {
+    display: none !important;
+  }
+  /* Print shows the finished band: the at-rest halves are plain text again. */
+  .ow-band .ow-band-half {
+    pointer-events: none;
+  }
+  .ow-band .ow-band-print {
+    display: inline-block !important;
+  }
+  .ow-band-editing .ow-sheet-body,
+  .ow-band-editing .ow-page-body {
+    opacity: 1 !important;
+    transition: none;
+  }
+  .ow-shell,
+  .ow-workbench,
+  .ow-band-editing .ow-sheet-body,
+  .ow-band-editing .ow-page-body,
+  .ow-canvas-scroll {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  /* The sheet is the page that is printed; the PDF export writes the
+     paginated file. */
+  .ow-sheet-container {
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  .ow-sheet-scale {
+    transform: none !important;
+  }
+  .ow-paged-stack {
+    display: block !important;
+    transform: none !important;
+    gap: 0 !important;
+  }
+  .ow-page-card {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .ow-page-card:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .ow-prose table,
+  .ow-page-card table {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .ow-prose thead,
+  .ow-page-card thead {
+    display: table-header-group;
+  }
+  .ow-prose tr,
+  .ow-page-card tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

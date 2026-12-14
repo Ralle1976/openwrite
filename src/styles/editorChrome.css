@@ -1,0 +1,10 @@
+/**
+ * The chrome of the editor: the export menu, the floating table bar and the
+ * link panel.
+ *
+ * They live in their own file so that the main stylesheet keeps to the layout
+ * of the workbench. The rules live in the partials next to this file; the
+ * import order is the cascade.
+ */
+@import './editorChrome-menus.css';
+@import './editorChrome-panels.css';

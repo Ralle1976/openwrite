@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # The history scan of the guard reads every blob ever committed, which a
+      # checkout of the tip alone does not hand it.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      # The zero-leak guard needs nothing but git and node, so it runs before
+      # the install: a leaked shape fails the job first, on every push.
+      - run: npm run hygiene
+      - run: npm ci
+      - run: npx tsc --noEmit
+      # The build fetches the pinned dictionaries, and the tests compare the
+      # pins with the fetched files: a test is skipped while a file is missing,
+      # so the build runs first and the comparison reads real files.
+      - run: npm run build
+      - run: npm test
+      # The exported files are opened with a real office suite: a .docx that
+      # loses its running head or its page fields is a defect a string check
+      # would not catch. The runner image ships LibreOffice.
+      - run: npm run proof:office
+
+  # The browser proofs are the verification for the acceptance criteria that
+  # unit tests cannot cover (session start and hydration, import guards,
+  # layout, appearance). They need a browser: the harness uses the bundled
+  # Chromium, then falls back to the Chrome that is pre-installed on the
+  # runner image.
+  browser-proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chromium for the Playwright proofs
+        run: npx --yes playwright@1.65.2 install --with-deps chromium
+      - run: npm run proof
+      - run: npm run proof:imports
+      - run: npm run proof:sanitizer
+      - run: npm run proof:session
+      - run: npm run proof:veto
+      - run: npm run proof:evenodd
+      # The W2 proofs run on every push: their criteria are checked on the
+      # runner and not only on the machine that wrote the code.
+      - run: npm run proof:band
+      - run: npm run proof:merge
+      - run: npm run proof:mergesurface
+      - run: npm run proof:mergeband
+      - run: npm run proof:proofing
+      - run: npm run proof:confusable
+      - run: npm run proof:table
+      - run: npm run proof:width
+      - run: npm run proof:privacy
+      - run: npm run proof:bundle
+      - run: npm run proof:finaltext
+      - run: npm run proof:pagesetup
+      - run: npm run proof:styles
+      - run: npm run proof:headingmark
+      - run: npm run proof:pdf
+      - run: npm run proof:pro

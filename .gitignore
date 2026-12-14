@@ -1,0 +1,34 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.enc
+.zero-leak-local-deny.txt
+
+# Agent / AI workspace files (never commit to public repos)
+AGENTS.md
+CLAUDE.md
+.clauderc
+.cursorrules
+.zcode/
+.antigravity/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+target/
+.DS_Store
+Thumbs.db
+tsconfig.tsbuildinfo
+Logs/
+
+# The hunspell dictionaries are fetched and hash-pinned by scripts/fetch-dicts.mjs
+public/dicts/
+
+# Note: proof-artifacts/ is intentionally NOT ignored. The README's Visual
+# Proof Gallery links to these PNGs, so they have to exist in a fresh clone.
+# `npm run proof` regenerates them byte-identically (see scripts/browser-harness.mjs).

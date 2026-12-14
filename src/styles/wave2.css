@@ -1,0 +1,212 @@
+/* Citations, bibliography and references rail */
+/* Wave 2: Citations, Bibliography, References Rail, Table AutoFormat & Statusbar Quickfix */
+.ow-citation-chip {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #eaf2ef;
+  color: var(--ow-accent);
+  font-weight: 600;
+  font-size: 0.9em;
+  vertical-align: baseline;
+}
+
+.ow-bibliography-block {
+  margin: 16px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--ow-border);
+  border-left: 3px solid var(--ow-accent);
+  border-radius: 4px;
+  background: #f8fafc;
+}
+
+.ow-bibliography-block.is-selected {
+  outline: 2px solid var(--ow-accent);
+  outline-offset: 2px;
+}
+
+.ow-bibliography-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ow-bibliography-item {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ow-text);
+  overflow-wrap: anywhere;
+}
+
+.ow-references-tabs {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ow-border);
+  background: var(--ow-chrome);
+}
+
+.ow-references-body {
+  gap: 8px;
+}
+
+.ow-reference-quick-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 5px;
+  background: var(--ow-chrome);
+}
+
+.ow-reference-kind-row {
+  display: flex;
+  gap: 6px;
+}
+
+.ow-reference-kind-row .ow-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.ow-reference-kind-row .ow-btn.is-active {
+  background: #e6f2ed;
+  border-color: var(--ow-accent);
+  color: var(--ow-accent);
+}
+
+.ow-reference-full-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.ow-reference-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ow-reference-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--ow-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.ow-reference-jump-btn:hover {
+  color: var(--ow-accent);
+}
+
+.ow-reference-key-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e6f2ed;
+  color: var(--ow-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ow-reference-kind-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ow-text-muted);
+}
+
+.ow-reference-note-preview {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ow-text);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ow-reference-note-preview:hover {
+  color: var(--ow-accent);
+}
+
+.ow-reference-inline-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ow-reference-sources-toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ow-source-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 5px;
+  background: var(--ow-chrome);
+}
+
+.ow-source-form-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ow-text);
+}
+
+.ow-source-form-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 6px;
+}
+
+.ow-source-cite-count {
+  font-size: 11px;
+  color: var(--ow-text-muted);
+}
+
+.ow-source-card-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ow-text);
+  overflow-wrap: anywhere;
+}
+
+.ow-source-card-meta {
+  font-size: 11.5px;
+  color: var(--ow-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.ow-source-card-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--ow-accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ow-source-card-url:hover {
+  text-decoration: underline;
+}
+
+.ow-source-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+

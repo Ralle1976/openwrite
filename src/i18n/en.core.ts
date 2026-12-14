@@ -1,0 +1,125 @@
+/**
+ * English core strings: editor, page bands, status bar, recovery, import notices and top bar.
+ */
+export const enCore = {
+  // Editor
+  'editor.placeholder':
+    'Start writing, or type # for headings, > for quotes, - for lists...',
+  'editor.pageBreakLabel': 'Page break',
+  'editor.pageBreakRemove': 'Remove page break',
+
+  // Running header and footer, edited directly on the page
+  'band.headerLabel': 'Page header',
+  'band.footerLabel': 'Page footer',
+  'band.sideAriaLabel': '{band}, {side}: {value} — press Enter to edit',
+  'band.inputAriaLabel': '{band}, {side} — Enter saves, Escape cancels',
+  'band.editHint': 'Click to edit this template',
+  'band.tokensHint': 'Tokens: {tokens}',
+  'band.emptyValue': 'Empty',
+
+  // Transient status messages (status bar)
+  'status.saved': 'Saved locally',
+  'status.notKept': 'Nothing is kept in this browser — a reload loses unsaved changes',
+  'status.clearedEverything': 'Everything deleted — this browser holds nothing of the session',
+  'status.headerUpdated': 'Header updated',
+  'status.footerUpdated': 'Footer updated',
+  'status.autosaveUnavailable': 'Autosave unavailable',
+  'status.snapshotSaved': 'Snapshot saved',
+  'status.createdFrom': 'Created from {name}',
+  'status.imported': 'Imported {name}',
+  'status.importedWithPageSetup': 'Imported {name} — page setup and header/footer taken over',
+  'status.importedPageSetupPartial': 'Imported {name} — page setup taken over, some parts left out',
+  'status.exportedDocx': 'Exported .docx',
+  'status.exportedOdt': 'Exported .odt',
+  'status.exportedHtml': 'Exported .html',
+  'status.exportedMarkdown': 'Exported .md',
+  'status.exportedSidecar': 'Exported .openwrite.json',
+  'status.exportedPdf': 'Exported .pdf',
+  'status.printedPdf': 'PDF prepared for printing',
+  'status.exportFailed': 'The export failed — the file is untouched.',
+  'boundary.title': 'Part of the view gave out',
+  'boundary.notice': 'Reload the page to bring it back — the document stays saved in this browser.',
+  'boundary.reload': 'Reload the page',
+  'status.unsafeLink': 'Unsafe link URL rejected',
+  'status.marginNoteAdded': 'Margin note added',
+  'status.notSavedWhileLoading': 'No snapshot saved — the stored document is not loaded in the editor',
+  'status.autosaveBlockedWhileLoading': 'Not saved — the stored document is not loaded in the editor',
+  'status.unreadableCopyKept': 'Stored document unreadable — a copy was kept',
+  'status.unreadableLocked': 'Stored document unreadable — editing stays locked because no copy could be kept',
+  'status.sessionLoadFailed': 'The stored session could not be loaded — editing stays locked',
+  'status.proofingNoIssues': 'No issues found',
+  'status.proofingIssueOne': '{count} issue found',
+  'status.proofingIssueMany': '{count} issues found',
+
+  // Recovery notice (stored document the editor cannot read)
+  'notice.lead': 'OpenWrite could not read the stored document.',
+  'notice.body':
+    'It may come from a newer version of OpenWrite, or the stored data is damaged. This page started blank.',
+  'notice.lockedBody':
+    'Editing stays locked because a copy could not be saved. Download the stored copy now, then reload the page to try again.',
+  'notice.copyKeptBody':
+    'A copy of the stored data was kept and stays unchanged, whatever you write here.',
+  'notice.downloadCopy': 'Download stored copy',
+  'notice.dismiss': 'Dismiss',
+
+  // Import notice (parts of an imported page setup that could not be taken over)
+  'notice.importPageSetup.lead': 'Some of the page setup of {name} was left out.',
+  'notice.importPageSetup.lost': 'Left out: {items}',
+  'notice.importPageSetup.openPageSetup': 'Open Page Setup',
+  'notice.importPageSetup.dismiss': 'Dismiss',
+
+  // What an imported file carried that OpenWrite cannot show
+  'loss.paperSize': 'the paper size',
+  'loss.pageSetupDetails': 'the gutter and the mirrored margins',
+  'loss.firstPageBand': 'the separate header/footer of the first page',
+  'loss.evenOddBands': 'the unused header/footer of the even pages',
+  'loss.sectionBands': 'the headers/footers of the other sections',
+  'loss.bandFields': 'a field of the header/footer',
+  'loss.bandLayout': 'the layout of the header/footer (table, image, several lines)',
+  'loss.bandRevisions': 'the tracked changes of the header/footer — shown with them accepted',
+
+  // Top bar
+  'topbar.titlePlaceholder': 'Untitled Document',
+  'topbar.titleAriaLabel': 'Document title',
+  'topbar.toggleOutline': 'Toggle Document Outline',
+  'topbar.modeWrite': 'Write',
+  'topbar.modePreview': 'Paged Preview',
+  'topbar.modeGroupAriaLabel': 'Editor View Mode',
+  'topbar.new': 'New',
+  'topbar.newTitle': 'New Document from Template',
+  'topbar.exportMarkdown': '.md',
+  'topbar.exportMarkdownTitle': 'Export Markdown (.md)',
+  'topbar.exportHtml': '.html',
+  'topbar.exportHtmlTitle': 'Export Standalone HTML (.html)',
+  'topbar.exportSidecar': '.json',
+  'topbar.exportSidecarTitle': 'Export Sidecar JSON (.openwrite.json)',
+  'topbar.exportOdt': '.odt',
+  'topbar.exportOdtTitle': 'Export OpenDocument Text (.odt)',
+  'topbar.exportDocx': 'Export .docx',
+  'topbar.exportDocxTitle': 'Export Word (.docx)',
+  'topbar.exportMenu': 'Export',
+  'topbar.exportMenuTitle': 'Export or print the document (Word, PDF, OpenDocument, HTML, Markdown)',
+  'topbar.exportPdf': '.pdf',
+  'topbar.exportPdfTitle': 'Export PDF (.pdf)',
+  'topbar.pageSizeAriaLabel': 'Page Size',
+  'topbar.findTitle': 'Find & Replace (Ctrl+F / Ctrl+H)',
+  'topbar.toggleCommentsTitle': 'Toggle Margin Notes',
+  'topbar.pageSetup': 'Page Setup',
+  'topbar.pageSetupTitle': 'Page Setup (Paper, Margins, Header & Footer)',
+  'topbar.print': 'Print',
+  'topbar.printTitle': 'Print / Save PDF (Ctrl+P)',
+  'topbar.quickPrintTitle': 'Quick Print (Ctrl+P)',
+  'topbar.helpTitle': 'Help, workflow tips and keyboard shortcuts',
+  'topbar.helpAriaLabel': 'Help, workflow tips and keyboard shortcuts',
+  'topbar.keepOnTitle': 'Keeping is on — the session is stored in this browser. Click to stop keeping it.',
+  'topbar.keepOffTitle': 'Keeping is off — nothing is stored in this browser. Click to keep the session here.',
+  'topbar.keepOnLabel': 'Kept',
+  'topbar.keepOffLabel': 'Keep',
+  'topbar.clearAll': 'Clear',
+  'topbar.clearAllTitle': 'Delete everything this browser holds of the session',
+  'topbar.localeAriaLabel': 'Interface language',
+  'topbar.localeDe': 'DE',
+  'topbar.localeEn': 'EN',
+
+  // Formatting toolbar
+};

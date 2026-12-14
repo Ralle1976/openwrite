@@ -1,0 +1,128 @@
+/* Tabbed desktop ribbon */
+/* Tabbed Desktop Ribbon */
+.ow-ribbon {
+  display: flex;
+  flex-direction: column;
+  background: var(--ow-chrome);
+  border-bottom: 1px solid var(--ow-border);
+  flex-shrink: 0;
+}
+
+.ow-ribbon-tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  padding: 2px 14px 0;
+  background: var(--ow-chrome);
+  border-bottom: 1px solid var(--ow-border);
+}
+
+.ow-ribbon-tab-list {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.ow-ribbon-tab {
+  position: relative;
+  height: 27px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ow-ribbon-tab:hover {
+  background: var(--ow-chrome-hover);
+  color: var(--ow-text);
+}
+
+.ow-ribbon-tab.is-active {
+  background: var(--ow-paper);
+  color: var(--ow-accent);
+  font-weight: 600;
+  border-color: var(--ow-border);
+  border-top: 2px solid var(--ow-accent);
+  margin-bottom: -1px;
+  padding-bottom: 1px;
+}
+
+.ow-ribbon-tab.is-contextual {
+  color: var(--ow-accent);
+  background: rgba(31, 94, 75, 0.06);
+  border-color: rgba(31, 94, 75, 0.25);
+}
+
+.ow-ribbon-tab.is-contextual.is-active {
+  background: var(--ow-paper);
+  border-color: var(--ow-accent);
+  border-bottom-color: transparent;
+}
+
+.ow-ribbon-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.ow-ribbon-status-pill {
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--ow-border);
+  background: var(--ow-paper);
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ow-ribbon-status-pill.is-accent {
+  background: var(--ow-accent-soft);
+  border-color: rgba(31, 94, 75, 0.3);
+  color: var(--ow-accent);
+}
+
+.ow-ribbon-status-pill.is-warning {
+  background: #fef3c7;
+  border-color: rgba(161, 73, 8, 0.3);
+  color: var(--ow-warning);
+}
+
+.ow-ribbon-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ow-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ow-ribbon-collapse-btn:hover {
+  background: var(--ow-chrome-hover);
+  color: var(--ow-text);
+}
+

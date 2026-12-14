@@ -1,0 +1,289 @@
+/* Margin notes rail and find & replace bar */
+/* Comments / Margin Notes Rail */
+.ow-drawer-backdrop {
+  display: none;
+}
+
+.ow-comments-rail {
+  width: 268px;
+  background: var(--ow-chrome);
+  border-left: 1px solid var(--ow-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.ow-comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ow-border);
+}
+
+.ow-rail-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ow-text-muted);
+}
+
+.ow-comments-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ow-comments-filters {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ow-border);
+}
+
+.ow-filter-pill {
+  flex: 1;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.ow-filter-pill:hover {
+  background: var(--ow-chrome-hover);
+  color: var(--ow-text);
+}
+
+.ow-filter-pill.is-active {
+  background: var(--ow-paper);
+  border-color: var(--ow-border-strong);
+  color: var(--ow-accent);
+  font-weight: 600;
+}
+
+.ow-comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ow-comment-composer,
+.ow-comment-card {
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border);
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 150ms ease;
+}
+
+.ow-comment-card {
+  cursor: pointer;
+}
+
+.ow-comment-card:hover {
+  border-color: var(--ow-border-strong);
+}
+
+.ow-comment-card.is-active {
+  border-color: var(--ow-accent);
+  box-shadow: 0 0 0 1px rgba(31, 94, 75, 0.15);
+}
+
+.ow-comment-card.is-resolved {
+  opacity: 0.72;
+}
+
+.ow-comment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ow-comment-author {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ow-text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ow-comment-status {
+  font-family: var(--ow-font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.ow-comment-status.is-open {
+  background: rgba(180, 83, 9, 0.12);
+  color: var(--ow-warning);
+}
+
+.ow-comment-status.is-resolved {
+  background: var(--ow-accent-soft);
+  color: var(--ow-accent);
+}
+
+.ow-comment-thread-badge {
+  font-family: var(--ow-font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ow-chrome-hover);
+  color: var(--ow-text-muted);
+  white-space: nowrap;
+}
+
+.ow-comment-date {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--ow-text-muted);
+  white-space: nowrap;
+}
+
+.ow-comment-card.is-reply {
+  margin-left: 14px;
+  border-left: 2px solid var(--ow-border-strong);
+}
+
+.ow-comment-quote {
+  font-size: 11.5px;
+  color: var(--ow-text-muted);
+  border-left: 2px solid var(--ow-border-strong);
+  padding-left: 7px;
+  line-height: 1.35;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ow-comment-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ow-text);
+  word-break: break-word;
+}
+
+.ow-comment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.ow-comment-author-input,
+.ow-comment-textarea {
+  width: 100%;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-canvas);
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+.ow-comment-author-input:focus,
+.ow-comment-textarea:focus {
+  outline: none;
+  border-color: var(--ow-accent);
+  background: var(--ow-paper);
+}
+
+.ow-comment-composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ow-find-case-btn {
+  font-family: var(--ow-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Find & Replace Bar */
+.ow-find-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 10px auto;
+  padding: 8px 10px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
+}
+
+.ow-canvas-scroll.has-open-band > .ow-find-bar {
+  position: static;
+  width: fit-content;
+  max-width: calc(100% - var(--ow-canvas-pad-x));
+  margin: 0 var(--ow-canvas-pad-x) 12px auto;
+}
+
+.ow-find-input {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  width: 150px;
+  color: var(--ow-text);
+  background: var(--ow-canvas);
+}
+
+.ow-find-input:focus {
+  outline: none;
+  border-color: var(--ow-accent);
+  background: var(--ow-paper);
+}
+
+.ow-find-count {
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ow-text-muted);
+  min-width: 44px;
+  text-align: center;
+}
+
+/* Inline Find & Replace Match Highlighting (ProseMirror Decorations) */
+.ow-search-match {
+  background: rgba(250, 204, 21, 0.36);
+  border-radius: 2px;
+}
+
+.ow-search-match.is-active {
+  background: rgba(234, 88, 12, 0.28);
+  outline: 1.5px solid #ea580c;
+  border-radius: 2px;
+}
+

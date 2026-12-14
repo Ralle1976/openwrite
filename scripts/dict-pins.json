@@ -1,0 +1,44 @@
+{
+  "dictionaries": [
+    {
+      "id": "en_US",
+      "language": "en",
+      "origin": "https://github.com/LibreOffice/dictionaries",
+      "revision": "208a9fd80b2a182fe20f224cd615119c6323ae2e",
+      "license": "BSD-3-Clause AND MIT",
+      "licenseSource": "https://github.com/LibreOffice/dictionaries/blob/208a9fd80b2a182fe20f224cd615119c6323ae2e/en/README_en_US.txt",
+      "files": [
+        {
+          "name": "en.aff",
+          "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/208a9fd80b2a182fe20f224cd615119c6323ae2e/en/en_US.aff",
+          "sha256": "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e"
+        },
+        {
+          "name": "en.dic",
+          "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/208a9fd80b2a182fe20f224cd615119c6323ae2e/en/en_US.dic",
+          "sha256": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647"
+        }
+      ]
+    },
+    {
+      "id": "de_DE_frami",
+      "language": "de",
+      "origin": "https://github.com/LibreOffice/dictionaries",
+      "revision": "31bc2a1104a1cd175f900902f994c76dea35c763",
+      "license": "GPL-2.0-only OR GPL-3.0-only",
+      "licenseSource": "https://github.com/LibreOffice/dictionaries/blob/31bc2a1104a1cd175f900902f994c76dea35c763/de/README_de_DE_frami.txt",
+      "files": [
+        {
+          "name": "de.aff",
+          "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/31bc2a1104a1cd175f900902f994c76dea35c763/de/de_DE_frami.aff",
+          "sha256": "646bf3333ac69c23e9d794533ee5241d6f755c359e8fe10a648f87613743d594"
+        },
+        {
+          "name": "de.dic",
+          "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/31bc2a1104a1cd175f900902f994c76dea35c763/de/de_DE_frami.dic",
+          "sha256": "4ca3c958b0e5545910999bc246f668840bf8ede3df8e5e6790d05edd5a586c38"
+        }
+      ]
+    }
+  ]
+}

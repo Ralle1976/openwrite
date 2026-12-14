@@ -1,0 +1,70 @@
+/**
+ * English strings of the keyboard shortcuts modal, command palette, find & replace bar and status bar.
+ */
+export const enSuite = {
+  // Keyboard shortcuts modal
+  'shortcuts.title': 'Keyboard Shortcuts',
+  'shortcuts.closeLabel': 'Close Keyboard Shortcuts',
+  'shortcuts.close': 'Close',
+
+  // Command palette
+  'palette.ariaLabel': 'Command Palette',
+  'palette.placeholder': 'Type a command (export, format, preview, page setup...)',
+  'palette.filterAriaLabel': 'Filter commands',
+  'palette.listAriaLabel': 'Available commands',
+  'palette.empty': 'No matching commands for “{query}”',
+  'palette.hintNavigate': 'Navigate',
+  'palette.hintExecute': 'Execute',
+  'palette.hintClose': 'Close',
+  'palette.countOne': '{count} command',
+  'palette.countMany': '{count} commands',
+
+  // Find & replace bar
+  'find.ariaLabel': 'Find and Replace',
+  'find.findPlaceholder': 'Find...',
+  'find.replacePlaceholder': 'Replace with...',
+  'find.findAriaLabel': 'Find text',
+  'find.replaceAriaLabel': 'Replace text',
+  'find.matchCaseTitle': 'Match Case',
+  'find.previousTitle': 'Previous Match (Shift+Enter)',
+  'find.previousAriaLabel': 'Previous match',
+  'find.nextTitle': 'Next Match (Enter)',
+  'find.nextAriaLabel': 'Next match',
+  'find.replace': 'Replace',
+  'find.replaceCurrentAriaLabel': 'Replace current match',
+  'find.replaceAll': 'All',
+  'find.replaceAllAriaLabel': 'Replace all matches',
+  'find.closeTitle': 'Close (Esc)',
+  'find.closeAriaLabel': 'Close find and replace',
+
+  // Status bar
+  'statusBar.statsToggleAriaLabel': 'Toggle detailed document statistics',
+  'statusBar.statsTitle': 'Click for detailed document statistics',
+  'statusBar.popoverTitle': 'Document Statistics',
+  'statusBar.statWords': 'Words',
+  'statusBar.statCharactersWithSpaces': 'Characters (with spaces)',
+  'statusBar.statCharactersNoSpaces': 'Characters (no spaces)',
+  'statusBar.statParagraphs': 'Paragraphs',
+  'statusBar.statReadingTime': 'Estimated reading time',
+  'statusBar.statPages': 'Estimated pages',
+  'statusBar.wordsOne': '{count} word',
+  'statusBar.wordsMany': '{count} words',
+  'statusBar.characters': '{count} chars',
+  'statusBar.paragraphsOne': '{count} paragraph',
+  'statusBar.paragraphsMany': '{count} paragraphs',
+  'statusBar.readingMinutes': '{count} min read',
+  'statusBar.pagesOne': '~{count} page',
+  'statusBar.pagesMany': '~{count} pages',
+  'statusBar.modeLabel': 'Mode: {mode}',
+  'statusBar.modeWrite': 'Write',
+  'statusBar.modePreview': 'Paged Preview',
+  'statusBar.zoomAriaLabel': 'Zoom',
+  'statusBar.pageOfTotal': 'Page {page} of {total}',
+  'statusBar.proofingOk': 'Proofing: OK',
+  'statusBar.proofingIssues': 'Proofing: {count}',
+  'statusBar.localOnly': 'Local in browser',
+  'statusBar.imprint': 'Imprint',
+  'statusBar.privacy': 'Privacy Policy',
+  'statusBar.hub': 'OpenWrite Suite',
+
+};

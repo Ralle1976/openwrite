@@ -1,0 +1,78 @@
+/* Mail merge paste and online help box */
+/* Mail merge paste + online help box */
+.ow-merge-paste-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ow-merge-paste-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 8px;
+  border: 1px solid var(--ow-border);
+  border-radius: 5px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  resize: vertical;
+}
+
+.ow-merge-paste-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ow-help-online-box {
+  padding: 10px 12px;
+  border: 1px solid var(--ow-border);
+  border-left: 3px solid var(--ow-accent);
+  border-radius: 5px;
+  background: #f8fafc;
+}
+
+.ow-help-online-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ow-accent);
+}
+
+.ow-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ow-help-links a.ow-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media print {
+  .ow-starter-strip,
+  .ow-toc-actions,
+  .ow-image-handle,
+  .ow-image-width-badge,
+  .ow-changes-rail,
+  .ow-references-rail,
+  .ow-stats-drawer,
+  .ow-status-quickfix-popover {
+    display: none !important;
+  }
+
+  .ow-toc-block,
+  .ow-bibliography-block {
+    border-color: #d4cfc7;
+    background: #ffffff !important;
+  }
+}
+
