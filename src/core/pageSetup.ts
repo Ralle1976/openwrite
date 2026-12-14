@@ -1,5 +1,10 @@
 import { findHeaderFooterTokens, sanitizeBandTemplate } from './headerFooterTemplate';
 import { readBandRevisions } from './bandRevisions';
+import {
+  normalizePageBorder,
+  normalizePageColumns,
+  normalizePageWatermark,
+} from './pageLayout';
 import type {
   BandVariant,
   HeaderFooterConfig,
@@ -55,6 +60,7 @@ export const DEFAULT_PAGE_SETUP: PageSetup = {
     left: 'OpenWrite',
     right: 'Page {page} of {total}',
   },
+  columns: { count: 1, gapMm: 6, divider: false },
 };
 
 export const MIN_MARGIN_MM = 5;
@@ -99,12 +105,19 @@ export function normalizePageSetup(raw?: Partial<PageSetup> | null): PageSetup {
   const firstPage = readNamedBands(raw?.firstPage);
   const evenPage = readNamedBands(raw?.evenPage);
 
+  const columns = normalizePageColumns(raw?.columns) ?? DEFAULT_PAGE_SETUP.columns;
+  const watermark = normalizePageWatermark(raw?.watermark);
+  const pageBorder = normalizePageBorder(raw?.pageBorder);
+
   return {
     pageSize,
     orientation,
     marginsMm,
     header,
     footer,
+    columns,
+    ...(watermark ? { watermark } : {}),
+    ...(pageBorder ? { pageBorder } : {}),
     ...(firstPage ? { firstPage } : {}),
     ...(evenPage ? { evenPage } : {}),
   };

@@ -7,6 +7,7 @@ import {
   replaceSingleMatch,
   wrapMatchIndex,
   type TextMatch,
+  type FindMode,
 } from '../core/findReplace';
 import { useI18n } from '../i18n/context';
 import { SuiteFindBar } from './SuiteFindBar';
@@ -32,7 +33,9 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
   const [query, setQuery] = useState(initialQuery);
   const [replacement, setReplacement] = useState('');
   const [matchCase, setMatchCase] = useState(false);
+  const [findMode, setFindMode] = useState<FindMode>('plain');
   const [activeIdx, setActiveIdx] = useState(0);
+  const [regexError, setRegexError] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialQuery) {
@@ -40,12 +43,17 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
     }
   }, [initialQuery]);
 
-  const matches = editor && query ? findMatchesInDoc(editor.state.doc, query, matchCase) : [];
+  const { matches, error } = editor && query
+    ? findMatchesInDoc(editor.state.doc, query, matchCase, findMode)
+    : { matches: [], error: undefined };
+
+  setRegexError(error ?? null);
+
   const safeIdx = clampMatchIndex(activeIdx, matches.length);
 
   useEffect(() => {
     setActiveIdx(0);
-  }, [query, matchCase]);
+  }, [query, matchCase, findMode]);
 
   useEffect(() => {
     if (!editor) return;
@@ -58,7 +66,7 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
       matchCase,
       activeIndex: safeIdx,
     });
-  }, [editor, query, matchCase, safeIdx]);
+  }, [editor, query, matchCase, findMode, safeIdx]);
 
   useEffect(() => {
     return () => {
@@ -108,6 +116,9 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
       onQueryChange={setQuery}
       matchCase={matchCase}
       onMatchCaseChange={setMatchCase}
+      findMode={findMode}
+      onFindModeChange={setFindMode}
+      regexError={regexError}
       replacement={replacement}
       onReplacementChange={setReplacement}
       matchCount={matches.length}
@@ -135,6 +146,10 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
       replaceAllAriaLabel={t('find.replaceAllAriaLabel')}
       closeTitle={t('find.closeTitle')}
       closeAriaLabel={t('find.closeAriaLabel')}
+      regexTitle={t('find.regexTitle')}
+      regexAriaLabel={t('find.regexAriaLabel')}
+      wordTitle={t('find.wordTitle')}
+      wordAriaLabel={t('find.wordAriaLabel')}
     />
   );
 };

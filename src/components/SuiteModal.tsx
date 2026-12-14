@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 
-export type SuiteModalSize = 'compact' | 'default' | 'wide';
+export type SuiteModalSize = 'compact' | 'default' | 'wide' | 'small' | 'medium' | 'large';
 
 export interface SuiteModalProps {
   title?: React.ReactNode;

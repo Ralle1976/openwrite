@@ -1,15 +1,20 @@
 import { deCanvas } from './de.canvas';
 import { deChanges } from './de.changes';
 import { deCommands } from './de.commands';
+import { deCompare } from './de.compare';
 import { deCore } from './de.core';
+import { deEquation } from './de.equation';
 import { deFormat } from './de.format';
+import { deGoto } from './de.goto';
 import { deMerge } from './de.merge';
 import { dePageSetup } from './de.pageSetup';
 import { deProofing } from './de.proofing';
 import { deReferences } from './de.references';
 import { deRibbon } from './de.ribbon';
 import { deSuite } from './de.suite';
+import { deSymbols } from './de.symbols';
 import { deTable } from './de.table';
+import { deTables } from './de.tables';
 import type { Dictionary } from './types';
 
 /**
@@ -22,15 +27,20 @@ import type { Dictionary } from './types';
  */
 export const de: Dictionary = {
   ...deChanges,
+  ...deCompare,
   ...deMerge,
   ...dePageSetup,
   ...deProofing,
   ...deReferences,
   ...deTable,
+  ...deTables,
   ...deCore,
+  ...deEquation,
   ...deFormat,
+  ...deGoto,
   ...deCanvas,
   ...deSuite,
   ...deRibbon,
   ...deCommands,
+  ...deSymbols,
 };

@@ -1,11 +1,14 @@
 import React, { useEffect, useRef } from 'react';
-import { ChevronDown, ChevronUp, X } from 'lucide-react';
+import { SuiteFindOptions, type FindMode } from './SuiteFindOptions';
 
 export interface SuiteFindBarProps {
   query: string;
   onQueryChange: (query: string) => void;
   matchCase: boolean;
   onMatchCaseChange: (matchCase: boolean) => void;
+  findMode?: FindMode;
+  onFindModeChange?: (mode: FindMode) => void;
+  regexError?: string | null;
   replacement?: string;
   onReplacementChange?: (replacement: string) => void;
   matchCount: number;
@@ -34,20 +37,28 @@ export interface SuiteFindBarProps {
   replaceAllAriaLabel?: string;
   closeTitle?: string;
   closeAriaLabel?: string;
+  regexTitle?: string;
+  regexAriaLabel?: string;
+  wordTitle?: string;
+  wordAriaLabel?: string;
   className?: string;
 }
 
 /**
- * Shared find/replace bar shell (`@open-suite/ui` preview) with:
- * - Adapter callbacks (`onQueryChange`, `onNext`, `onPrev`, `onReplace`, `onReplaceAll`)
- * - Match counter (`active / total` with `aria-live="polite"`)
- * - Keyboard navigation (`Enter`/`F3`, `Shift+Enter`, `Escape`) and focus management
+ * Shared find/replace bar shell with:
+ * - Adapter callbacks
+ * - Match counter
+ * - Keyboard navigation and focus management
+ * - Regex and whole-word search modes
  */
 export const SuiteFindBar: React.FC<SuiteFindBarProps> = ({
   query,
   onQueryChange,
   matchCase,
   onMatchCaseChange,
+  findMode = 'plain',
+  onFindModeChange,
+  regexError = null,
   replacement = '',
   onReplacementChange,
   matchCount,
@@ -76,6 +87,10 @@ export const SuiteFindBar: React.FC<SuiteFindBarProps> = ({
   replaceAllAriaLabel = 'Replace all matches',
   closeTitle = 'Close (Esc)',
   closeAriaLabel = 'Close find and replace',
+  regexTitle = 'Regular Expression',
+  regexAriaLabel = 'Toggle regular expression search',
+  wordTitle = 'Whole Word',
+  wordAriaLabel = 'Toggle whole word search',
   className = '',
 }) => {
   const findInputRef = useRef<HTMLInputElement>(null);
@@ -87,9 +102,6 @@ export const SuiteFindBar: React.FC<SuiteFindBarProps> = ({
     targetRef.current?.focus();
     targetRef.current?.select();
   }, [focusTick, focusTarget, showReplace]);
-
-  const safeMatch =
-    matchCount <= 0 ? 0 : Math.min(Math.max(activeMatch, 0), matchCount - 1);
 
   const handleFindKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' || e.key === 'F3') {
@@ -117,48 +129,42 @@ export const SuiteFindBar: React.FC<SuiteFindBarProps> = ({
 
   return (
     <div className={`ow-find-bar ${className}`.trim()} role="dialog" aria-label={ariaLabel}>
-      <input
-        ref={findInputRef}
-        type="text"
-        className="ow-find-input"
-        placeholder={findPlaceholder}
-        aria-label={findAriaLabel}
-        value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
-        onKeyDown={handleFindKeyDown}
+      <div className="ow-find-input-group">
+        <input
+          ref={findInputRef}
+          type="text"
+          className="ow-find-input"
+          placeholder={findPlaceholder}
+          aria-label={findAriaLabel}
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          onKeyDown={handleFindKeyDown}
+          aria-invalid={Boolean(regexError)}
+        />
+      </div>
+
+      <SuiteFindOptions
+        matchCase={matchCase}
+        onMatchCaseChange={onMatchCaseChange}
+        findMode={findMode}
+        onFindModeChange={onFindModeChange}
+        regexError={regexError}
+        matchCount={matchCount}
+        activeMatch={activeMatch}
+        onNext={onNext}
+        onPrev={onPrev}
+        onReplace={onReplace}
+        onReplaceAll={onReplaceAll}
+        matchCaseTitle={matchCaseTitle}
+        previousTitle={previousTitle}
+        previousAriaLabel={previousAriaLabel}
+        nextTitle={nextTitle}
+        nextAriaLabel={nextAriaLabel}
+        regexTitle={regexTitle}
+        regexAriaLabel={regexAriaLabel}
+        wordTitle={wordTitle}
+        wordAriaLabel={wordAriaLabel}
       />
-      <button
-        type="button"
-        className={`ow-tool-btn ow-find-case-btn ${matchCase ? 'is-active' : ''}`}
-        aria-pressed={matchCase}
-        onClick={() => onMatchCaseChange(!matchCase)}
-        title={matchCaseTitle}
-      >
-        Aa
-      </button>
-      <span className="ow-find-count" aria-live="polite">
-        {matchCount <= 0 ? '0 / 0' : `${safeMatch + 1} / ${matchCount}`}
-      </span>
-      <button
-        type="button"
-        className="ow-tool-btn"
-        disabled={matchCount <= 0}
-        onClick={onPrev}
-        title={previousTitle}
-        aria-label={previousAriaLabel}
-      >
-        <ChevronUp size={14} />
-      </button>
-      <button
-        type="button"
-        className="ow-tool-btn"
-        disabled={matchCount <= 0}
-        onClick={onNext}
-        title={nextTitle}
-        aria-label={nextAriaLabel}
-      >
-        <ChevronDown size={14} />
-      </button>
 
       {showReplace && (
         <>
@@ -200,7 +206,7 @@ export const SuiteFindBar: React.FC<SuiteFindBarProps> = ({
         title={closeTitle}
         aria-label={closeAriaLabel}
       >
-        <X size={14} />
+        <span className="ow-icon-close">✕</span>
       </button>
     </div>
   );

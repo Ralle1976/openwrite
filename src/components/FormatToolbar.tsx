@@ -5,6 +5,7 @@ import { LinkPopover } from './LinkPopover';
 import { ChangesPanel } from './ChangesPanel';
 import { InsertGroup } from './InsertGroup';
 import { ProofingPanel } from './ProofingPanel';
+import { TypographyExtras } from './TypographyExtras';
 import type { ProofingController } from '../hooks/useProofing';
 import type { BandChange } from '../core/bandChangeReview';
 import type { TipTapNode } from '../types/document';
@@ -170,6 +171,8 @@ export const FormatToolbar: React.FC<FormatToolbarProps> = ({
         >
           <Code size={14} />
         </button>
+
+        <TypographyExtras editor={editor} disabled={disabled} />
         <LinkPopover editor={editor} disabled={disabled} onInvalidLink={onInvalidLink} />
       </div>
 

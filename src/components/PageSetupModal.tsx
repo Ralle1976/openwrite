@@ -13,6 +13,9 @@ import type { TranslationKey } from '../i18n/types';
 import type { PageMargins, PageSetup } from '../types/document';
 import { PageSetupOwnBands } from './PageSetupOwnBands';
 import { PageSetupPaperRow } from './PageSetupPaperRow';
+import { PageSetupColumns } from './PageSetupColumns';
+import { PageSetupWatermark } from './PageSetupWatermark';
+import { PageSetupPageBorder } from './PageSetupPageBorder';
 import { SuiteModal } from './SuiteModal';
 
 interface PageSetupModalProps {
@@ -121,6 +124,10 @@ export const PageSetupModal: React.FC<PageSetupModalProps> = ({
           ))}
         </div>
       </div>
+
+      <PageSetupColumns pageSetup={pageSetup} onChange={onChange} />
+      <PageSetupWatermark pageSetup={pageSetup} onChange={onChange} />
+      <PageSetupPageBorder pageSetup={pageSetup} onChange={onChange} />
 
       <div className="ow-setup-group">
         <label className="ow-checkbox-row">

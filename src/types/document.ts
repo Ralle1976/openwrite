@@ -122,6 +122,26 @@ export type OwnPageBands = FirstPageBands | EvenPageBands;
 /** The set of bands a half belongs to: the running ones, those of the first page, or those of the even pages. */
 export type BandVariant = 'running' | 'first' | 'even';
 
+export interface PageColumns {
+  count: 1 | 2 | 3;
+  gapMm: number;
+  divider: boolean;
+}
+
+export interface PageWatermark {
+  text: string;
+  angle: number;
+  opacity: number;
+  color: string;
+}
+
+export interface PageBorder {
+  style: 'solid' | 'dashed' | 'dotted';
+  widthPt: number;
+  color: string;
+  tint?: string;
+}
+
 export interface PageSetup {
   pageSize: PageSize;
   orientation: PageOrientation;
@@ -132,6 +152,12 @@ export interface PageSetup {
   firstPage?: FirstPageBands;
   /** The bands of the even pages, when the document prints them differently. */
   evenPage?: EvenPageBands;
+  /** Multi-column layout (1, 2, or 3 columns with gap and optional divider). */
+  columns?: PageColumns;
+  /** Page watermark (text, angle, opacity, color). */
+  watermark?: PageWatermark;
+  /** Page border and optional tint. */
+  pageBorder?: PageBorder;
 }
 
 export interface DocumentSource {

@@ -13,6 +13,8 @@ export interface ReplaceableTransaction {
   insertText(text: string, from: number, to?: number): unknown;
 }
 
+export type FindMode = 'plain' | 'regex' | 'word';
+
 /** A stretch of text that belongs to one searchable unit. */
 interface TextRun {
   text: string;
@@ -66,26 +68,64 @@ export function findMatchesInDoc(
   doc: SearchableDoc,
   query: string,
   matchCase = false,
-): TextMatch[] {
-  if (!query) return [];
-  const matches: TextMatch[] = [];
-  const needle = matchCase ? query : query.toLowerCase();
+  mode: FindMode = 'plain'
+): { matches: TextMatch[]; error?: string } {
+  if (!query) return { matches: [] };
 
-  for (const run of collectTextRuns(doc)) {
-    const haystack = matchCase ? run.text : run.text.toLowerCase();
-    let idx = 0;
-    while (idx <= haystack.length - needle.length) {
-      const found = haystack.indexOf(needle, idx);
-      if (found === -1) break;
-      const last = found + needle.length - 1;
-      // The match may start in one text node and end in the next one; both ends
-      // are mapped back to their real document positions.
-      matches.push({ from: run.positions[found], to: run.positions[last] + 1 });
-      idx = found + Math.max(1, query.length);
+  let regex: RegExp | null = null;
+
+  if (mode === 'regex') {
+    try {
+      const flags = matchCase ? 'g' : 'gi';
+      regex = new RegExp(query, flags);
+    } catch {
+      return { matches: [], error: 'Invalid regular expression' };
+    }
+  } else if (mode === 'word') {
+    try {
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const flags = matchCase ? 'g' : 'gi';
+      regex = new RegExp(`\\b${escaped}\\b`, flags);
+    } catch {
+      return { matches: [], error: 'Invalid word pattern' };
     }
   }
 
-  return matches;
+  const matches: TextMatch[] = [];
+
+  for (const run of collectTextRuns(doc)) {
+    const haystack = run.text;
+
+    if (regex) {
+      // Use regex for matching
+      let match;
+      while ((match = regex.exec(haystack)) !== null) {
+        const found = match.index;
+        const last = found + match[0].length - 1;
+        matches.push({ from: run.positions[found], to: run.positions[last] + 1 });
+        // Prevent infinite loop on zero-width matches
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+        }
+      }
+      // Reset regex lastIndex for next run
+      regex.lastIndex = 0;
+    } else {
+      // Plain text search
+      const needle = matchCase ? query : query.toLowerCase();
+      const searchHaystack = matchCase ? haystack : haystack.toLowerCase();
+      let idx = 0;
+      while (idx <= searchHaystack.length - needle.length) {
+        const found = searchHaystack.indexOf(needle, idx);
+        if (found === -1) break;
+        const last = found + needle.length - 1;
+        matches.push({ from: run.positions[found], to: run.positions[last] + 1 });
+        idx = found + Math.max(1, query.length);
+      }
+    }
+  }
+
+  return { matches, error: undefined };
 }
 
 /** Clamp a match index so it stays within [0, total - 1], or 0 when empty. */

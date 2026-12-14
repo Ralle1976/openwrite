@@ -19,6 +19,7 @@ import { FootnoteExtension } from '../extensions/footnote';
 import { ImageBlock } from '../extensions/imageBlock';
 import { PageBreak } from '../extensions/pageBreak';
 import { HeadingWithLayout, ParagraphWithLayout } from '../extensions/paragraphLayout';
+import { ParagraphWithSpacing, HeadingWithSpacing } from '../extensions/paragraphSpacing';
 import { Proofing } from '../extensions/proofing';
 import { ResizableTable } from '../extensions/resizableTable';
 import { TableColumnShares } from '../extensions/tableColumnWidths';
@@ -27,6 +28,8 @@ import { TableCell, TableHeader } from '../extensions/tableCell';
 import { TableOfContents } from '../extensions/tableOfContents';
 import { TextStyle } from '../extensions/textStyle';
 import { Deletion, Insertion, TrackChanges } from '../extensions/trackChanges';
+import { Subscript } from '../extensions/subscript';
+import { Superscript } from '../extensions/superscript';
 import type { DocumentSource, PageSetup, TipTapNode } from '../types/document';
 
 const ACCEPTED_DROP_IMAGE_RE = /\.(png|jpe?g|webp|gif)$/i;
@@ -106,41 +109,45 @@ export function useDocumentEditor({
   flushSaveRef.current = flushSave;
 
   const editor = useEditor({
-    extensions: [
-      StarterKit.configure({ paragraph: false, heading: false }),
-      ParagraphWithLayout,
-      HeadingWithLayout,
-      Underline,
-      TaskList,
-      TaskItem.configure({ nested: true }),
-      ResizableTable,
-      TableColumnShares,
-      TableRow,
-      TableHeader,
-      TableCell,
-      Link.configure({ openOnClick: false }),
-      CommentMark,
-      ImageBlock,
-      PageBreak,
-      FootnoteExtension,
-      Citation,
-      Bibliography.configure({
-        getSources: () => sourcesGetterRef.current?.() ?? [],
-        onOpenSourcesPanel: () => openSourcesPanelRef.current?.(),
-      }),
-      TableOfContents.configure({
-        getPageSetup: () => pageSetupRef.current,
-      }),
-      SearchHighlight,
-      TextStyle,
-      Insertion,
-      Deletion,
-      TrackChanges,
-      Proofing,
-      Placeholder.configure({
-        placeholder: () => placeholderRef.current,
-      }),
-    ],
+      extensions: [
+        StarterKit.configure({ paragraph: false, heading: false }),
+        ParagraphWithLayout,
+        HeadingWithLayout,
+        ParagraphWithSpacing,
+        HeadingWithSpacing,
+        Underline,
+        TaskList,
+        TaskItem.configure({ nested: true }),
+        ResizableTable,
+        TableColumnShares,
+        TableRow,
+        TableHeader,
+        TableCell,
+        Link.configure({ openOnClick: false }),
+        CommentMark,
+        ImageBlock,
+        PageBreak,
+        FootnoteExtension,
+        Citation,
+        Bibliography.configure({
+          getSources: () => sourcesGetterRef.current?.() ?? [],
+          onOpenSourcesPanel: () => openSourcesPanelRef.current?.(),
+        }),
+        TableOfContents.configure({
+          getPageSetup: () => pageSetupRef.current,
+        }),
+        SearchHighlight,
+        TextStyle,
+        Insertion,
+        Deletion,
+        TrackChanges,
+        Proofing,
+        Subscript,
+        Superscript,
+        Placeholder.configure({
+          placeholder: () => placeholderRef.current,
+        }),
+      ],
     content,
     autofocus: 'start',
     // The persisted session is hydrated asynchronously (IndexedDB is async-only),

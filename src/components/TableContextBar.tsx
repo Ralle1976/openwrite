@@ -9,11 +9,15 @@ import {
   Split,
   TableProperties,
   Trash2,
+  ArrowUpAZ,
+  ArrowDownAZ,
+  Sigma,
 } from 'lucide-react';
 import { TableAutoFormatMenu, TableBorderMenu, TableShadingMenu } from './TableCellStyleMenu';
 import { TableWidthMenu } from './TableWidthMenu';
 import { isHeaderCells } from '../core/tableHeader';
 import { useI18n } from '../i18n/context';
+import { sortTable, applyFormula } from '../core/tableCalc';
 
 export interface TableContextBarProps {
   editor: Editor | null;
@@ -175,6 +179,83 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
       <div className="ow-table-bar-group">
         <button
           type="button"
+          className="ow-tool-btn"
+          disabled={disabled}
+          onClick={() => run(() => sortTable(editor, getColumnIndex(editor), 'asc'))}
+          title={t('tableBar.sortAsc')}
+        >
+          <ArrowUpAZ size={14} />
+        </button>
+        <button
+          type="button"
+          className="ow-tool-btn"
+          disabled={disabled}
+          onClick={() => run(() => sortTable(editor, getColumnIndex(editor), 'desc'))}
+          title={t('tableBar.sortDesc')}
+        >
+          <ArrowDownAZ size={14} />
+        </button>
+        <div className="ow-tool-dropdown">
+          <button
+            type="button"
+            className="ow-tool-btn"
+            disabled={disabled}
+            title={t('tableBar.formulaAria')}
+            aria-label={t('tableBar.formulaAria')}
+            aria-haspopup="true"
+          >
+            <Sigma size={14} />
+          </button>
+          <div className="ow-tool-dropdown-menu" role="menu">
+            <button
+              type="button"
+              role="menuitem"
+              className="ow-tool-dropdown-item"
+              onClick={() => run(() => applyFormula(editor, 'SUM'))}
+            >
+              {t('tableBar.formulaSum')}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              className="ow-tool-dropdown-item"
+              onClick={() => run(() => applyFormula(editor, 'AVERAGE'))}
+            >
+              {t('tableBar.formulaAvg')}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              className="ow-tool-dropdown-item"
+              onClick={() => run(() => applyFormula(editor, 'COUNT'))}
+            >
+              {t('tableBar.formulaCount')}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              className="ow-tool-dropdown-item"
+              onClick={() => run(() => applyFormula(editor, 'MIN'))}
+            >
+              {t('tableBar.formulaMin')}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              className="ow-tool-dropdown-item"
+              onClick={() => run(() => applyFormula(editor, 'MAX'))}
+            >
+              {t('tableBar.formulaMax')}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <span className="ow-tool-divider" />
+
+      <div className="ow-table-bar-group">
+        <button
+          type="button"
           className="ow-tool-btn ow-btn-danger-subtle"
           disabled={disabled}
           onClick={() => run(() => editor.chain().focus().deleteRow().run())}
@@ -210,3 +291,30 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
     </div>
   );
 };
+
+/** Get the column index of the current cell selection. */
+function getColumnIndex(editor: Editor): number {
+  const selection = editor.state.selection;
+  if (!(selection instanceof CellSelection)) return 0;
+
+  const cell = selection.$anchorCell.nodeAfter;
+  if (!cell) return 0;
+
+  let colIndex = 0;
+  editor.state.doc.descendants((node) => {
+    if (node.type.name === 'table') {
+      const rows = node.content?.content ?? [];
+      for (const row of rows) {
+        const cells = row.content?.content ?? [];
+        const idx = cells.findIndex((c: any) => c === cell);
+        if (idx !== -1) {
+          colIndex = idx;
+          return false;
+        }
+      }
+    }
+    return true;
+  });
+
+  return colIndex;
+}
