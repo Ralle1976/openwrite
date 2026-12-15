@@ -1,5 +1,15 @@
 import { Mark } from '@tiptap/core';
 
+declare module '@tiptap/core' {
+  interface Commands<ReturnType> {
+    subscript: {
+      setSubscript: () => ReturnType;
+      toggleSubscript: () => ReturnType;
+      unsetSubscript: () => ReturnType;
+    };
+  }
+}
+
 /** Subscript mark (x₂). */
 export const Subscript = Mark.create({
   name: 'subscript',
@@ -32,19 +42,16 @@ export const Subscript = Mark.create({
     return {
       setSubscript:
         () =>
-        ({ commands }: any) => {
-          return commands.setMark(this.name);
-        },
+        ({ commands }) =>
+          commands.setMark(this.name),
       toggleSubscript:
         () =>
-        ({ commands }: any) => {
-          return commands.toggleMark(this.name);
-        },
+        ({ commands }) =>
+          commands.toggleMark(this.name),
       unsetSubscript:
         () =>
-        ({ commands }: any) => {
-          return commands.unsetMark(this.name);
-        },
+        ({ commands }) =>
+          commands.unsetMark(this.name),
     };
   },
 

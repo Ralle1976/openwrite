@@ -17,7 +17,7 @@ import { TableAutoFormatMenu, TableBorderMenu, TableShadingMenu } from './TableC
 import { TableWidthMenu } from './TableWidthMenu';
 import { isHeaderCells } from '../core/tableHeader';
 import { useI18n } from '../i18n/context';
-import { sortTable, applyFormula } from '../core/tableCalc';
+import { anchorCellColumn, sortTable, applyFormula } from '../core/tableCalc';
 
 export interface TableContextBarProps {
   editor: Editor | null;
@@ -181,7 +181,7 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
           type="button"
           className="ow-tool-btn"
           disabled={disabled}
-          onClick={() => run(() => sortTable(editor, getColumnIndex(editor), 'asc'))}
+          onClick={() => run(() => sortTable(editor, anchorCellColumn(editor), 'asc'))}
           title={t('tableBar.sortAsc')}
         >
           <ArrowUpAZ size={14} />
@@ -190,7 +190,7 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
           type="button"
           className="ow-tool-btn"
           disabled={disabled}
-          onClick={() => run(() => sortTable(editor, getColumnIndex(editor), 'desc'))}
+          onClick={() => run(() => sortTable(editor, anchorCellColumn(editor), 'desc'))}
           title={t('tableBar.sortDesc')}
         >
           <ArrowDownAZ size={14} />
@@ -291,30 +291,3 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
     </div>
   );
 };
-
-/** Get the column index of the current cell selection. */
-function getColumnIndex(editor: Editor): number {
-  const selection = editor.state.selection;
-  if (!(selection instanceof CellSelection)) return 0;
-
-  const cell = selection.$anchorCell.nodeAfter;
-  if (!cell) return 0;
-
-  let colIndex = 0;
-  editor.state.doc.descendants((node) => {
-    if (node.type.name === 'table') {
-      const rows = node.content?.content ?? [];
-      for (const row of rows) {
-        const cells = row.content?.content ?? [];
-        const idx = cells.findIndex((c: any) => c === cell);
-        if (idx !== -1) {
-          colIndex = idx;
-          return false;
-        }
-      }
-    }
-    return true;
-  });
-
-  return colIndex;
-}

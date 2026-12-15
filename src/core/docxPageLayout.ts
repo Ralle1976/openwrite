@@ -61,18 +61,10 @@ export function createWatermarkHeader(watermark: PageWatermark): Header {
   });
 }
 
-/** Apply all page layout features to a document section. */
-export function applyDocxPageLayout(
-  doc: Document,
-  pageSetup: PageSetup,
-): Document {
-  // This is a helper - the actual application happens during document construction
-  // by passing the right options to SectionProperties
-  return doc;
-}
-
 /** Build section properties options for docx Document constructor. */
-export function buildDocxSectionProperties(pageSetup: PageSetup): Parameters<typeof Document>[0]['sections'][0] {
+export function buildDocxSectionProperties(
+  pageSetup: PageSetup,
+): NonNullable<ConstructorParameters<typeof Document>[0]['sections']>[number] {
   const paper = { widthMm: 210, heightMm: 297 }; // Will be overridden by actual page size
   const isLandscape = pageSetup.orientation === 'landscape';
   const widthTwips = mmToTwips(isLandscape ? paper.heightMm : paper.widthMm);

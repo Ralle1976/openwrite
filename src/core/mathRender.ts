@@ -1,5 +1,5 @@
 /**
- * Offline Math Renderer: LaTeX subset to MathML/SVG.
+ * Offline Math Renderer: LaTeX subset to MathML, carried as an SVG image.
  *
  * Zero CDN - uses dynamic import of KaTeX (MIT licensed) in a lazy-loaded chunk.
  * Renders locally in the browser with no network calls.
@@ -59,25 +59,14 @@ export async function renderMath(
       output: 'mathml',
     });
 
-    // Render to SVG
-    const svg = katexModule.renderToString(latex, {
-      displayMode,
-      throwOnError,
-      strict,
-      output: 'svg',
-    });
-
-    return { mathml, svg };
+    return { mathml, svg: mathmlToSvg(mathml) };
   } catch (err) {
     const error = err instanceof Error ? err.message : 'Unknown math rendering error';
     if (throwOnError) throw err;
 
     // Return fallback
-    return {
-      mathml: `<math xmlns="http://www.w3.org/1998/Math/MathML"><merror><mtext>${escapeXml(error)}</mtext></merror></math>`,
-      svg: `<svg xmlns="http://www.w3.org/2000/svg"><text>${escapeXml(error)}</text></svg>`,
-      error,
-    };
+    const mathml = `<math xmlns="http://www.w3.org/1998/Math/MathML"><merror><mtext>${escapeXml(error)}</mtext></merror></math>`;
+    return { mathml, svg: mathmlToSvg(mathml), error };
   }
 }
 
@@ -104,24 +93,14 @@ export function renderMathSync(
       output: 'mathml',
     });
 
-    const svg = katexModule.renderToString(latex, {
-      displayMode,
-      throwOnError,
-      strict,
-      output: 'svg',
-    });
-
-    return { mathml, svg };
+    return { mathml, svg: mathmlToSvg(mathml) };
   } catch (err) {
     const error = err instanceof Error ? err.message : 'Unknown math rendering error';
     // throwOnError is captured from options in the try block
     if (options.throwOnError) throw err;
 
-    return {
-      mathml: `<math xmlns="http://www.w3.org/1998/Math/MathML"><merror><mtext>${escapeXml(error)}</mtext></merror></math>`,
-      svg: `<svg xmlns="http://www.w3.org/2000/svg"><text>${escapeXml(error)}</text></svg>`,
-      error,
-    };
+    const mathml = `<math xmlns="http://www.w3.org/1998/Math/MathML"><merror><mtext>${escapeXml(error)}</mtext></merror></math>`;
+    return { mathml, svg: mathmlToSvg(mathml), error };
   }
 }
 
@@ -181,9 +160,10 @@ export function validateLatex(latex: string): { valid: boolean; unsupported: str
   const unsupported: string[] = [];
   // This is a simple heuristic - real validation would need a proper parser
   const suspicious = latex.match(/\\[a-zA-Z]+/g) ?? [];
+  const categories: readonly (readonly string[])[] = Object.values(SUPPORTED_LATEX);
   for (const cmd of suspicious) {
     let found = false;
-    for (const category of Object.values(SUPPORTED_LATEX)) {
+    for (const category of categories) {
       if (category.includes(cmd)) {
         found = true;
         break;
@@ -194,6 +174,15 @@ export function validateLatex(latex: string): { valid: boolean; unsupported: str
     }
   }
   return { valid: unsupported.length === 0, unsupported };
+}
+
+/**
+ * KaTeX has no SVG output of its own, so the MathML travels in a
+ * `foreignObject`: the equation stays an image a document can hold, and the
+ * markup stays the one a browser renders natively.
+ */
+function mathmlToSvg(mathml: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="100%" height="100%">${mathml}</foreignObject></svg>`;
 }
 
 /** Escape XML special characters. */

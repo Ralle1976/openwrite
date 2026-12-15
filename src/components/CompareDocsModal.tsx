@@ -1,6 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useI18n } from '../i18n/context';
-import { parseDocToParagraphs, computeDiff, type DiffOp, type DocParagraph } from '../core/docCompare';
+import {
+  extractParagraphs,
+  parseDocToParagraphs,
+  computeDiff,
+  type DiffOp,
+  type DocParagraph,
+} from '../core/docCompare';
 import { SuiteModal } from './SuiteModal';
 
 interface CompareDocsModalProps {
@@ -29,45 +35,8 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
 
   // Extract paragraphs from current document on mount
   useEffect(() => {
-    const paras = extractParagraphsSync(currentDoc);
-    setCurrentParas(paras);
+    setCurrentParas(extractParagraphs(currentDoc));
   }, [currentDoc]);
-
-  function extractParagraphsSync(doc: any): DocParagraph[] {
-    const paragraphs: DocParagraph[] = [];
-    let index = 0;
-
-    function walk(node: any) {
-      if (node.type === 'paragraph' || node.type === 'heading' || node.type === 'blockquote') {
-        const text = node.textContent ?? '';
-        if (text.trim() || node.type === 'heading') {
-          paragraphs.push({
-            index: index++,
-            text,
-            html: nodeToHtmlSync(node),
-            nodeType: node.type,
-            attrs: node.attrs,
-          });
-        }
-      }
-      if (node.content) {
-        for (const child of node.content) {
-          walk(child);
-        }
-      }
-    }
-
-    walk(doc);
-    return paragraphs;
-  }
-
-  function nodeToHtmlSync(node: any): string {
-    const tag = node.type === 'heading' ? `h${node.attrs?.level ?? 1}` : node.type === 'blockquote' ? 'blockquote' : 'p';
-    const content = node.content
-      ? node.content.map(nodeToHtmlSync).join('')
-      : (node.text ?? '');
-    return `<${tag}>${content}</${tag}>`;
-  }
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

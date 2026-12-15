@@ -3,6 +3,7 @@ import type { Editor } from '@tiptap/react';
 import {
   clampMatchIndex,
   findMatchesInDoc,
+  findMatchesInDocWithError,
   replaceAllMatches,
   replaceSingleMatch,
   wrapMatchIndex,
@@ -35,7 +36,6 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
   const [matchCase, setMatchCase] = useState(false);
   const [findMode, setFindMode] = useState<FindMode>('plain');
   const [activeIdx, setActiveIdx] = useState(0);
-  const [regexError, setRegexError] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialQuery) {
@@ -43,11 +43,12 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
     }
   }, [initialQuery]);
 
+  // The error belongs to the query and the mode, so it is read with them
+  // instead of being kept in a state of its own.
   const { matches, error } = editor && query
-    ? findMatchesInDoc(editor.state.doc, query, matchCase, findMode)
+    ? findMatchesInDocWithError(editor.state.doc, query, matchCase, findMode)
     : { matches: [], error: undefined };
-
-  setRegexError(error ?? null);
+  const regexError = error ?? null;
 
   const safeIdx = clampMatchIndex(activeIdx, matches.length);
 
@@ -64,6 +65,7 @@ export const FindReplaceBar: React.FC<FindReplaceBarProps> = ({
     editor.commands.setSearchHighlight({
       query,
       matchCase,
+      mode: findMode,
       activeIndex: safeIdx,
     });
   }, [editor, query, matchCase, findMode, safeIdx]);

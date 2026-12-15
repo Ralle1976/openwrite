@@ -1,11 +1,13 @@
 import { Extension } from '@tiptap/core';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
 import { Decoration, DecorationSet } from '@tiptap/pm/view';
-import { clampMatchIndex, findMatchesInDoc } from '../core/findReplace';
+import { clampMatchIndex, findMatchesInDoc, type FindMode } from '../core/findReplace';
 
 export interface SearchHighlightState {
   query: string;
   matchCase: boolean;
+  /** The mode the find bar searches with, so the marks match its list. */
+  mode: FindMode;
   activeIndex: number;
 }
 
@@ -14,6 +16,7 @@ export const searchHighlightPluginKey = new PluginKey<SearchHighlightState>('sea
 const EMPTY_SEARCH_STATE: SearchHighlightState = {
   query: '',
   matchCase: false,
+  mode: 'plain',
   activeIndex: 0,
 };
 
@@ -39,6 +42,7 @@ export const SearchHighlight = Extension.create({
               tr.setMeta(searchHighlightPluginKey, {
                 query: options.query ?? '',
                 matchCase: Boolean(options.matchCase),
+                mode: options.mode ?? 'plain',
                 activeIndex: options.activeIndex ?? 0,
               }),
             );
@@ -63,12 +67,13 @@ export const SearchHighlight = Extension.create({
         state: {
           init: () => EMPTY_SEARCH_STATE,
           apply: (tr, prev) => {
-            const meta = tr.getMeta(searchHighlightPluginKey) as SearchHighlightState | undefined;
+            const meta = tr.getMeta(searchHighlightPluginKey) as Partial<SearchHighlightState> | undefined;
             if (meta) {
               return {
-                query: meta.query,
-                matchCase: meta.matchCase,
-                activeIndex: meta.activeIndex,
+                query: meta.query ?? '',
+                matchCase: Boolean(meta.matchCase),
+                mode: meta.mode ?? 'plain',
+                activeIndex: meta.activeIndex ?? 0,
               };
             }
             return prev;
@@ -80,7 +85,12 @@ export const SearchHighlight = Extension.create({
             if (!pluginState || !pluginState.query) {
               return DecorationSet.empty;
             }
-            const matches = findMatchesInDoc(state.doc, pluginState.query, pluginState.matchCase);
+            const matches = findMatchesInDoc(
+              state.doc,
+              pluginState.query,
+              pluginState.matchCase,
+              pluginState.mode,
+            );
             if (matches.length === 0) {
               return DecorationSet.empty;
             }

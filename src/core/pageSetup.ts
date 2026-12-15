@@ -105,7 +105,9 @@ export function normalizePageSetup(raw?: Partial<PageSetup> | null): PageSetup {
   const firstPage = readNamedBands(raw?.firstPage);
   const evenPage = readNamedBands(raw?.evenPage);
 
-  const columns = normalizePageColumns(raw?.columns) ?? DEFAULT_PAGE_SETUP.columns;
+  // Columns are serialized only when the setup names them: a document that
+  // never carried a column layout must not gain one in its stored copy.
+  const columns = normalizePageColumns(raw?.columns);
   const watermark = normalizePageWatermark(raw?.watermark);
   const pageBorder = normalizePageBorder(raw?.pageBorder);
 
@@ -115,7 +117,7 @@ export function normalizePageSetup(raw?: Partial<PageSetup> | null): PageSetup {
     marginsMm,
     header,
     footer,
-    columns,
+    ...(columns ? { columns } : {}),
     ...(watermark ? { watermark } : {}),
     ...(pageBorder ? { pageBorder } : {}),
     ...(firstPage ? { firstPage } : {}),

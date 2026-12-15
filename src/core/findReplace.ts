@@ -63,8 +63,11 @@ function collectTextRuns(doc: SearchableDoc): TextRun[] {
   return runs.filter((run) => run.text.length > 0);
 }
 
-/** Find all non-overlapping text matches within a ProseMirror-compatible document. */
-export function findMatchesInDoc(
+/**
+ * Find all non-overlapping text matches together with the reason a pattern
+ * was refused. A caller that only shows the matches reads `findMatchesInDoc`.
+ */
+export function findMatchesInDocWithError(
   doc: SearchableDoc,
   query: string,
   matchCase = false,
@@ -101,12 +104,14 @@ export function findMatchesInDoc(
       let match;
       while ((match = regex.exec(haystack)) !== null) {
         const found = match.index;
-        const last = found + match[0].length - 1;
-        matches.push({ from: run.positions[found], to: run.positions[last] + 1 });
-        // Prevent infinite loop on zero-width matches
+        // A pattern that matches nothing has no range to replace, and stepping
+        // over it keeps the loop finite.
         if (match[0].length === 0) {
           regex.lastIndex++;
+          continue;
         }
+        const last = found + match[0].length - 1;
+        matches.push({ from: run.positions[found], to: run.positions[last] + 1 });
       }
       // Reset regex lastIndex for next run
       regex.lastIndex = 0;
@@ -126,6 +131,16 @@ export function findMatchesInDoc(
   }
 
   return { matches, error: undefined };
+}
+
+/** Find all non-overlapping text matches within a ProseMirror-compatible document. */
+export function findMatchesInDoc(
+  doc: SearchableDoc,
+  query: string,
+  matchCase = false,
+  mode: FindMode = 'plain'
+): TextMatch[] {
+  return findMatchesInDocWithError(doc, query, matchCase, mode).matches;
 }
 
 /** Clamp a match index so it stays within [0, total - 1], or 0 when empty. */

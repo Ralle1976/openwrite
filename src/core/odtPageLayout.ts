@@ -13,7 +13,6 @@ import type { PageSetup, PageColumns, PageWatermark, PageBorder } from '../types
 export function buildOdtColumns(columns: PageColumns): string {
   if (columns.count <= 1) return '';
 
-  const columnWidthMm = 100; // Will be calculated based on page width and gaps
   const gapMm = columns.gapMm;
 
   let columnsXml = `<style:columns fo:column-count="${columns.count}" fo:column-gap="${gapMm.toFixed(1)}mm"`;

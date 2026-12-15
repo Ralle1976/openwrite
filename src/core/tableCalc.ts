@@ -3,6 +3,7 @@
  */
 
 import type { Editor } from '@tiptap/react';
+import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { CellSelection } from '@tiptap/pm/tables';
 
 /** Sort direction. */
@@ -18,29 +19,41 @@ function parseCellValue(text: string): number | null {
   return Number.isFinite(num) ? num : null;
 }
 
-/** Get all cells in a column above the given cell (excluding header). */
-function getCellsAbove(editor: Editor, colIndex: number, rowIndex: number): string[] {
-  const values: string[] = [];
-  const { state } = editor;
-  const { doc } = state;
+function rowsOf(table: ProseMirrorNode): ProseMirrorNode[] {
+  return [...(table.content?.content ?? [])];
+}
 
-  doc.descendants((node, pos) => {
-    if (node.type.name === 'table') {
-      const rows = node.content?.content ?? [];
-      for (let r = 1; r < rowIndex && r < rows.length; r++) { // Start at 1 to skip header
-        const row = rows[r];
-        const cell = row.content?.content?.[colIndex];
-        if (cell) {
-          const text = cell.textContent ?? '';
-          values.push(text);
-        }
-      }
-      return false; // Don't descend further
-    }
-    return true;
-  });
+function cellsOf(row: ProseMirrorNode | undefined): ProseMirrorNode[] {
+  return [...(row?.content?.content ?? [])];
+}
 
-  return values;
+/** The table the selection sits in, with the position it starts at. */
+function tableAtSelection(editor: Editor): { node: ProseMirrorNode; pos: number } | null {
+  const { selection } = editor.state;
+  // A cell selection resolves before its anchor cell, which is the position
+  // inside the row the caret of a text selection would be in.
+  const $pos = selection instanceof CellSelection ? selection.$anchorCell : selection.$from;
+  for (let depth = $pos.depth; depth > 0; depth--) {
+    const node = $pos.node(depth);
+    if (node.type.name === 'table') return { node, pos: $pos.before(depth) };
+  }
+  return null;
+}
+
+/** The column the anchor cell of a cell selection sits in. */
+export function anchorCellColumn(editor: Editor): number {
+  const { selection } = editor.state;
+  if (!(selection instanceof CellSelection)) return 0;
+
+  const table = tableAtSelection(editor);
+  const cell = selection.$anchorCell.nodeAfter;
+  if (!table || !cell) return 0;
+
+  for (const row of rowsOf(table.node)) {
+    const index = cellsOf(row).findIndex((candidate) => candidate === cell);
+    if (index !== -1) return index;
+  }
+  return 0;
 }
 
 /** Apply a formula to the selected cell. */
@@ -49,115 +62,84 @@ export function applyFormula(editor: Editor, formula: FormulaType): boolean {
   const selection = state.selection;
 
   if (!(selection instanceof CellSelection)) return false;
-  if (selection.$anchorCell.pos === selection.$headCell.pos) {
-    // Single cell selected
-    const cell = selection.$anchorCell.nodeAfter;
-    if (!cell) return false;
+  // A formula belongs to one cell, so a selection of several cells has none.
+  if (selection.$anchorCell.pos !== selection.$headCell.pos) return false;
 
-    // Find column and row index
-    let colIndex = -1;
-    let rowIndex = -1;
-    let tableNode: any = null;
+  const cell = selection.$anchorCell.nodeAfter;
+  const table = tableAtSelection(editor);
+  if (!cell || !table) return false;
 
-    state.doc.descendants((node, pos) => {
-      if (node.type.name === 'table') {
-        const rows = node.content?.content ?? [];
-        for (let r = 0; r < rows.length; r++) {
-          const row = rows[r];
-          const cells = row.content?.content ?? [];
-          for (let c = 0; c < cells.length; c++) {
-            if (cells[c] === cell) {
-              colIndex = c;
-              rowIndex = r;
-              tableNode = node;
-              return false;
-            }
-          }
-        }
-      }
-      return true;
-    });
-
-    if (colIndex === -1 || rowIndex === -1) return false;
-
-    // Get values from above
-    const values = getCellsAbove(editor, colIndex, rowIndex);
-    const numbers = values.map(parseCellValue).filter((v): v is number => v !== null);
-
-    if (numbers.length === 0) return false;
-
-    let result: number;
-    switch (formula) {
-      case 'SUM':
-        result = numbers.reduce((a, b) => a + b, 0);
-        break;
-      case 'AVERAGE':
-        result = numbers.reduce((a, b) => a + b, 0) / numbers.length;
-        break;
-      case 'COUNT':
-        result = numbers.length;
-        break;
-      case 'MIN':
-        result = Math.min(...numbers);
-        break;
-      case 'MAX':
-        result = Math.max(...numbers);
-        break;
-      default:
-        return false;
+  const rows = rowsOf(table.node);
+  let rowIndex = -1;
+  let colIndex = -1;
+  for (let r = 0; r < rows.length; r++) {
+    const index = cellsOf(rows[r]).findIndex((candidate) => candidate === cell);
+    if (index !== -1) {
+      rowIndex = r;
+      colIndex = index;
+      break;
     }
+  }
+  if (rowIndex === -1 || colIndex === -1) return false;
 
-    // Format result
-    const resultText = Number.isInteger(result) ? String(result) : result.toFixed(2);
+  // The header row is never part of a formula.
+  const numbers = rows
+    .slice(1, rowIndex)
+    .map((row) => parseCellValue(cellsOf(row)[colIndex]?.textContent ?? ''))
+    .filter((value): value is number => value !== null);
+  if (numbers.length === 0) return false;
 
-    // Update cell content
-    const tr = state.tr;
-    const cellPos = selection.$anchorCell.pos;
-    tr.delete(cellPos + 1, cellPos + 1 + cell.nodeSize - 2);
-    tr.insertText(resultText, cellPos + 1);
-    editor.view.dispatch(tr);
-
-    return true;
+  let result: number;
+  switch (formula) {
+    case 'SUM':
+      result = numbers.reduce((a, b) => a + b, 0);
+      break;
+    case 'AVERAGE':
+      result = numbers.reduce((a, b) => a + b, 0) / numbers.length;
+      break;
+    case 'COUNT':
+      result = numbers.length;
+      break;
+    case 'MIN':
+      result = Math.min(...numbers);
+      break;
+    case 'MAX':
+      result = Math.max(...numbers);
+      break;
+    default:
+      return false;
   }
 
-  return false;
+  // Format result
+  const resultText = Number.isInteger(result) ? String(result) : result.toFixed(2);
+
+  // The cell keeps a block of its own: the result replaces the content of the
+  // cell, which sits one position behind its start.
+  const cellPos = selection.$anchorCell.pos;
+  const paragraph = state.schema.nodes.paragraph.create(null, state.schema.text(resultText));
+  const tr = state.tr.replaceWith(cellPos + 1, cellPos + cell.nodeSize - 1, paragraph);
+  editor.view.dispatch(tr);
+
+  return true;
 }
 
 /** Sort table by column. */
 export function sortTable(editor: Editor, columnIndex: number, direction: SortDirection): boolean {
   const { state } = editor;
-  const { doc } = state;
+  const table = tableAtSelection(editor);
+  if (!table) return false;
 
-  let tableNode: any = null;
-  let tablePos = -1;
-  let rows: any[] = [];
-  let headerRow: any = null;
+  const rows = rowsOf(table.node);
+  if (rows.length <= 1) return false;
 
-  doc.descendants((node, pos) => {
-    if (node.type.name === 'table') {
-      tableNode = node;
-      tablePos = pos;
-      rows = node.content?.content ?? [];
-      if (rows.length > 0) {
-        headerRow = rows[0]; // Assume first row is header
-      }
-      return false;
-    }
-    return true;
+  // The first row is the header, so it keeps its place.
+  const [headerRow, ...dataRows] = rows;
+  const sortable = dataRows.map((row) => {
+    const text = cellsOf(row)[columnIndex]?.textContent ?? '';
+    return { row, sortValue: parseCellValue(text) ?? text };
   });
 
-  if (!tableNode || rows.length <= 1) return false;
-
-  // Extract data rows (skip header)
-  const dataRows = rows.slice(1).map((row, idx) => {
-    const cells = row.content?.content ?? [];
-    const cell = cells[columnIndex];
-    const text = cell?.textContent ?? '';
-    return { row, index: idx, text, sortValue: parseCellValue(text) ?? text };
-  });
-
-  // Sort
-  dataRows.sort((a, b) => {
+  sortable.sort((a, b) => {
     const aVal = a.sortValue;
     const bVal = b.sortValue;
 
@@ -169,12 +151,12 @@ export function sortTable(editor: Editor, columnIndex: number, direction: SortDi
       : String(bVal).localeCompare(String(aVal));
   });
 
-  // Rebuild table with sorted rows
-  const tr = state.tr;
-  const newRows = [headerRow, ...dataRows.map((d) => d.row)];
-  const newTable = tableNode.type.create(tableNode.attrs, newRows);
-
-  tr.replace(tablePos + 1, tablePos + 1 + tableNode.nodeSize - 2, newTable);
+  const newTable = table.node.type.create(
+    table.node.attrs,
+    [headerRow, ...sortable.map((entry) => entry.row)],
+  );
+  // The whole table node is replaced, so no table ends up inside another.
+  const tr = state.tr.replaceWith(table.pos, table.pos + table.node.nodeSize, newTable);
   editor.view.dispatch(tr);
 
   return true;
@@ -182,18 +164,8 @@ export function sortTable(editor: Editor, columnIndex: number, direction: SortDi
 
 /** Check if first row is header row. */
 export function isHeaderRow(editor: Editor): boolean {
-  const { state } = editor;
-  const { selection } = state;
-
-  for (let depth = selection.$from.depth; depth > 0; depth--) {
-    const node = selection.$from.node(depth);
-    if (node.type.name === 'table') {
-      const firstRow = node.firstChild;
-      if (firstRow) {
-        const cells = firstRow.content?.content ?? [];
-        return cells.every((cell: any) => cell.type.name === 'tableHeader');
-      }
-    }
-  }
-  return false;
+  const table = tableAtSelection(editor);
+  const firstRow = table?.node.firstChild;
+  if (!firstRow) return false;
+  return cellsOf(firstRow).every((cell) => cell.type.name === 'tableHeader');
 }

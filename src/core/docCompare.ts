@@ -5,9 +5,7 @@
 
 import type { TipTapNode } from '../types/document';
 import { marked } from 'marked';
-import { importDocx } from './docxImport';
-import { importOdt } from './odtImport';
-import { parseHtmlToDoc } from './htmlTagReader';
+import { escapeHtml } from './htmlText';
 
 export interface DocParagraph {
   index: number;
@@ -23,42 +21,76 @@ export interface DiffOp {
   index?: number; // For equal ops, index in original
 }
 
+/** The blocks a comparison shows. */
+const BLOCK_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, blockquote';
+
 /** Parse document to paragraphs for comparison. */
 export async function parseDocToParagraphs(
   file: File,
   onProgress?: (stage: string) => void
 ): Promise<DocParagraph[]> {
   const ext = file.name.toLowerCase().split('.').pop() ?? '';
-  let doc: TipTapNode;
 
   onProgress?.('loading');
 
+  // The codecs stay behind a dynamic import, so comparing a document never
+  // pulls the heavy importers into the chunk that opened the dialog.
   if (ext === 'docx') {
-    const arrayBuffer = await file.arrayBuffer();
-    const result = await importDocx(arrayBuffer);
-    doc = result.doc;
-  } else if (ext === 'odt') {
-    const arrayBuffer = await file.arrayBuffer();
-    const result = await importOdt(arrayBuffer);
-    doc = result.doc;
-  } else if (ext === 'md' || ext === 'markdown') {
-    const text = await file.text();
-    const html = await marked.parse(text, { async: true });
-    doc = parseHtmlToDoc(html);
-  } else if (ext === 'json' || ext === 'openwrite') {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    doc = parsed.doc;
-  } else {
-    throw new Error('Unsupported file format for comparison');
+    const [{ importDocxBuffer }, arrayBuffer] = await Promise.all([
+      import('./docxCodec'),
+      file.arrayBuffer(),
+    ]);
+    return fromHtml((await importDocxBuffer(arrayBuffer)).html, onProgress);
   }
 
+  if (ext === 'odt') {
+    const [{ importOdtBuffer }, arrayBuffer] = await Promise.all([
+      import('./odtCodec'),
+      file.arrayBuffer(),
+    ]);
+    return fromHtml((await importOdtBuffer(arrayBuffer, file.name)).html, onProgress);
+  }
+
+  if (ext === 'md' || ext === 'markdown') {
+    return fromHtml(await marked.parse(await file.text(), { async: true }), onProgress);
+  }
+
+  if (ext === 'json' || ext === 'openwrite') {
+    const parsed = JSON.parse(await file.text()) as { doc?: TipTapNode };
+    onProgress?.('parsing');
+    return extractParagraphs(parsed.doc ?? { type: 'doc' });
+  }
+
+  throw new Error('Unsupported file format for comparison');
+}
+
+/** Read the blocks of an imported HTML document for diffing. */
+function fromHtml(html: string, onProgress?: (stage: string) => void): DocParagraph[] {
   onProgress?.('parsing');
-  return extractParagraphs(doc);
+
+  const parsed = new DOMParser().parseFromString(html, 'text/html');
+  const paragraphs: DocParagraph[] = [];
+  let index = 0;
+
+  for (const element of parsed.body.querySelectorAll(BLOCK_SELECTOR)) {
+    const tag = element.tagName;
+    const nodeType = tag === 'BLOCKQUOTE' ? 'blockquote' : tag === 'P' ? 'paragraph' : 'heading';
+    const text = element.textContent ?? '';
+    if (!text.trim() && nodeType !== 'heading') continue;
+    paragraphs.push({
+      index: index++,
+      text,
+      html: element.outerHTML,
+      nodeType,
+      ...(nodeType === 'heading' ? { attrs: { level: Number(tag.slice(1)) } } : {}),
+    });
+  }
+
+  return paragraphs;
 }
 
 /** Extract paragraphs from TipTap document for diffing. */
-function extractParagraphs(doc: TipTapNode): DocParagraph[] {
+export function extractParagraphs(doc: TipTapNode): DocParagraph[] {
   const paragraphs: DocParagraph[] = [];
   let index = 0;
 
@@ -97,14 +129,29 @@ function getTextContent(node: TipTapNode): string {
   return '';
 }
 
+/** The marks a comparison shows, as the tags they stand for. */
+const MARK_TAGS: Record<string, string> = {
+  bold: 'strong',
+  italic: 'em',
+  underline: 'u',
+  strike: 's',
+  code: 'code',
+};
+
 /** Simple node to HTML conversion for comparison display. */
 function nodeToHtml(node: TipTapNode): string {
+  if (node.type === 'text') {
+    // The text of a stored document is escaped: the comparison renders it.
+    const text = escapeHtml(node.text ?? '');
+    return (node.marks ?? []).reduce(
+      (html, mark) => (MARK_TAGS[mark.type] ? `<${MARK_TAGS[mark.type]}>${html}</${MARK_TAGS[mark.type]}>` : html),
+      text,
+    );
+  }
+
   const tag = node.type === 'heading' ? `h${node.attrs?.level ?? 1}` : node.type === 'blockquote' ? 'blockquote' : 'p';
-  const attrs = node.attrs ? Object.entries(node.attrs).map(([k, v]) => `${k}="${v}"`).join(' ') : '';
-  const content = node.content
-    ? node.content.map(nodeToHtml).join('')
-    : (node.text ?? '');
-  return attrs ? `<${tag} ${attrs}>${content}</${tag}>` : `<${tag}>${content}</${tag}>`;
+  const content = (node.content ?? []).map(nodeToHtml).join('');
+  return `<${tag}>${content}</${tag}>`;
 }
 
 /** Compute diff between two paragraph arrays using LCS (Longest Common Subsequence). */

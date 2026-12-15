@@ -31,8 +31,6 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
   const [changeCaseMenu, setChangeCaseMenu] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  if (!editor) return null;
-
   // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -43,6 +41,8 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  if (!editor) return null;
 
   const handleFormatPainterClick = (_e: React.MouseEvent) => {
     if (formatPainterLocked) {
@@ -80,7 +80,7 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
   };
 
   const handleChangeCase = (mode: CaseMode) => {
-    editor.chain().focus().run(changeCaseCommand(mode));
+    editor.chain().focus().command(changeCaseCommand(mode)).run();
     setChangeCaseMenu(null);
   };
 

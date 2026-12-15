@@ -18,7 +18,6 @@ import { CommentMark } from '../extensions/commentMark';
 import { FootnoteExtension } from '../extensions/footnote';
 import { ImageBlock } from '../extensions/imageBlock';
 import { PageBreak } from '../extensions/pageBreak';
-import { HeadingWithLayout, ParagraphWithLayout } from '../extensions/paragraphLayout';
 import { ParagraphWithSpacing, HeadingWithSpacing } from '../extensions/paragraphSpacing';
 import { Proofing } from '../extensions/proofing';
 import { ResizableTable } from '../extensions/resizableTable';
@@ -111,8 +110,6 @@ export function useDocumentEditor({
   const editor = useEditor({
       extensions: [
         StarterKit.configure({ paragraph: false, heading: false }),
-        ParagraphWithLayout,
-        HeadingWithLayout,
         ParagraphWithSpacing,
         HeadingWithSpacing,
         Underline,

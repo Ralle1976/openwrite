@@ -1,5 +1,15 @@
 import { Mark } from '@tiptap/core';
 
+declare module '@tiptap/core' {
+  interface Commands<ReturnType> {
+    superscript: {
+      setSuperscript: () => ReturnType;
+      toggleSuperscript: () => ReturnType;
+      unsetSuperscript: () => ReturnType;
+    };
+  }
+}
+
 /** Superscript mark (x²). */
 export const Superscript = Mark.create({
   name: 'superscript',
@@ -32,19 +42,16 @@ export const Superscript = Mark.create({
     return {
       setSuperscript:
         () =>
-        ({ commands }: any) => {
-          return commands.setMark(this.name);
-        },
+        ({ commands }) =>
+          commands.setMark(this.name),
       toggleSuperscript:
         () =>
-        ({ commands }: any) => {
-          return commands.toggleMark(this.name);
-        },
+        ({ commands }) =>
+          commands.toggleMark(this.name),
       unsetSuperscript:
         () =>
-        ({ commands }: any) => {
-          return commands.unsetMark(this.name);
-        },
+        ({ commands }) =>
+          commands.unsetMark(this.name),
     };
   },
 

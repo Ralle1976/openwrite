@@ -9,8 +9,8 @@
  * Uses ProseMirror Decoration API for visual indicators.
  */
 
-import { Plugin, PluginKey, Decoration, DecorationSet } from '@tiptap/pm/state';
-import { EditorView } from '@tiptap/pm/view';
+import { Plugin, PluginKey } from '@tiptap/pm/state';
+import { Decoration, DecorationSet } from '@tiptap/pm/view';
 
 export const formattingMarksKey = new PluginKey('formattingMarks');
 
@@ -89,7 +89,7 @@ export function createFormattingMarksPlugin(config: Partial<FormattingMarksConfi
     key: formattingMarksKey,
     state: {
       init: (_, { doc }) => createDecorations(doc, fullConfig),
-      apply: (tr, decorations, oldState, newState) => {
+      apply: (tr, decorations) => {
         if (tr.docChanged || tr.selectionSet) {
           return createDecorations(tr.doc, fullConfig);
         }
@@ -101,27 +101,10 @@ export function createFormattingMarksPlugin(config: Partial<FormattingMarksConfi
         return formattingMarksKey.getState(state);
       },
     },
-    view: (view: EditorView) => {
-      return {
-        update: (view: EditorView, prevState: any) => {
-          const newConfig = formattingMarksKey.getState(view.state);
-          // Config changes are handled by re-creating the plugin
-        },
-      };
-    },
   });
 }
 
-/** Helper to get current formatting marks state. */
-export function getFormattingMarksState(state: any): FormattingMarksConfig | undefined {
+/** The decorations the plugin currently holds. */
+export function getFormattingMarksState(state: any): DecorationSet | undefined {
   return formattingMarksKey.getState(state);
-}
-
-/** Helper to update formatting marks config (requires plugin recreation). */
-export function updateFormattingMarksConfig(
-  _editor: any,
-  _config: Partial<FormattingMarksConfig>
-): void {
-  // The plugin needs to be recreated with new config
-  // This is handled by the editor's plugin management
 }

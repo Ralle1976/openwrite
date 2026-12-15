@@ -1,5 +1,13 @@
-import Heading from '@tiptap/extension-heading';
-import Paragraph from '@tiptap/extension-paragraph';
+import { HeadingWithLayout, ParagraphWithLayout } from './paragraphLayout';
+
+declare module '@tiptap/core' {
+  interface Commands<ReturnType> {
+    paragraphSpacing: {
+      setParagraphSpacing: (spaceBefore: number | null, spaceAfter: number | null) => ReturnType;
+      setParagraphIndent: (firstLineIndent: number | null, hangingIndent: number | null) => ReturnType;
+    };
+  }
+}
 
 /** Paragraph spacing before/after in points. */
 const MIN_SPACING_PT = 0;
@@ -105,7 +113,12 @@ const spacingAttributes = {
   },
 };
 
-export const ParagraphWithSpacing = Paragraph.extend({
+/**
+ * The spacing rides on the paragraph and the heading the editor already
+ * registers: a second extension of the same name would replace the first one
+ * and take the layout attributes with it.
+ */
+export const ParagraphWithSpacing = ParagraphWithLayout.extend({
   addAttributes() {
     return {
       ...this.parent?.(),
@@ -134,7 +147,7 @@ export const ParagraphWithSpacing = Paragraph.extend({
   },
 });
 
-export const HeadingWithSpacing = Heading.extend({
+export const HeadingWithSpacing = HeadingWithLayout.extend({
   addAttributes() {
     return {
       ...this.parent?.(),

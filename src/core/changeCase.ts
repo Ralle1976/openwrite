@@ -2,6 +2,8 @@
  * Change Case utility: transform text to UPPER, lower, or Title Case.
  */
 
+import type { Command } from '@tiptap/core';
+
 export type CaseMode = 'upper' | 'lower' | 'title';
 
 /** Convert a string to the specified case. */
@@ -49,20 +51,18 @@ function capitalize(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
 }
 
-/** TipTap command for changing case of selection. */
-export function changeCaseCommand(mode: CaseMode) {
-  return ({ editor, chain, tr }: any) => {
-    const { selection } = editor.state;
-    if (selection.empty) return false;
+/** TipTap command that rewrites the selected text in the given case. */
+export function changeCaseCommand(mode: CaseMode): Command {
+  return ({ state, dispatch }) => {
+    const { from, to, empty } = state.selection;
+    if (empty) return false;
 
-    const { from, to } = selection;
-    const text = editor.state.doc.textBetween(from, to, ' ');
-    const transformed = changeCase(text, mode);
-
-    return chain()
-      .focus()
-      .deleteRange({ from, to })
-      .insertContent(transformed)
-      .run();
+    const text = state.doc.textBetween(from, to, ' ');
+    if (dispatch) {
+      // `insertText` keeps the marks of the replaced text, so a bold word
+      // stays bold when only its case changes.
+      dispatch(state.tr.insertText(changeCase(text, mode), from, to));
+    }
+    return true;
   };
 }
