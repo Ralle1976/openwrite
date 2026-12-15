@@ -109,7 +109,10 @@
   gap: 6px;
 }
 
-.ow-margin-grid {
+.ow-margin-grid,
+.ow-columns-grid,
+.ow-watermark-grid,
+.ow-border-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
@@ -132,6 +135,7 @@
   border-radius: 4px;
   background: var(--ow-paper);
   color: var(--ow-text);
+  font-family: var(--ow-font-ui);
   font-size: 12.5px;
 }
 
@@ -144,6 +148,119 @@
 .ow-hf-field input:focus {
   outline: 2px solid var(--ow-accent-soft);
   border-color: var(--ow-accent);
+}
+
+/* A field with a unit or readout beside its control: the caption spans both
+   columns, the control takes the first, the unit the second. */
+.ow-columns-field,
+.ow-watermark-field,
+.ow-border-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 0;
+  font-size: 12px;
+  color: var(--ow-text-muted);
+}
+
+.ow-columns-field > span:first-child,
+.ow-watermark-field > span:first-child,
+.ow-border-field > span:first-child {
+  grid-column: 1 / -1;
+}
+
+.ow-columns-field input,
+.ow-columns-field select,
+.ow-watermark-field input:not([type='range']),
+.ow-border-field input,
+.ow-border-field select {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12.5px;
+}
+
+.ow-columns-field input,
+.ow-watermark-field input[type='number'],
+.ow-border-field input[type='number'] {
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ow-columns-field input:focus,
+.ow-columns-field select:focus,
+.ow-watermark-field input:focus,
+.ow-border-field input:focus,
+.ow-border-field select:focus {
+  outline: 2px solid var(--ow-accent-soft);
+  border-color: var(--ow-accent);
+}
+
+.ow-columns-field select,
+.ow-border-field select,
+.ow-watermark-field input[type='color'],
+.ow-border-field input[type='color'] {
+  cursor: pointer;
+}
+
+.ow-watermark-field input[type='color'],
+.ow-border-field input[type='color'] {
+  width: 44px;
+  padding: 3px;
+}
+
+.ow-watermark-field input[type='range'] {
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  accent-color: var(--ow-accent);
+  cursor: pointer;
+}
+
+/* The slider has no border to take the focus colour, so its ring has to carry it alone. */
+.ow-watermark-field input[type='range']:focus {
+  outline: 2px solid var(--ow-accent);
+}
+
+/* Units differ in width (mm, pt, °): a shared minimum keeps the controls of a
+   column on one edge. */
+.ow-unit {
+  min-width: 2ch;
+  margin-left: 6px;
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The opacity readout grows from one digit to three: a fixed column keeps the slider still. */
+.ow-watermark-field input[type='range'] + .ow-unit {
+  min-width: 4ch;
+}
+
+.ow-columns-grid {
+  align-items: end;
+}
+
+.ow-columns-grid .ow-checkbox-row {
+  grid-column: span 2;
+  height: 30px;
+}
+
+@media (max-width: 600px) {
+  .ow-columns-grid,
+  .ow-watermark-grid,
+  .ow-border-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ow-columns-grid .ow-checkbox-row {
+    grid-column: 1 / -1;
+  }
 }
 
 .ow-checkbox-row {

@@ -1,18 +1,27 @@
 import React from 'react';
 import { useI18n } from '../i18n/context';
 import { normalizePageBorder } from '../core/pageLayout';
-import type { PageSetup } from '../types/document';
+import type { PageSetup, PageBorder } from '../types/document';
 
 interface PageSetupPageBorderProps {
   pageSetup: PageSetup;
   onChange: (next: PageSetup) => void;
 }
 
+const EMPTY_BORDER: PageBorder = { style: 'solid', widthPt: 0.75, color: '#000000' };
+
 export const PageSetupPageBorder: React.FC<PageSetupPageBorderProps> = ({
   pageSetup,
   onChange,
 }) => {
   const { t } = useI18n();
+
+  // A cleared width field is no border yet, but the fields stay open while it
+  // is typed: the draft is kept until the validator accepts it.
+  const patchBorder = (patch: Partial<PageBorder>) => {
+    const draft = { ...EMPTY_BORDER, ...pageSetup.pageBorder, ...patch };
+    onChange({ ...pageSetup, pageBorder: normalizePageBorder(draft) ?? draft });
+  };
 
   return (
     <div className="ow-setup-group">
@@ -24,18 +33,9 @@ export const PageSetupPageBorder: React.FC<PageSetupPageBorderProps> = ({
           type="checkbox"
           checked={Boolean(pageSetup.pageBorder)}
           onChange={(e) =>
-            onChange(
-              e.target.checked
-                ? {
-                    ...pageSetup,
-                    pageBorder: normalizePageBorder({
-                      style: 'solid',
-                      widthPt: 0.75,
-                      color: '#000000',
-                    })!,
-                  }
-                : { ...pageSetup, pageBorder: undefined }
-            )
+            e.target.checked
+              ? patchBorder({})
+              : onChange({ ...pageSetup, pageBorder: undefined })
           }
         />
         <span>{t('pageSetup.showPageBorder')}</span>
@@ -47,13 +47,7 @@ export const PageSetupPageBorder: React.FC<PageSetupPageBorderProps> = ({
             <select
               value={pageSetup.pageBorder.style}
               onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  pageBorder: normalizePageBorder({
-                    ...pageSetup.pageBorder,
-                    style: e.target.value as 'solid' | 'dashed' | 'dotted',
-                  })!,
-                })
+                patchBorder({ style: e.target.value as 'solid' | 'dashed' | 'dotted' })
               }
               aria-label={t('pageSetup.borderStyleAria')}
             >
@@ -70,15 +64,7 @@ export const PageSetupPageBorder: React.FC<PageSetupPageBorderProps> = ({
               max={12}
               step={0.25}
               value={pageSetup.pageBorder.widthPt}
-              onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  pageBorder: normalizePageBorder({
-                    ...pageSetup.pageBorder,
-                    widthPt: Number(e.target.value),
-                  })!,
-                })
-              }
+              onChange={(e) => patchBorder({ widthPt: Number(e.target.value) })}
               aria-label={t('pageSetup.borderWidthAria')}
             />
             <span className="ow-unit">pt</span>
@@ -88,15 +74,7 @@ export const PageSetupPageBorder: React.FC<PageSetupPageBorderProps> = ({
             <input
               type="color"
               value={pageSetup.pageBorder.color}
-              onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  pageBorder: normalizePageBorder({
-                    ...pageSetup.pageBorder,
-                    color: e.target.value,
-                  })!,
-                })
-              }
+              onChange={(e) => patchBorder({ color: e.target.value })}
               aria-label={t('pageSetup.borderColorAria')}
             />
           </label>
@@ -106,13 +84,7 @@ export const PageSetupPageBorder: React.FC<PageSetupPageBorderProps> = ({
               type="color"
               value={pageSetup.pageBorder.tint ?? '#ffffff'}
               onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  pageBorder: normalizePageBorder({
-                    ...pageSetup.pageBorder,
-                    tint: e.target.value === '#ffffff' ? undefined : e.target.value,
-                  })!,
-                })
+                patchBorder({ tint: e.target.value === '#ffffff' ? undefined : e.target.value })
               }
               aria-label={t('pageSetup.borderTintAria')}
             />

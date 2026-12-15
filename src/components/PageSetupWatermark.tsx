@@ -1,18 +1,27 @@
 import React from 'react';
 import { useI18n } from '../i18n/context';
 import { normalizePageWatermark } from '../core/pageLayout';
-import type { PageSetup } from '../types/document';
+import type { PageSetup, PageWatermark } from '../types/document';
 
 interface PageSetupWatermarkProps {
   pageSetup: PageSetup;
   onChange: (next: PageSetup) => void;
 }
 
+const EMPTY_WATERMARK: PageWatermark = { text: '', angle: 45, opacity: 0.15, color: '#999999' };
+
 export const PageSetupWatermark: React.FC<PageSetupWatermarkProps> = ({
   pageSetup,
   onChange,
 }) => {
   const { t } = useI18n();
+
+  // An empty text or a half-typed angle is no watermark yet, but the fields
+  // stay open while it is typed: the draft is kept until the validator accepts it.
+  const patchWatermark = (patch: Partial<PageWatermark>) => {
+    const draft = { ...EMPTY_WATERMARK, ...pageSetup.watermark, ...patch };
+    onChange({ ...pageSetup, watermark: normalizePageWatermark(draft) ?? draft });
+  };
 
   return (
     <div className="ow-setup-group">
@@ -24,19 +33,9 @@ export const PageSetupWatermark: React.FC<PageSetupWatermarkProps> = ({
           type="checkbox"
           checked={Boolean(pageSetup.watermark)}
           onChange={(e) =>
-            onChange(
-              e.target.checked
-                ? {
-                    ...pageSetup,
-                    watermark: normalizePageWatermark({
-                      text: '',
-                      angle: 45,
-                      opacity: 0.15,
-                      color: '#999999',
-                    })!,
-                  }
-                : { ...pageSetup, watermark: undefined }
-            )
+            e.target.checked
+              ? patchWatermark({})
+              : onChange({ ...pageSetup, watermark: undefined })
           }
         />
         <span>{t('pageSetup.showWatermark')}</span>
@@ -49,15 +48,7 @@ export const PageSetupWatermark: React.FC<PageSetupWatermarkProps> = ({
               type="text"
               maxLength={200}
               value={pageSetup.watermark.text}
-              onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  watermark: normalizePageWatermark({
-                    ...pageSetup.watermark,
-                    text: e.target.value,
-                  })!,
-                })
-              }
+              onChange={(e) => patchWatermark({ text: e.target.value })}
               aria-label={t('pageSetup.watermarkTextAria')}
             />
           </label>
@@ -68,15 +59,7 @@ export const PageSetupWatermark: React.FC<PageSetupWatermarkProps> = ({
               min={-180}
               max={180}
               value={pageSetup.watermark.angle}
-              onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  watermark: normalizePageWatermark({
-                    ...pageSetup.watermark,
-                    angle: Number(e.target.value),
-                  })!,
-                })
-              }
+              onChange={(e) => patchWatermark({ angle: Number(e.target.value) })}
               aria-label={t('pageSetup.watermarkAngleAria')}
             />
             <span className="ow-unit">°</span>
@@ -88,15 +71,7 @@ export const PageSetupWatermark: React.FC<PageSetupWatermarkProps> = ({
               min={0}
               max={100}
               value={Math.round((pageSetup.watermark.opacity ?? 0.15) * 100)}
-              onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  watermark: normalizePageWatermark({
-                    ...pageSetup.watermark,
-                    opacity: Number(e.target.value) / 100,
-                  })!,
-                })
-              }
+              onChange={(e) => patchWatermark({ opacity: Number(e.target.value) / 100 })}
               aria-label={t('pageSetup.watermarkOpacityAria')}
             />
             <span className="ow-unit">{Math.round((pageSetup.watermark.opacity ?? 0.15) * 100)}%</span>
@@ -106,15 +81,7 @@ export const PageSetupWatermark: React.FC<PageSetupWatermarkProps> = ({
             <input
               type="color"
               value={pageSetup.watermark.color}
-              onChange={(e) =>
-                onChange({
-                  ...pageSetup,
-                  watermark: normalizePageWatermark({
-                    ...pageSetup.watermark,
-                    color: e.target.value,
-                  })!,
-                })
-              }
+              onChange={(e) => patchWatermark({ color: e.target.value })}
               aria-label={t('pageSetup.watermarkColorAria')}
             />
           </label>
