@@ -73,6 +73,7 @@ export const AppModals: React.FC<AppModalsProps> = ({
           onRestartTour={onRestartTour}
           onOpenShortcuts={onOpenShortcuts}
           onOpenTemplates={onOpenTemplates}
+          commands={commands}
         />
       );
     case 'clearAll':

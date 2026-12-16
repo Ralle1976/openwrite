@@ -1,0 +1,7 @@
+walkthrough_id,step_index,feature,time_start_s,time_end_s,caption_de,caption_en
+track-changes,0,title,0,3,"Änderungen aufzeichnen und annehmen — Ein Vertrag mit aufgezeichneten Änderungen wird geprüft: Einfügungen annehmen, Löschungen ablehnen.","Record and accept changes — A contract with recorded changes is reviewed: insertions accepted, deletions rejected."
+track-changes,1,track-changes,3,7,"Über `Neu` die Vorlage Beratungsvertrag öffnen: Sie kommt mit aufgezeichneten Änderungen.","Open the template Consulting Offer through `New`: it comes with recorded changes."
+track-changes,2,track-changes,7,11,"Im Dokument steht Eingefügtes unterstrichen und Gelöschtes durchgestrichen.","In the document, an insertion is underlined and a deletion is struck through."
+track-changes,3,track-changes,11,15,"Solange die Aufzeichnung läuft, wird auch neuer Text als Änderung markiert.","While the recording runs, new text is marked as a change too."
+track-changes,4,track-changes,15,19,"Die Liste der Änderungen zeigt jede Änderung mit ihrem Autor.","The list of changes shows every change with its author."
+track-changes,5,track-changes,19,23,"Annehmen übernimmt eine Änderung in den Text; ablehnen wirft sie weg.","Accept folds a change into the text; reject drops it."

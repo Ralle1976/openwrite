@@ -1,0 +1,6 @@
+walkthrough_id,step_index,feature,time_start_s,time_end_s,caption_de,caption_en
+page-setup-pro,0,title,0,3,"Spalten, Wasserzeichen und Seitenrand — Das Seitenlayout gibt einer Seite zwei Spalten, ein Wasserzeichen und einen Rand.","Columns, watermark and page border — The page setup gives a page two columns, a watermark and a border."
+page-setup-pro,1,page-setup-pro,3,7,"Auf der Registerkarte `Layout` das Seitenlayout öffnen.","Open the page setup on the `Layout` tab."
+page-setup-pro,2,page-setup-pro,7,11,"Unter Spalten zwei Spalten mit Trennlinie wählen.","Under Columns, choose two columns with a divider line."
+page-setup-pro,3,page-setup-pro,11,15,"Das Wasserzeichen einschalten und seinen Text eingeben.","Switch the watermark on and enter its text."
+page-setup-pro,4,page-setup-pro,15,19,"Den Seitenrand einschalten und Linienart und Linienfarbe wählen.","Switch the page border on and choose its line style and colour."

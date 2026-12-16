@@ -103,10 +103,30 @@ export const deRibbon = {
   'tour.step3Body':
     'Exportiere nach Word, OpenDocument, Markdown oder HTML. Strg+K öffnet die Befehlspalette.',
 
-  // Help modal
-  'help.title': 'Hilfe & Online-Dokumentation',
-  'help.closeLabel': 'Hilfe schließen',
+  // Help modal (4-tab Help Center)
+  'help.title': 'Hilfe-Center',
+  'help.closeLabel': 'Hilfe-Center schließen',
   'help.close': 'Schließen',
+  'help.tabsLabel': 'Hilfe-Center Registerkarten',
+  'help.tab.quickStart': 'Schnellstart',
+  'help.tab.features': 'Funktionen',
+  'help.tab.shortcuts': 'Tastenkürzel',
+  'help.tab.videos': 'Video-Walkthroughs',
+  'help.searchPlaceholder': 'Funktionen durchsuchen…',
+  'help.searchAriaLabel': 'Funktionen durchsuchen',
+  'help.showSteps': 'Schritte, Tastenkürzel & Tipps anzeigen',
+  'help.where': 'Wo',
+  'help.tip': 'Tipp',
+  'help.keys': 'Taste(n)',
+  'help.action': 'Aktion',
+  'help.allShortcuts': 'Alle Tastenkürzel',
+  'help.chapters': 'Kapitel',
+  'help.silentFilm': 'Stummer Film mit Untertiteln, {seconds} s',
+  'help.inWiki': 'Im Wiki nachlesen',
+  'help.offlineTitle': 'Hilfe für offline',
+  'help.offlineBody':
+    'Die komplette Hilfe liegt als einzelne HTML-Datei neben der App. Sie braucht kein Netzwerk, keine Cookies und keinen Server – einfach herunterladen und öffnen.',
+  'help.offlineDownload': 'Offline-Hilfe herunterladen (hilfe.html)',
   'help.onlineTitle': 'Online-Hilfe & Wiki',
   'help.onlineBody':
     'Alle Funktionen laufen komplett lokal ohne Server-Upload in deinem Browser. Hier findest du die komplette Online-Doku & Anleitungen:',
@@ -116,39 +136,15 @@ export const deRibbon = {
   'help.workflowTitle': 'Beispiele & Vorlagen',
   'help.templatesBody':
     'OpenWrite startet mit einem sauberen, leeren Arbeitsblatt. Über die Schnellstart-Leiste oder Start -> Beispiele & Vorlagen lädst du per Klick DIN-5008-Geschäftsbriefe, Rechnungen, Lebensläufe, Verträge im Review-Modus, Serienbriefe oder Handbücher.',
-  'help.tocTitle': 'Inhaltsverzeichnis & Kopf-/Fußzeile',
-  'help.tocBody':
-    'Über Einfügen -> Inhaltsverzeichnis entsteht ein klickbares Verzeichnis mit berechneten Seitenzahlen für Seitenansicht und PDF-Export. Klicke oder doppelklicke oben/unten auf eine Kopf- oder Fußzeile für {{page}} / {{pages}}, {{date}} oder Titel.',
-  'help.mediaStatsTitle': 'Bilder & Wort-/Lesestatistik',
-  'help.mediaStatsBody':
-    'Bilder einfügen, per Drag & Drop ablegen oder aus der Zwischenablage einfügen und über die 4 Eck-Handles proportional skalieren (Links/Mitte/Rechts/Inline). Ansicht -> Statistik oder Klick auf die Statusleiste öffnet den ausführlichen Statistik-Drawer.',
   'help.openTemplates': 'Beispiele & Vorlagen öffnen',
-  'help.privacyTitle': 'Was dieser Browser aufbewahrt',
-  'help.privacyBody':
-    'Voreingestellt wird nichts gespeichert: Was du schreibst, lebt nur im offenen Tab, und ein Neuladen oder ein geschlossener Tab verliert ungespeicherte Arbeit. Schalte den Schalter der Aufbewahrung in der Kopfleiste ein, um die Sitzung in diesem Browser zu speichern, und Löschen nimmt Dokument, Titel, Randnoten, Seitenlayout, Aufzeichnung der Änderungen und die Wörter der Schreibprüfung mit einem Klick aus dem Browser.',
+  'help.restartTour': 'Tour neu starten',
+  'help.openShortcuts': 'Alle Tastenkürzel anzeigen',
+
   // Clear-all question
   'clearAll.title': 'Alles löschen?',
   'clearAll.body':
     'Dokument, Titel, Randnoten, Seitenlayout, Aufzeichnung der Änderungen und die Wörter der Schreibprüfung werden aus diesem Browser entfernt, und der Schalter der Aufbewahrung wird ausgeschaltet. Ungespeicherte Änderungen sind verloren.',
   'clearAll.confirm': 'Alles löschen',
   'clearAll.cancel': 'Weiterarbeiten',
-
-  'help.changesTitle': 'Änderungen aufzeichnen',
-  'help.changesBody':
-    'Schalte die Aufzeichnung mit dem Knopf der Formatleiste ein (Strg+Umschalt+E). Während sie läuft, wird getippter Text als Einfügung unterstrichen und gelöschter Text bleibt als Löschung durchgestrichen — Enter zeichnet einen neuen Absatzumbruch selbst auf, und Backspace oder Delete an einer Marke markiert den Umbruch als gelöscht, bis die Prüfung entscheidet. Öffne die Liste mit dem Knopf daneben: Jede Änderung steht dort mit ihrem Autor und kann einzeln oder alle auf einmal angenommen oder abgelehnt werden. Das gedruckte Dokument, die Seitenansicht und das PDF zeigen den Endtext, und die Änderungen wandern in .docx, .odt und HTML. Ein aufgezeichneter Absatzumbruch überlebt das Speichern und Öffnen in .docx und .odt: die Revision der Absatzmarke wird beim Öffnen zurückgelesen, und in .odt umschließt das Paar der Marker den Umbruch selbst.',
-  'help.headerFooterTitle': 'Kopf- und Fußzeilen',
-  'help.headerFooterBody':
-    'Aktiviere im Seitenlayout die Kopf- oder Fußzeile und fülle beide Seiten mit reinem Text. Die Platzhalter {title}, {page}, {total}, {size}, {date} und {author} werden beim Export ersetzt. {author} zeigt den Autor, den du für die aufgezeichneten Änderungen eingesetzt hast, und nichts, wenn keiner gesetzt ist.',
-  'help.typographyTitle': 'Schrift und Absatz',
-  'help.typographyBody':
-    'Markiere einen Text und wähle in der Typografie-Leiste Schriftart, Schriftgröße, Textfarbe oder Hervorhebung – die übrige Formatierung bleibt erhalten. Trägt die Auswahl mehrere Schriften, Größen oder Farben, zeigt die Liste oder der Farbstreifen „Gemischt“ an. Ausrichtung und Zeilenabstand gelten für jeden Absatz und jede Überschrift in der Auswahl. „Standard“ und der Radierer neben dem Farbfeld setzen eine Einstellung zurück. Programmcode (inline und als Block) behält seine feste Schrift, die Felder sind dann ausgegraut. Die Formatierung wird in .docx, .odt und HTML mitgenommen, in Markdown nicht.',
-  'help.exportTitle': 'Export',
-  'help.exportBody':
-    'Nutze die Export-Schaltflächen in der oberen Leiste für .docx, .odt, .html und .md. Die Sidecar-Datei .openwrite.json hält Marginnoten und Seitenlayout neben dem Dokument fest.',
-  'help.shortcutsTitle': 'Tastenkürzel',
-  'help.shortcutsBody':
-    'Strg+K öffnet die Befehlspalette, Strg+F sucht, Strg+Alt+M setzt eine Marginnote und F1 listet alle Tastenkürzel.',
-  'help.restartTour': 'Tour neu starten',
-  'help.openShortcuts': 'Alle Tastenkürzel anzeigen',
 
 };

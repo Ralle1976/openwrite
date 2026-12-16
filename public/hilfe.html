@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: 'self' file:; media-src 'self' file:">
+    <meta name="description" content="OpenWrite-Hilfe – offline lesbar, durchsuchbar und mit Video-Walkthroughs.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%231f5e4b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold' font-size='14'%3EW%3C/text%3E%3C/svg%3E" />
+    <title>OpenWrite-Hilfe</title>
+    <style>
+  :root {
+    --accent: #1f5e4b;
+    --paper: #fff;
+    --chrome: #f4f5f7;
+    --border: #d5dbe4;
+    --border-strong: #bcc5d3;
+    --text: #1c1917;
+    --muted: #525866;
+    --accent-soft: #eaf3ef;
+    --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--chrome);
+    color: var(--text);
+    font: 16px/1.6 var(--font-ui);
+    -webkit-text-size-adjust: 100%;
+  }
+  code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
+  code { background: var(--accent-soft); padding: 0.1em 0.35em; border-radius: 4px; }
+  kbd {
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0.05em 0.4em;
+    white-space: nowrap;
+  }
+  a { color: var(--accent); text-overflow: ellipsis; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 2; }
+  .skip:focus { left: 0.5rem; }
+  header.top { background: var(--paper); border-bottom: 1px solid var(--border); }
+  .top-inner { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1.25rem 1rem; }
+  .top-inner h1 { margin: 0.25rem 0 0; font: 700 1.75rem/1.2 var(--font-ui); letter-spacing: -0.01em; }
+  .brand { margin: 0; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; }
+  .switch { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.75rem 0 0; font-size: 0.95rem; }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 4rem;
+    overflow-wrap: anywhere;
+  }
+  .toc { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
+  .toc h2 { margin: 0 0 0.5rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .toc ol { margin: 0; padding-left: 1.25rem; }
+  .toc li { margin: 0.2rem 0; }
+  main { min-width: 0; }
+  section, article { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  section > h2 { margin: 0 0 0.5rem; font-size: 1.35rem; line-height: 1.25; }
+  section > h2, article > h3 { letter-spacing: -0.01em; }
+  .intro { margin: 0 0 0.75rem; color: var(--muted); }
+  .onpage { margin: 0 0 1rem; font-size: 0.92rem; }
+  .onpage p { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .onpage ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; }
+  article { padding: 1.25rem 0 0.5rem; border: 0; border-top: 1px solid var(--border); border-radius: 0; margin: 0; }
+  article > h3 { margin: 0 0 0.35rem; font-size: 1.12rem; line-height: 1.3; }
+  article > :last-child { margin-bottom: 0.75rem; }
+  .where { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
+  .where-label { color: var(--text); font-weight: 600; }
+  .summary { margin: 0 0 0.6rem; }
+  .steps { margin: 0 0 0.6rem; padding-left: 1.4rem; }
+  .steps li { margin: 0.3rem 0; }
+  .tip { margin: 0.75rem 0 0; padding: 0.6rem 0.9rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 0; font-size: 0.95rem; }
+  caption { text-align: left; }
+  th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); }
+  thead th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  tr.group th { background: var(--chrome); font-weight: 600; }
+  td:first-child { width: 42%; }
+  video { display: block; width: 100%; max-width: 40rem; height: auto; aspect-ratio: 16 / 10; background: var(--chrome); border: 1px solid var(--border); border-radius: 8px; margin: 0.75rem 0 0.5rem; }
+  .film-meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .film > h3 { margin: 0; }
+  @media (min-width: 70rem) {
+    .layout { grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; }
+    .toc { position: sticky; top: 1.25rem; align-self: start; max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+  }
+  @media (max-width: 30rem) {
+    section { padding: 1rem; }
+    .steps { padding-left: 1.2rem; }
+    th, td { padding: 0.4rem 0.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  @media print {
+    body { background: var(--paper); }
+    .skip, .toc, .switch, video { display: none; }
+    .layout { display: block; padding: 0; }
+    section, article { border: 0; padding: 0; }
+    article { break-inside: avoid; }
+    a { color: inherit; }
+  }
+</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <header class="top">
+      <div class="top-inner">
+        <p class="brand">OpenWrite</p>
+        <h1>OpenWrite-Hilfe</h1>
+        <nav class="switch" aria-label="Sprache und Anwendung wechseln">
+          <a href="./index.html">Zur Anwendung</a>
+          <a href="help.html" lang="en" hreflang="en">English version</a>
+        </nav>
+      </div>
+    </header>
+    <div class="layout">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Inhalt</h2>
+        <ol>
+      <li><a href="#p-start">Erste Schritte</a></li>
+      <li><a href="#p-editing">Schreiben &amp; Formatieren</a></li>
+      <li><a href="#p-layout">Seitenlayout</a></li>
+      <li><a href="#p-tables">Tabellen</a></li>
+      <li><a href="#p-review">Überprüfen</a></li>
+      <li><a href="#p-references">Fußnoten &amp; Quellen</a></li>
+      <li><a href="#p-merge">Serienbrief</a></li>
+      <li><a href="#p-files">Dateien &amp; Aufbewahrung</a></li>
+      <li><a href="#shortcuts">Alle Tastenkürzel</a></li>
+      <li><a href="#videos">Videos</a></li>
+        </ol>
+      </nav>
+      <main id="main">
+    <section id="quick-start" aria-labelledby="quick-start-title">
+      <h2 id="quick-start-title">Schnellstart</h2>
+      <ol class="steps">
+        <li>Öffne mit <code>Neu</code> eine Vorlage oder schreibe auf dem leeren Blatt los.</li>
+        <li>Markiere Text und formatiere ihn auf der Registerkarte <code>Start</code> des Menübands.</li>
+        <li>Lege unter <code>Layout</code> Papierformat, Ränder sowie Kopf- und Fußzeile fest.</li>
+        <li>Schalte <code>Änderungen</code> ein, wenn andere deinen Text prüfen sollen.</li>
+        <li>Exportiere über <code>Export</code> nach Word, OpenDocument, PDF, HTML oder Markdown.</li>
+      </ol>
+    </section>
+    <section id="p-start" aria-labelledby="p-start-title">
+      <h2 id="start-title">Erste Schritte</h2>
+      <p class="intro">Vom leeren Blatt zum ersten Dokument: Hilfe, Vorlagen und die Wege durch die Oberfläche.</p>
+      <nav class="onpage" aria-labelledby="start-onpage">
+        <p id="start-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-help-center">Hilfe-Center</a></li>
+        <li><a href="#f-templates">Beispiele &amp; Vorlagen</a></li>
+        <li><a href="#f-navigation">Befehlspalette, Gliederung und Seitenansicht</a></li>
+        <li><a href="#f-status-bar">Statusleiste</a></li>
+        <li><a href="#f-statistics">Statistik</a></li>
+        <li><a href="#f-interface-language">Sprache der Oberfläche</a></li>
+        </ul>
+      </nav>
+    <article id="f-help-center" aria-labelledby="f-help-center-title">
+      <h3 id="f-help-center-title">Hilfe-Center</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste oben rechts: Knopf <code>?</code></p>
+      <p class="summary">Das Hilfe-Center erklärt jede Funktion mit ihren Schritten, zeigt alle Tastenkürzel und spielt kurze Walkthroughs ab. Es braucht kein Netzwerk.</p>
+      <ol class="steps">
+        <li>Öffne es über den <code>?</code>-Knopf oben rechts.</li>
+        <li>Schnellstart nennt die ersten Schritte und verlinkt die Online-Doku und die Offline-Hilfe.</li>
+        <li>Funktionen durchsucht alle Einträge. Ein Klick klappt Schritte und Tastenkürzel eines Eintrags auf.</li>
+        <li>Tastenkürzel zeigt dieselbe Liste wie das Tastenkürzel-Fenster.</li>
+        <li>Video-Walkthroughs spielt stumme Aufnahmen mit Untertiteln ab; ein Klick auf ein Kapitel springt dorthin.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Die Offline-Hilfe liegt als <code>hilfe.html</code> neben der App und öffnet auch ohne Netzwerk.</p>
+    <table>
+      <caption class="vh">Hilfe-Center: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + / or F1</kbd></td><td>Tastenkürzel-Fenster ein- und ausblenden</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-templates" aria-labelledby="f-templates-title">
+      <h3 id="f-templates-title">Beispiele &amp; Vorlagen</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste: <code>Neu</code> · Start → Bearbeiten → Beispiele &amp; Vorlagen</p>
+      <p class="summary">OpenWrite startet mit einem leeren Blatt. Zehn Vorlagen geben einem neuen Dokument seine Struktur: Geschäftsbrief nach DIN 5008, Rechnung, Vertrag im Review-Modus, Lebenslauf, Serienbrief, Handbuch mit Inhaltsverzeichnis, Projektbericht, technische Spezifikation und Protokoll.</p>
+      <ol class="steps">
+        <li>Öffne die Galerie über <code>Neu</code> in der Kopfleiste oder über Start → Beispiele &amp; Vorlagen.</li>
+        <li>Blättre durch die Vorlagen; jede Karte sagt, was das Dokument enthält.</li>
+        <li>Wähle eine Vorlage aus; sie öffnet sich als neues Dokument im Editor.</li>
+        <li>Ändere Text, Titel und Seitenlayout frei. Eine Vorlage legt nur den Anfang fest.</li>
+      </ol>
+    <table>
+      <caption class="vh">Beispiele &amp; Vorlagen: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + Alt + N</kbd></td><td>Neues Dokument aus Vorlage</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-navigation" aria-labelledby="f-navigation-title">
+      <h3 id="f-navigation-title">Befehlspalette, Gliederung und Seitenansicht</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste: <code>Schreiben</code> und <code>Seitenansicht</code> · Ansicht → Bereiche</p>
+      <p class="summary">Befehlspalette, Gliederung und Seitenansicht bringen dich zu jedem Befehl, jedem Abschnitt und zum Druckbild.</p>
+      <ol class="steps">
+        <li><code>Ctrl + K</code> öffnet die Befehlspalette. Tippe, um einen Befehl zu finden.</li>
+        <li>Die Gliederung listet die Überschriften. Ein Klick springt zum Abschnitt.</li>
+        <li>Die Seitenansicht zeigt das Dokument seitenweise, so wie es gedruckt wird.</li>
+        <li>Der Zoom steht unten in der Statusleiste: 90, 100, 110 oder 125 %.</li>
+      </ol>
+    <table>
+      <caption class="vh">Befehlspalette, Gliederung und Seitenansicht: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + K</kbd></td><td>Befehlspalette öffnen</td></tr>
+<tr><td><kbd>Ctrl + Alt + O</kbd></td><td>Dokumentgliederung ein-/ausblenden</td></tr>
+<tr><td><kbd>Ctrl + Shift + P</kbd></td><td>Seitenansicht umschalten</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-status-bar" aria-labelledby="f-status-bar-title">
+      <h3 id="f-status-bar-title">Statusleiste</h3>
+      <p class="where"><span class="where-label">Wo:</span> Unten am Rand des Fensters · Ansicht → Zoom</p>
+      <p class="summary">Die Statusleiste zeigt Seite, Wörter, Zeichen und Lesezeit, den Modus, den Zoom und die Version des Builds.</p>
+      <ol class="steps">
+        <li>Ein Klick auf die Wortzahl öffnet die Statistik.</li>
+        <li>Ein Rechtschreibhinweis erscheint als Chip mit einem Vorschlag; ein Klick übernimmt ihn.</li>
+        <li>Der Zoom steht im Menü rechts und auf der Registerkarte Ansicht.</li>
+        <li>Die Versionsangabe nennt die Version und den Build.</li>
+      </ol>
+    </article>
+    <article id="f-statistics" aria-labelledby="f-statistics-title">
+      <h3 id="f-statistics-title">Statistik</h3>
+      <p class="where"><span class="where-label">Wo:</span> Ansicht → Bereiche → Statistik · Klick auf die Wortzahl in der Statusleiste</p>
+      <p class="summary">Die Statistik zählt Wörter, Zeichen, Sätze und Absätze und schätzt Lesezeit und Lesbarkeit.</p>
+      <ol class="steps">
+        <li>Öffne den Drawer über Ansicht → Statistik oder über die Wortzahl unten.</li>
+        <li>Textumfang zählt Wörter, Zeichen, Sätze und Absätze, auch in einer Markierung.</li>
+        <li>Seiten &amp; Lesefluss zeigt die Seitenzahl, die Lesezeit und die Lesbarkeit.</li>
+        <li>Dokumentstruktur &amp; Review zählt Überschriften, Tabellen, Bilder, Fußnoten, offene Änderungen und offene Notizen.</li>
+      </ol>
+    </article>
+    <article id="f-interface-language" aria-labelledby="f-interface-language-title">
+      <h3 id="f-interface-language-title">Sprache der Oberfläche</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste: <code>DE</code> / <code>EN</code></p>
+      <p class="summary">Die Oberfläche gibt es auf Deutsch und Englisch. Die Wahl bleibt in diesem Browser gespeichert.</p>
+      <ol class="steps">
+        <li>Klicke oben auf <code>DE</code> oder <code>EN</code>, um zu wechseln.</li>
+        <li>Menüband, Dialoge und Meldungen wechseln sofort mit; das Dokument bleibt unverändert.</li>
+        <li>Beim ersten Start richtet sich die Sprache nach der Sprache des Browsers.</li>
+      </ol>
+    </article>
+    </section>,
+    <section id="p-editing" aria-labelledby="p-editing-title">
+      <h2 id="editing-title">Schreiben &amp; Formatieren</h2>
+      <p class="intro">Text schreiben, formatieren und wiederfinden.</p>
+      <nav class="onpage" aria-labelledby="editing-onpage">
+        <p id="editing-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-typography">Schrift und Farbe</a></li>
+        <li><a href="#f-paragraphs-structure">Absätze, Überschriften und Listen</a></li>
+        <li><a href="#f-find-replace">Suchen und ersetzen</a></li>
+        <li><a href="#f-images">Bilder</a></li>
+        <li><a href="#f-markdown-shortcuts">Markdown-Zeichen beim Schreiben</a></li>
+        <li><a href="#f-clipboard">Ausschneiden, kopieren und einfügen</a></li>
+        </ul>
+      </nav>
+    <article id="f-typography" aria-labelledby="f-typography-title">
+      <h3 id="f-typography-title">Schrift und Farbe</h3>
+      <p class="where"><span class="where-label">Wo:</span> Start → Schriftart</p>
+      <p class="summary">Markiere einen Text und wähle Schriftart, Größe, Fett, Kursiv, Unterstrichen, Durchgestrichen, Inline-Code, Textfarbe oder Hervorhebung. Die übrige Formatierung bleibt erhalten.</p>
+      <ol class="steps">
+        <li>Markiere den Text und wähle in der Gruppe Schriftart eine Schriftart oder Schriftgröße.</li>
+        <li>Trägt die Markierung mehrere Schriften oder Größen, zeigt das Feld <code>Gemischt</code>.</li>
+        <li>Die Farbfelder setzen Textfarbe und Hervorhebung; daneben nehmen sie die Farbe wieder zurück.</li>
+        <li>Wähle <code>Standard</code>, um Schriftart oder Größe zurückzusetzen.</li>
+        <li>Rückgängig und Wiederholen nehmen die letzte Formatierung zurück oder führen sie erneut aus.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Code, inline und als Block, behält seine feste Schrift; die Felder sind dort ausgegraut.</p>
+    <table>
+      <caption class="vh">Schrift und Farbe: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + B</kbd></td><td>Text fett</td></tr>
+<tr><td><kbd>Ctrl + I</kbd></td><td>Text kursiv</td></tr>
+<tr><td><kbd>Ctrl + U</kbd></td><td>Text unterstreichen</td></tr>
+<tr><td><kbd>Ctrl + Z</kbd></td><td>Letzte Änderung rückgängig machen</td></tr>
+<tr><td><kbd>Ctrl + Shift + Z or Ctrl + Y</kbd></td><td>Änderung wiederholen</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-paragraphs-structure" aria-labelledby="f-paragraphs-structure-title">
+      <h3 id="f-paragraphs-structure-title">Absätze, Überschriften und Listen</h3>
+      <p class="where"><span class="where-label">Wo:</span> Start → Formatvorlagen und Absatz</p>
+      <p class="summary">Formatvorlagen und Absatzformate geben einem Dokument seine Gliederung: Überschriften, Listen, Ausrichtung und Zeilenabstand.</p>
+      <ol class="steps">
+        <li>Setze den Cursor in einen Absatz und wähle eine Vorlage: Normal, Titel, Untertitel oder Überschrift 1 bis 3.</li>
+        <li>Aufzählung, Nummerierte Liste und Aufgabenliste wandeln den Absatz in Listenpunkte um.</li>
+        <li>Ausrichtung und Zeilenabstand gelten für jeden Absatz der Markierung. Zeilenabstände sind 1, 1,15, 1,5 und 2.</li>
+        <li>Zitat, Codeblock und Trennlinie setzen einen Absatztyp oder eine Linie.</li>
+        <li>Formatierung löschen nimmt die Zeichenformatierung eines Absatzes zurück.</li>
+      </ol>
+    <table>
+      <caption class="vh">Absätze, Überschriften und Listen: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + Alt + 1</kbd></td><td>Überschrift 1</td></tr>
+<tr><td><kbd>Ctrl + Alt + 2</kbd></td><td>Überschrift 2</td></tr>
+<tr><td><kbd>Ctrl + Alt + 3</kbd></td><td>Überschrift 3</td></tr>
+<tr><td><kbd>Ctrl + Shift + L</kbd></td><td>Linksbündig</td></tr>
+<tr><td><kbd>Ctrl + Shift + C</kbd></td><td>Zentriert</td></tr>
+<tr><td><kbd>Ctrl + Shift + R</kbd></td><td>Rechtsbündig</td></tr>
+<tr><td><kbd>Ctrl + Shift + J</kbd></td><td>Blocksatz</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-find-replace" aria-labelledby="f-find-replace-title">
+      <h3 id="f-find-replace-title">Suchen und ersetzen</h3>
+      <p class="where"><span class="where-label">Wo:</span> Start → Bearbeiten → Suchen &amp; Ersetzen</p>
+      <p class="summary">Die Suchleiste findet Text und ersetzt ihn. Ein regulärer Ausdruck, Ganzes Wort und Groß- und Kleinschreibung beachten grenzen die Treffer ein.</p>
+      <ol class="steps">
+        <li>Öffne die Leiste über Suchen &amp; Ersetzen oder mit <code>Ctrl + F</code>; <code>Ctrl + H</code> öffnet sie mit dem Ersetzungsfeld.</li>
+        <li>Schalte Regulärer Ausdruck ein, um mit einem Muster zu suchen, zum Beispiel <code>\d{4}</code>. Ganzes Wort und Regulärer Ausdruck schließen sich aus.</li>
+        <li>Ersetzen tauscht den aktuellen Treffer aus, Alle jeden Treffer. Der Ersatztext steht wörtlich; Verweise wie <code>$1</code> gibt es nicht.</li>
+        <li><code>Esc</code> schließt die Leiste.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Ein Treffer endet am Absatzende: Ein Muster greift nie über mehrere Absätze hinweg.</p>
+    <table>
+      <caption class="vh">Suchen und ersetzen: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + F</kbd></td><td>Im Dokument suchen</td></tr>
+<tr><td><kbd>Ctrl + H</kbd></td><td>Suchen und ersetzen</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Suchleiste schließen</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-images" aria-labelledby="f-images-title">
+      <h3 id="f-images-title">Bilder</h3>
+      <p class="where"><span class="where-label">Wo:</span> Einfügen → Lokales Bild einbetten · Drag &amp; Drop · Zwischenablage</p>
+      <p class="summary">Eingefügte Bilder gehören zum Dokument und wandern mit in den Export.</p>
+      <ol class="steps">
+        <li>Füge ein Bild über Einfügen ein, ziehe es ins Dokument oder füge es aus der Zwischenablage ein.</li>
+        <li>Ziehe an einem der vier Eckgriffe, um die Größe proportional zu ändern.</li>
+        <li>Wähle 25, 50, 75 oder 100 % Breite und links, mittig, rechts oder inline.</li>
+        <li>Trage einen Alternativtext und eine Bildunterschrift ein und entferne das Bild mit Remove.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Die Beschriftungen am ausgewählten Bild sind zurzeit englisch.</p>
+    </article>
+    <article id="f-markdown-shortcuts" aria-labelledby="f-markdown-shortcuts-title">
+      <h3 id="f-markdown-shortcuts-title">Markdown-Zeichen beim Schreiben</h3>
+      <p class="where"><span class="where-label">Wo:</span> Im Text selbst: Zeichen am Absatzanfang oder um ein Wort</p>
+      <p class="summary">Wer Markdown schreibt, bekommt die Formatierung beim Tippen: Zeichen am Absatzanfang machen eine Überschrift, eine Liste oder ein Zitat daraus, und Zeichen um ein Wort machen es fett, kursiv oder durchgestrichen.</p>
+      <ol class="steps">
+        <li>Schreibe am Absatzanfang <code># </code>, <code>## </code> oder <code>### </code> und danach den Text: daraus wird Überschrift 1, 2 oder 3.</li>
+        <li>Schließe ein Wort in <code>**doppelte Sternchen**</code> oder <code>__doppelte Unterstriche__</code> für fett, <code>*einfache Sternchen*</code> oder <code>_Unterstriche_</code> für kursiv und <code>~~zwei Tilden~~</code> für durchgestrichen ein. Die Formatierung greift mit dem schließenden Zeichen.</li>
+        <li>Ein Wort in Backticks wird zu Inline-Code.</li>
+        <li>Am Absatzanfang machen <code>- </code>, <code>* </code> oder <code>+ </code> eine Aufzählung, <code>1. </code> eine nummerierte Liste, <code>[ ] </code> eine Aufgabenliste und <code>&gt; </code> ein Zitat.</li>
+        <li>Drei Backticks und ein Leerzeichen beginnen einen Codeblock. <code>--- </code>, <code>*** </code> oder <code>___ </code> am Absatzanfang setzen eine Trennlinie.</li>
+        <li>Eine Internetadresse wird mit dem Leerzeichen danach zum klickbaren Link.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> <code>Ctrl + Z</code> nimmt die Umwandlung zurück und stellt die geschriebenen Zeichen wieder her.</p>
+    </article>
+    <article id="f-clipboard" aria-labelledby="f-clipboard-title">
+      <h3 id="f-clipboard-title">Ausschneiden, kopieren und einfügen</h3>
+      <p class="where"><span class="where-label">Wo:</span> Start → Zwischenablage</p>
+      <p class="summary">Die drei Knöpfe der Zwischenablage arbeiten mit reinem Text. Die Tastenkombinationen des Browsers übernehmen die Formatierung mit.</p>
+      <ol class="steps">
+        <li>Markiere Text und wähle Ausschneiden oder Kopieren: Der Text kommt als reiner Text in die Zwischenablage des Systems.</li>
+        <li>Einfügen liest die Zwischenablage aus und setzt den Text ohne Formatierung an den Cursor. Der Browser fragt vorher nach der Erlaubnis.</li>
+        <li>Mit <code>Ctrl + X</code>, <code>Ctrl + C</code> und <code>Ctrl + V</code> bleiben Formatierung, Listen und Tabellen erhalten, auch aus anderen Programmen.</li>
+      </ol>
+    </article>
+    </section>,
+    <section id="p-layout" aria-labelledby="p-layout-title">
+      <h2 id="layout-title">Seitenlayout</h2>
+      <p class="intro">Papier, Ränder, Spalten, Kopf- und Fußzeilen: die Seite als Ganzes.</p>
+      <nav class="onpage" aria-labelledby="layout-onpage">
+        <p id="layout-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-page-setup">Seitenlayout</a></li>
+        <li><a href="#f-page-setup-pro">Spalten, Wasserzeichen und Seitenrand</a></li>
+        <li><a href="#f-header-footer">Kopf- und Fußzeilen</a></li>
+        <li><a href="#f-table-of-contents">Inhaltsverzeichnis</a></li>
+        <li><a href="#f-page-break">Seitenumbruch</a></li>
+        </ul>
+      </nav>
+    <article id="f-page-setup" aria-labelledby="f-page-setup-title">
+      <h3 id="f-page-setup-title">Seitenlayout</h3>
+      <p class="where"><span class="where-label">Wo:</span> Layout → Seite einrichten · Lineal am oberen Seitenrand</p>
+      <p class="summary">Das Seitenlayout legt Papierformat, Ausrichtung, Ränder und die Kopf- und Fußzeilen jeder Seite fest.</p>
+      <ol class="steps">
+        <li>Öffne das Seitenlayout über Layout → Seite einrichten oder per Doppelklick aufs Lineal.</li>
+        <li>Wähle A4, A5 oder Letter und Hochformat oder Querformat.</li>
+        <li>Stelle die Ränder zwischen 5 und 60 mm ein oder nimm Normal, Eng oder Weit.</li>
+        <li>Ziehe am Lineal, um die Ränder direkt zu ändern; die Pfeiltasten verschieben den Rand schrittweise.</li>
+        <li>Schalte Kopfzeile und Fußzeile ein.</li>
+      </ol>
+    </article>
+    <article id="f-page-setup-pro" aria-labelledby="f-page-setup-pro-title">
+      <h3 id="f-page-setup-pro-title">Spalten, Wasserzeichen und Seitenrand</h3>
+      <p class="where"><span class="where-label">Wo:</span> Layout → Seite einrichten: Spalten, Wasserzeichen und Seitenrand</p>
+      <p class="summary">Spalten, Wasserzeichen und Seitenrand gelten für jede Seite und wandern in den Word- und OpenDocument-Export.</p>
+      <ol class="steps">
+        <li>Spalten: Wähle 1, 2 oder 3 Spalten, einen Abstand von 0 bis 20 mm und optional eine Trennlinie.</li>
+        <li>Wasserzeichen: Schalte es ein und gib einen Text bis 200 Zeichen, Winkel, Deckkraft und Farbe an.</li>
+        <li>Seitenrand: Wähle Linienart, Linienstärke, Linienfarbe und optional eine Hintergrundfarbe der Seite.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Seitenansicht, Druck und PDF zeigen Spalten, Wasserzeichen und Seitenrand nicht. Sie stehen in der exportierten <code>.docx</code>- und <code>.odt</code>-Datei.</p>
+    </article>
+    <article id="f-header-footer" aria-labelledby="f-header-footer-title">
+      <h3 id="f-header-footer-title">Kopf- und Fußzeilen</h3>
+      <p class="where"><span class="where-label">Wo:</span> Layout → Kopfzeile und Fußzeile · Einfügen → Kopf- &amp; Fußzeile</p>
+      <p class="summary">Kopf- und Fußzeilen wiederholen sich auf jeder Seite. Platzhalter für Titel, Seitenzahl und Datum werden beim Export ausgefüllt.</p>
+      <ol class="steps">
+        <li>Schalte Kopf- oder Fußzeile im Seitenlayout ein.</li>
+        <li>Klicke auf die Fläche oben oder unten auf der Seite, um sie zu bearbeiten. Die Knöpfe fügen Platzhalter ein.</li>
+        <li>Verwende <code>{title}</code>, <code>{page}</code>, <code>{total}</code>, <code>{size}</code>, <code>{date}</code> und <code>{author}</code>. Die Klammern dürfen auch doppelt stehen; <code>{pages}</code> ist ein anderer Name für <code>{total}</code>.</li>
+        <li><code>{author}</code> zeigt den Autor der aufgezeichneten Änderungen, sonst nichts.</li>
+        <li>Mit Andere erste Seite und Andere gerade Seiten bekommen diese Seiten eigene Inhalte.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Word und OpenDocument führen Seitenzahl und Datum beim Öffnen weiter; das PDF enthält die berechneten Werte.</p>
+    </article>
+    <article id="f-table-of-contents" aria-labelledby="f-table-of-contents-title">
+      <h3 id="f-table-of-contents-title">Inhaltsverzeichnis</h3>
+      <p class="where"><span class="where-label">Wo:</span> Einfügen → Seiten → Inhaltsverzeichnis</p>
+      <p class="summary">Das Inhaltsverzeichnis listet die Überschriften 1 bis 3 mit Sprungzielen und berechneten Seitenzahlen.</p>
+      <ol class="steps">
+        <li>Stelle den Cursor dorthin, wo das Verzeichnis stehen soll, und wähle Einfügen → Inhaltsverzeichnis.</li>
+        <li>Ein Klick auf einen Eintrag springt zur Überschrift.</li>
+        <li>Aktualisieren rechnet Überschriften und Seitenzahlen neu; entfernen nimmt das Verzeichnis heraus.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Im PDF werden die Einträge zu Sprunglinks, und die Überschriften stehen als Lesezeichen im PDF.</p>
+    </article>
+    <article id="f-page-break" aria-labelledby="f-page-break-title">
+      <h3 id="f-page-break-title">Seitenumbruch</h3>
+      <p class="where"><span class="where-label">Wo:</span> Einfügen → Seitenumbruch</p>
+      <p class="summary">Ein manueller Seitenumbruch beendet die Seite an einer Stelle deiner Wahl.</p>
+      <ol class="steps">
+        <li>Setze den Cursor dorthin, wo die neue Seite beginnen soll.</li>
+        <li>Drücke <code>Ctrl + Enter</code> oder wähle Einfügen → Seitenumbruch.</li>
+        <li>In der Seitenansicht beginnt danach eine neue Seite.</li>
+      </ol>
+    <table>
+      <caption class="vh">Seitenumbruch: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + Enter</kbd></td><td>Seitenumbruch einfügen</td></tr>
+      </tbody>
+    </table>
+    </article>
+    </section>,
+    <section id="p-tables" aria-labelledby="p-tables-title">
+      <h2 id="tables-title">Tabellen</h2>
+      <p class="intro">Tabellen anlegen, formatieren, sortieren und ausrechnen.</p>
+      <nav class="onpage" aria-labelledby="tables-onpage">
+        <p id="tables-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-tables">Tabellen anlegen und formatieren</a></li>
+        <li><a href="#f-table-sort-formulas">Tabellen sortieren und Formeln</a></li>
+        </ul>
+      </nav>
+    <article id="f-tables" aria-labelledby="f-tables-title">
+      <h3 id="f-tables-title">Tabellen anlegen und formatieren</h3>
+      <p class="where"><span class="where-label">Wo:</span> Einfügen → Tabelle · Tabellenlayout, sobald der Cursor in einer Tabelle steht</p>
+      <p class="summary">Tabellen bekommen Zeilen, Spalten, Kopfzeile, Zellenfarbe und Rahmen. AutoFormat richtet eine ganze Tabelle mit einem Klick ein.</p>
+      <ol class="steps">
+        <li>Füge eine Tabelle mit 3 × 3 Zellen ein und ergänze Zeilen und Spalten über Tabellenlayout.</li>
+        <li>Verbinde oder teile Zellen und markiere die erste Zeile als Kopfzeile.</li>
+        <li>Wähle unter Schattierung &amp; Rahmen Hintergrund, Linienart und Linienstärke.</li>
+        <li>Ziehe die Spaltenbreite, oder wähle unter Tabellen-AutoFormat eine Vorlage: Klassisches Raster, Akzent-Kopfzeile, Zebra-Streifen oder Minimalistisch.</li>
+      </ol>
+    </article>
+    <article id="f-table-sort-formulas" aria-labelledby="f-table-sort-formulas-title">
+      <h3 id="f-table-sort-formulas-title">Tabellen sortieren und Formeln</h3>
+      <p class="where"><span class="where-label">Wo:</span> Schwebende Tabellenleiste, sobald der Cursor in einer Tabelle steht</p>
+      <p class="summary">Die Tabellenleiste sortiert eine Spalte und rechnet über die Zahlen einer Spalte.</p>
+      <ol class="steps">
+        <li>Setze den Cursor in die Spalte und wähle Aufsteigend sortieren (A→Z) oder Absteigend sortieren (Z→A). Die erste Zeile bleibt Kopfzeile.</li>
+        <li>Markiere unter den Zahlen die Zelle, in die das Ergebnis soll, und öffne das Menü Formel.</li>
+        <li>Wähle SUMME(OBEN), MITTELWERT(OBEN), ANZAHL(OBEN), MIN(OBEN) oder MAX(OBEN). Die Formel rechnet über dieselbe Spalte oberhalb der Markierung.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Ein Bezug auf eine einzelne Zelle wie <code>A1</code> ist nicht vorgesehen.</p>
+    </article>
+    </section>,
+    <section id="p-review" aria-labelledby="p-review-title">
+      <h2 id="review-title">Überprüfen</h2>
+      <p class="intro">Änderungen aufzeichnen, Notizen setzen, Rechtschreibung prüfen.</p>
+      <nav class="onpage" aria-labelledby="review-onpage">
+        <p id="review-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-track-changes">Änderungen aufzeichnen</a></li>
+        <li><a href="#f-margin-notes">Marginnoten</a></li>
+        <li><a href="#f-proofing">Schreibprüfung</a></li>
+        </ul>
+      </nav>
+    <article id="f-track-changes" aria-labelledby="f-track-changes-title">
+      <h3 id="f-track-changes-title">Änderungen aufzeichnen</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste: <code>Änderungen</code> · Überprüfen → Änderungen</p>
+      <p class="summary">Während die Aufzeichnung läuft, bleibt jede Änderung als Einfügung oder Löschung sichtbar, bis du sie annimmst oder ablehnst.</p>
+      <ol class="steps">
+        <li>Schalte die Aufzeichnung mit <code>Änderungen</code> in der Kopfleiste oder unter Überprüfen ein und gib den Autor an.</li>
+        <li>Getippter Text erscheint unterstrichen als Einfügung, gelöschter Text durchgestrichen als Löschung. Auch ein Absatzumbruch wird aufgezeichnet.</li>
+        <li>Öffne die Liste der Änderungen und nimm jede Änderung einzeln an oder lehne sie ab, oder alle auf einmal.</li>
+        <li>Seitenansicht, Druck und PDF zeigen den Endtext. Die Änderungen wandern in <code>.docx</code>, <code>.odt</code> und HTML.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Sauberer Export im Export-Menü nimmt die Änderungen vor dem Export an. Ein aufgezeichneter Absatzumbruch überlebt das Speichern und Öffnen in <code>.docx</code> und <code>.odt</code>.</p>
+    <table>
+      <caption class="vh">Änderungen aufzeichnen: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + Shift + E</kbd></td><td>Aufzeichnung der Änderungen umschalten</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-margin-notes" aria-labelledby="f-margin-notes-title">
+      <h3 id="f-margin-notes-title">Marginnoten</h3>
+      <p class="where"><span class="where-label">Wo:</span> Überprüfen → Kommentare → Hinzufügen und Notizen</p>
+      <p class="summary">Eine Marginnote hängt an einer Textstelle und steht daneben. Notizen lassen sich beantworten, erledigen und wieder öffnen.</p>
+      <ol class="steps">
+        <li>Markiere einen Text und klicke unter Überprüfen auf Hinzufügen.</li>
+        <li>Schreibe die Notiz, gib den Autor an und sende sie ab.</li>
+        <li>Antworte auf eine Notiz; die Antworten stehen als Thread unter der Notiz.</li>
+        <li>Erledige eine Notiz, um sie aus der offenen Liste zu nehmen. Der Filter zeigt Offen, Erledigt oder Alle.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Notizen wandern in <code>.docx</code> und <code>.odt</code> mit.</p>
+    <table>
+      <caption class="vh">Marginnoten: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + Alt + M</kbd></td><td>Marginnote aus Auswahl hinzufügen</td></tr>
+<tr><td><kbd>Ctrl + Alt + C</kbd></td><td>Marginnoten ein-/ausblenden</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-proofing" aria-labelledby="f-proofing-title">
+      <h3 id="f-proofing-title">Schreibprüfung</h3>
+      <p class="where"><span class="where-label">Wo:</span> Überprüfen → Rechtschreibung · Statusleiste</p>
+      <p class="summary">Die Schreibprüfung markiert falsch geschriebene Wörter und Verwechslungswörter und schlägt Korrekturen vor.</p>
+      <ol class="steps">
+        <li>Wähle die Sprache: Automatisch, Englisch, Deutsch oder Aus.</li>
+        <li>Ein falsches Wort erscheint als Chip in der Statusleiste. Ein Klick übernimmt den Vorschlag.</li>
+        <li>Öffne das Panel mit <code>F7</code> für die Liste der Fundstellen und das Wörterbuch.</li>
+        <li>Nimm eigene Wörter ins Persönliche Wörterbuch auf und exportiere oder importiere es als Datei.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Verwechslungswörter wie <code>das</code> und <code>dass</code> werden nach dem Zusammenhang erkannt.</p>
+    <table>
+      <caption class="vh">Schreibprüfung: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>F7</kbd></td><td>Schreibprüfung öffnen</td></tr>
+      </tbody>
+    </table>
+    </article>
+    </section>,
+    <section id="p-references" aria-labelledby="p-references-title">
+      <h2 id="references-title">Fußnoten &amp; Quellen</h2>
+      <p class="intro">Fußnoten, Quellen und Literaturverzeichnis.</p>
+      <nav class="onpage" aria-labelledby="references-onpage">
+        <p id="references-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-footnotes-sources">Fußnoten, Quellen und Literaturverzeichnis</a></li>
+        </ul>
+      </nav>
+    <article id="f-footnotes-sources" aria-labelledby="f-footnotes-sources-title">
+      <h3 id="f-footnotes-sources-title">Fußnoten, Quellen und Literaturverzeichnis</h3>
+      <p class="where"><span class="where-label">Wo:</span> Einfügen → Fußnote einfügen · Ansicht → Bereiche → Quellen &amp; Noten</p>
+      <p class="summary">Fußnoten, Quellen und das Literaturverzeichnis bleiben mit dem Dokument verbunden: Ein Zitat im Text kennt seine Quelle.</p>
+      <ol class="steps">
+        <li>Setze den Cursor an die Textstelle und füge eine Fußnote ein. Schreibe den Notiztext in die Leiste.</li>
+        <li>Die Leiste Quellen &amp; Noten führt Fußnoten und Quellen in zwei Reitern.</li>
+        <li>Lege unter Quellen eine Quelle an und zitiere sie mit Zitieren; im Text steht ein Zitat mit seinem Schlüssel.</li>
+        <li>Füge unter Einfügen ein Literaturverzeichnis ein; es listet die zitierten Quellen.</li>
+      </ol>
+    <table>
+      <caption class="vh">Fußnoten, Quellen und Literaturverzeichnis: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + Alt + F</kbd></td><td>Fußnote einfügen</td></tr>
+      </tbody>
+    </table>
+    </article>
+    </section>,
+    <section id="p-merge" aria-labelledby="p-merge-title">
+      <h2 id="merge-title">Serienbrief</h2>
+      <p class="intro">Ein Dokument, viele Empfänger.</p>
+      <nav class="onpage" aria-labelledby="merge-onpage">
+        <p id="merge-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-mail-merge">Serienbrief</a></li>
+        </ul>
+      </nav>
+    <article id="f-mail-merge" aria-labelledby="f-mail-merge-title">
+      <h3 id="f-mail-merge-title">Serienbrief</h3>
+      <p class="where"><span class="where-label">Wo:</span> Import → Serienbrief-Quelle… · Einfügen → Serienbrief</p>
+      <p class="summary">Ein Serienbrief schreibt aus einem Dokument und einer Liste von Datensätzen viele Briefe: einen je Datensatz.</p>
+      <ol class="steps">
+        <li>Schreibe das Dokument und setze Felder in doppelten geschweiften Klammern, zum Beispiel <code>{{Anrede}} {{Name}}</code>.</li>
+        <li>Lade unter Import → Serienbrief-Quelle… eine CSV-Datei mit Komma oder ein JSON-Array, oder füge Tabellenzellen direkt ein.</li>
+        <li>Blättere mit der Datensatz-Leiste durch die Empfänger; die Live-Vorschau setzt die Werte ein.</li>
+        <li>Exportiere den aktuellen Datensatz oder alle auf einmal, als zusammengefasstes PDF oder als ZIP mit Word-Dateien.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Eine CSV-Datei trennt ihre Felder mit Komma; Semikolon wird nicht gelesen. Eine Quelle fasst bis zu 2000 Datensätze und 64 MB.</p>
+    </article>
+    </section>,
+    <section id="p-files" aria-labelledby="p-files-title">
+      <h2 id="files-title">Dateien &amp; Aufbewahrung</h2>
+      <p class="intro">Dateien lesen und schreiben, und was dieser Browser aufbewahrt.</p>
+      <nav class="onpage" aria-labelledby="files-onpage">
+        <p id="files-onpage">Auf dieser Seite</p>
+        <ul>
+        <li><a href="#f-import">Dateien importieren</a></li>
+        <li><a href="#f-export-print">Exportieren und drucken</a></li>
+        <li><a href="#f-keep-clear">Merken, speichern und löschen</a></li>
+        <li><a href="#f-library">Dokumentenbibliothek</a></li>
+        </ul>
+      </nav>
+    <article id="f-import" aria-labelledby="f-import-title">
+      <h3 id="f-import-title">Dateien importieren</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste: Import → Datei importieren…</p>
+      <p class="summary">OpenWrite liest Word-, OpenDocument-, HTML- und Markdown-Dateien und übernimmt Seitenlayout und Formatvorlagen.</p>
+      <ol class="steps">
+        <li>Wähle Import → Datei importieren… und öffne eine <code>.docx</code>-, <code>.odt</code>-, <code>.html</code>- oder <code>.md</code>-Datei.</li>
+        <li>Das Seitenlayout der Datei wird übernommen: Ränder, Papierformat und Kopf- und Fußzeile.</li>
+        <li>Benannte Formatvorlagen einer Word-Datei bleiben erhalten.</li>
+        <li>Eine <code>.openwrite.json</code>-Datei bringt die Marginnoten und das Seitenlayout eines früheren Exports zurück.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Dateien über 50 MB lehnt OpenWrite ab.</p>
+    </article>
+    <article id="f-export-print" aria-labelledby="f-export-print-title">
+      <h3 id="f-export-print-title">Exportieren und drucken</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste: <code>Export</code> und Schnelldruck</p>
+      <p class="summary">Der Export schreibt das Dokument in die Formate Word, OpenDocument, PDF, HTML und Markdown.</p>
+      <ol class="steps">
+        <li>Öffne das Export-Menü und wähle <code>.docx</code>, <code>.odt</code>, <code>.pdf</code>, <code>.html</code> oder <code>.md</code>.</li>
+        <li>Die <code>.json</code>-Datei ist der Sidecar: Er hält Marginnoten und Seitenlayout neben dem Dokument.</li>
+        <li>Mit Sauberer Export nimmt der Export aufgezeichnete Änderungen an und entfernt Markierungen und Notizen.</li>
+        <li><code>Ctrl + P</code> druckt oder speichert ein PDF.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Word und OpenDocument führen Kopf- und Fußzeilen mit lebenden Seitenzahlen weiter.</p>
+    <table>
+      <caption class="vh">Exportieren und drucken: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + P</kbd></td><td>Drucken oder als PDF exportieren</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-keep-clear" aria-labelledby="f-keep-clear-title">
+      <h3 id="f-keep-clear-title">Merken, speichern und löschen</h3>
+      <p class="where"><span class="where-label">Wo:</span> Kopfleiste: <code>Merken</code> / <code>Gemerkt</code> und <code>Löschen</code></p>
+      <p class="summary">Voreingestellt speichert OpenWrite nichts: Was du schreibst, lebt nur im offenen Tab. Ein Neuladen oder ein geschlossener Tab verliert ungespeicherte Arbeit.</p>
+      <ol class="steps">
+        <li>Schalte <code>Merken</code> ein, um die Sitzung in diesem Browser zu speichern.</li>
+        <li><code>Ctrl + S</code> speichert eine lokale Momentaufnahme; die Statusleiste meldet den Erfolg.</li>
+        <li>Schaltest du Merken aus, verwirft der Browser die gespeicherte Sitzung.</li>
+        <li><code>Löschen</code> fragt nach und entfernt Dokument, Titel, Marginnoten, Seitenlayout, aufgezeichnete Änderungen und die Wörter der Schreibprüfung. Sprache und Tour-Einstellung bleiben.</li>
+        <li>Kann der Browser ein gespeichertes Dokument nicht mehr lesen, bietet ein Hinweis eine Kopie zum Download an.</li>
+      </ol>
+    <table>
+      <caption class="vh">Merken, speichern und löschen: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + S</kbd></td><td>Lokale Momentaufnahme speichern</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-library" aria-labelledby="f-library-title">
+      <h3 id="f-library-title">Dokumentenbibliothek</h3>
+      <p class="where"><span class="where-label">Wo:</span> Import → Dokumentbibliothek…</p>
+      <p class="summary">Die Dokumentenbibliothek legt mehrere Dokumente in diesem Browser ab. Sie arbeitet nur, während Merken eingeschaltet ist.</p>
+      <ol class="steps">
+        <li>Speichere das aktuelle Dokument mit Aktuelles Dokument speichern.</li>
+        <li>Öffne, benenne um, dupliziere oder lösche ein Dokument in der Liste.</li>
+        <li>Starte ein leeres Dokument oder eines aus einer Vorlage.</li>
+        <li>Exportiere die Bibliothek als Backup-Datei und importiere sie auf einem anderen Gerät.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Die Bibliothek fasst bis zu 50 Dokumente mit je 1,5 MiB.</p>
+    </article>
+    </section>
+    <section id="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Alle Tastenkürzel</h2>
+      <table>
+        <caption class="vh">Alle Tastenkürzel</caption>
+        <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+        <tbody>
+        <tr class="group"><th scope="rowgroup" colspan="2">Erste Schritte</th></tr>
+        <tr><td><kbd>Ctrl + / or F1</kbd></td><td>Tastenkürzel-Fenster ein- und ausblenden</td></tr>
+        <tr><td><kbd>Ctrl + Alt + N</kbd></td><td>Neues Dokument aus Vorlage</td></tr>
+        <tr><td><kbd>Ctrl + K</kbd></td><td>Befehlspalette öffnen</td></tr>
+        <tr><td><kbd>Ctrl + Alt + O</kbd></td><td>Dokumentgliederung ein-/ausblenden</td></tr>
+        <tr><td><kbd>Ctrl + Shift + P</kbd></td><td>Seitenansicht umschalten</td></tr>
+        <tr class="group"><th scope="rowgroup" colspan="2">Schreiben &amp; Formatieren</th></tr>
+        <tr><td><kbd>Ctrl + B</kbd></td><td>Text fett</td></tr>
+        <tr><td><kbd>Ctrl + I</kbd></td><td>Text kursiv</td></tr>
+        <tr><td><kbd>Ctrl + U</kbd></td><td>Text unterstreichen</td></tr>
+        <tr><td><kbd>Ctrl + Z</kbd></td><td>Letzte Änderung rückgängig machen</td></tr>
+        <tr><td><kbd>Ctrl + Shift + Z or Ctrl + Y</kbd></td><td>Änderung wiederholen</td></tr>
+        <tr><td><kbd>Ctrl + Alt + 1</kbd></td><td>Überschrift 1</td></tr>
+        <tr><td><kbd>Ctrl + Alt + 2</kbd></td><td>Überschrift 2</td></tr>
+        <tr><td><kbd>Ctrl + Alt + 3</kbd></td><td>Überschrift 3</td></tr>
+        <tr><td><kbd>Ctrl + Shift + L</kbd></td><td>Linksbündig</td></tr>
+        <tr><td><kbd>Ctrl + Shift + C</kbd></td><td>Zentriert</td></tr>
+        <tr><td><kbd>Ctrl + Shift + R</kbd></td><td>Rechtsbündig</td></tr>
+        <tr><td><kbd>Ctrl + Shift + J</kbd></td><td>Blocksatz</td></tr>
+        <tr><td><kbd>Ctrl + F</kbd></td><td>Im Dokument suchen</td></tr>
+        <tr><td><kbd>Ctrl + H</kbd></td><td>Suchen und ersetzen</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Suchleiste schließen</td></tr>
+        <tr class="group"><th scope="rowgroup" colspan="2">Seitenlayout</th></tr>
+        <tr><td><kbd>Ctrl + Enter</kbd></td><td>Seitenumbruch einfügen</td></tr>
+        <tr class="group"><th scope="rowgroup" colspan="2">Überprüfen</th></tr>
+        <tr><td><kbd>Ctrl + Shift + E</kbd></td><td>Aufzeichnung der Änderungen umschalten</td></tr>
+        <tr><td><kbd>Ctrl + Alt + M</kbd></td><td>Marginnote aus Auswahl hinzufügen</td></tr>
+        <tr><td><kbd>Ctrl + Alt + C</kbd></td><td>Marginnoten ein-/ausblenden</td></tr>
+        <tr><td><kbd>F7</kbd></td><td>Schreibprüfung öffnen</td></tr>
+        <tr class="group"><th scope="rowgroup" colspan="2">Fußnoten &amp; Quellen</th></tr>
+        <tr><td><kbd>Ctrl + Alt + F</kbd></td><td>Fußnote einfügen</td></tr>
+        <tr class="group"><th scope="rowgroup" colspan="2">Dateien &amp; Aufbewahrung</th></tr>
+        <tr><td><kbd>Ctrl + P</kbd></td><td>Drucken oder als PDF exportieren</td></tr>
+        <tr><td><kbd>Ctrl + S</kbd></td><td>Lokale Momentaufnahme speichern</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Videos</h2>
+    <article class="film" id="w-track-changes" aria-labelledby="w-track-changes-title">
+      <h3 id="w-track-changes-title">Änderungen aufzeichnen und annehmen</h3>
+      <p class="summary">Ein Vertrag mit aufgezeichneten Änderungen wird geprüft: Einfügungen annehmen, Löschungen ablehnen.</p>
+      <video controls preload="none" width="1280" height="800" poster="help/videos/track-changes.png" aria-label="Änderungen aufzeichnen und annehmen">
+        <source src="help/videos/track-changes.mp4" type="video/mp4">
+      </video>
+      <p class="film-meta">Stummer Film mit Untertiteln, 23 s</p>
+      <ol class="steps" aria-labelledby="w-track-changes-chapters">
+        <li class="vh" id="w-track-changes-chapters" aria-level="2">Kapitel</li>
+        <li>Über <code>Neu</code> die Vorlage Beratungsvertrag öffnen: Sie kommt mit aufgezeichneten Änderungen.</li>
+        <li>Im Dokument steht Eingefügtes unterstrichen und Gelöschtes durchgestrichen.</li>
+        <li>Solange die Aufzeichnung läuft, wird auch neuer Text als Änderung markiert.</li>
+        <li>Die Liste der Änderungen zeigt jede Änderung mit ihrem Autor.</li>
+        <li>Annehmen übernimmt eine Änderung in den Text; ablehnen wirft sie weg.</li>
+      </ol>
+    </article>
+    <article class="film" id="w-mail-merge" aria-labelledby="w-mail-merge-title">
+      <h3 id="w-mail-merge-title">Serienbrief mit einer Empfängerliste</h3>
+      <p class="summary">Platzhalter im Brief, eine Liste mit Empfängern, und ein Brief je Datensatz.</p>
+      <video controls preload="none" width="1280" height="800" poster="help/videos/mail-merge.png" aria-label="Serienbrief mit einer Empfängerliste">
+        <source src="help/videos/mail-merge.mp4" type="video/mp4">
+      </video>
+      <p class="film-meta">Stummer Film mit Untertiteln, 23 s</p>
+      <ol class="steps" aria-labelledby="w-mail-merge-chapters">
+        <li class="vh" id="w-mail-merge-chapters" aria-level="2">Kapitel</li>
+        <li>Die Vorlage Serienbrief + Muster-CSV öffnen: Die Felder stehen in doppelten geschweiften Klammern.</li>
+        <li>Unter <code>Import</code> die Serienbrief-Quelle öffnen und die Beispiel-Liste laden.</li>
+        <li>Die Datensatz-Leiste zeigt, wie viele Datensätze geladen sind.</li>
+        <li>Die Live-Vorschau setzt die Werte des Datensatzes in den Brief ein.</li>
+        <li>Mit dem nächsten Datensatz wechselt der Brief zum nächsten Empfänger.</li>
+      </ol>
+    </article>
+    <article class="film" id="w-page-setup-pro" aria-labelledby="w-page-setup-pro-title">
+      <h3 id="w-page-setup-pro-title">Spalten, Wasserzeichen und Seitenrand</h3>
+      <p class="summary">Das Seitenlayout gibt einer Seite zwei Spalten, ein Wasserzeichen und einen Rand.</p>
+      <video controls preload="none" width="1280" height="800" poster="help/videos/page-setup-pro.png" aria-label="Spalten, Wasserzeichen und Seitenrand">
+        <source src="help/videos/page-setup-pro.mp4" type="video/mp4">
+      </video>
+      <p class="film-meta">Stummer Film mit Untertiteln, 19 s</p>
+      <ol class="steps" aria-labelledby="w-page-setup-pro-chapters">
+        <li class="vh" id="w-page-setup-pro-chapters" aria-level="2">Kapitel</li>
+        <li>Auf der Registerkarte <code>Layout</code> das Seitenlayout öffnen.</li>
+        <li>Unter Spalten zwei Spalten mit Trennlinie wählen.</li>
+        <li>Das Wasserzeichen einschalten und seinen Text eingeben.</li>
+        <li>Den Seitenrand einschalten und Linienart und Linienfarbe wählen.</li>
+      </ol>
+    </article>
+    <article class="film" id="w-table-formulas" aria-labelledby="w-table-formulas-title">
+      <h3 id="w-table-formulas-title">Tabelle sortieren und eine Summe rechnen</h3>
+      <p class="summary">Die Tabellenleiste sortiert eine Spalte und rechnet die Summe einer Spalte aus.</p>
+      <video controls preload="none" width="1280" height="800" poster="help/videos/table-formulas.png" aria-label="Tabelle sortieren und eine Summe rechnen">
+        <source src="help/videos/table-formulas.mp4" type="video/mp4">
+      </video>
+      <p class="film-meta">Stummer Film mit Untertiteln, 23 s</p>
+      <ol class="steps" aria-labelledby="w-table-formulas-chapters">
+        <li class="vh" id="w-table-formulas-chapters" aria-level="2">Kapitel</li>
+        <li>Eine Tabelle einfügen und Zahlen in eine Spalte schreiben.</li>
+        <li>Steht der Cursor in der Tabelle, erscheint ihre Leiste mit Sortieren und Formel.</li>
+        <li>Die Zelle unter den Zahlen markieren und im Menü <code>Formel</code> die Summe wählen.</li>
+        <li>Die Summe steht in der Zelle und rechnet über die Spalte darüber.</li>
+        <li>Sortieren ordnet die Spalte aufsteigend oder absteigend; die Kopfzeile bleibt oben.</li>
+      </ol>
+    </article>
+    </section>
+      </main>
+    </div>
+  </body>
+</html>

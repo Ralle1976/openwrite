@@ -1,0 +1,7 @@
+walkthrough_id,step_index,feature,time_start_s,time_end_s,caption_de,caption_en
+mail-merge,0,title,0,3,"Serienbrief mit einer Empfängerliste — Platzhalter im Brief, eine Liste mit Empfängern, und ein Brief je Datensatz.","Mail merge with a recipient list — Placeholders in the letter, a list of recipients, and one letter per record."
+mail-merge,1,mail-merge,3,7,"Die Vorlage Serienbrief + Muster-CSV öffnen: Die Felder stehen in doppelten geschweiften Klammern.","Open the template Mail Merge Letter + CSV: its fields stand in double braces."
+mail-merge,2,mail-merge,7,11,"Unter `Import` die Serienbrief-Quelle öffnen und die Beispiel-Liste laden.","Under `Import`, open the mail merge source and load the sample list."
+mail-merge,3,mail-merge,11,15,"Die Datensatz-Leiste zeigt, wie viele Datensätze geladen sind.","The record bar shows how many records are loaded."
+mail-merge,4,mail-merge,15,19,"Die Live-Vorschau setzt die Werte des Datensatzes in den Brief ein.","The live preview puts the values of the record into the letter."
+mail-merge,5,mail-merge,19,23,"Mit dem nächsten Datensatz wechselt der Brief zum nächsten Empfänger.","With the next record, the letter moves on to the next recipient."

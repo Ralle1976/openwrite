@@ -1,0 +1,7 @@
+walkthrough_id,step_index,feature,time_start_s,time_end_s,caption_de,caption_en
+table-formulas,0,title,0,3,"Tabelle sortieren und eine Summe rechnen — Die Tabellenleiste sortiert eine Spalte und rechnet die Summe einer Spalte aus.","Sort a table and calculate a sum — The table bar sorts a column and calculates the sum of a column."
+table-formulas,1,tables,3,7,"Eine Tabelle einfügen und Zahlen in eine Spalte schreiben.","Insert a table and type numbers into a column."
+table-formulas,2,table-sort-formulas,7,11,"Steht der Cursor in der Tabelle, erscheint ihre Leiste mit Sortieren und Formel.","With the cursor in the table, its bar appears with the sort and the formula."
+table-formulas,3,table-sort-formulas,11,15,"Die Zelle unter den Zahlen markieren und im Menü `Formel` die Summe wählen.","Select the cell under the numbers and choose the sum in the `Formula` menu."
+table-formulas,4,table-sort-formulas,15,19,"Die Summe steht in der Zelle und rechnet über die Spalte darüber.","The sum stands in the cell and is calculated over the column above."
+table-formulas,5,table-sort-formulas,19,23,"Sortieren ordnet die Spalte aufsteigend oder absteigend; die Kopfzeile bleibt oben.","Sort puts the column in ascending or descending order; the header row stays on top."

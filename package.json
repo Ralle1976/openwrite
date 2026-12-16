@@ -64,7 +64,11 @@
     "proof:pro": "node scripts/pro-kick-proof.mjs",
     "proof:wave2": "node scripts/wave2-proof.mjs",
     "hygiene": "node scripts/zero-leak-guard.mjs --worktree --history",
-    "healthcheck": "node scripts/healthcheck.mjs"
+    "healthcheck": "node scripts/healthcheck.mjs",
+    "docs:check-drift": "node scripts/docs-check-drift.mjs",
+    "proof:wiki": "node scripts/docs-check-drift.mjs",
+    "generate:walkthroughs": "node scripts/help-walkthroughs.mjs",
+    "proof:storyboard": "node scripts/storyboard-proof.mjs"
   },
   "dependencies": {
     "@tiptap/extension-link": "^2.11.5",

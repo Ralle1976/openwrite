@@ -134,7 +134,7 @@ describe('HelpModal', () => {
     await act(() => {
       root.render(
         <I18nProvider>
-          <HelpModal onClose={vi.fn()} onRestartTour={vi.fn()} onOpenShortcuts={onOpenShortcuts} />
+          <HelpModal onClose={vi.fn()} onRestartTour={vi.fn()} onOpenShortcuts={onOpenShortcuts} commands={[]} />
         </I18nProvider>,
       );
     });

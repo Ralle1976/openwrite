@@ -1,12 +1,12 @@
 {
   "budget": 10,
   "files": {
-    "docxCodec": 146463,
-    "exportPdf": 11354,
-    "importPageSetup": 2584,
-    "entry": 343151,
-    "nspell": 4476,
-    "jszip.min": 30391,
-    "odtCodec": 15820
+    "docxCodec": 146676,
+    "exportPdf": 11640,
+    "importPageSetup": 2582,
+    "entry": 382373,
+    "nspell": 4475,
+    "jszip.min": 30392,
+    "odtCodec": 16211
   }
 }

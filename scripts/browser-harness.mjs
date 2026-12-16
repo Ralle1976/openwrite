@@ -93,8 +93,14 @@ export async function launchBrowser(rounds = 3) {
 /**
  * Start `vite preview` against the production build and wait until it serves.
  * Retries on port-bind races and surfaces server stdout/stderr on failure.
+ * `outDir` points the server at another build folder, for a proof that must
+ * not disturb `dist/`.
  */
-export async function startPreviewServer({ timeoutMs = 15000, attempts = 3 } = {}) {
+export async function startPreviewServer({
+  timeoutMs = 15000,
+  attempts = 3,
+  outDir = 'dist',
+} = {}) {
   const viteBin = path.resolve('node_modules', 'vite', 'bin', 'vite.js');
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt++) {
@@ -102,7 +108,7 @@ export async function startPreviewServer({ timeoutMs = 15000, attempts = 3 } = {
     const baseUrl = `http://${HOST}:${port}`;
     const server = spawn(
       process.execPath,
-      [viteBin, 'preview', '--port', String(port), '--strictPort', '--host', HOST],
+      [viteBin, 'preview', '--outDir', outDir, '--port', String(port), '--strictPort', '--host', HOST],
       { stdio: ['ignore', 'pipe', 'pipe'] },
     );
     const output = [];

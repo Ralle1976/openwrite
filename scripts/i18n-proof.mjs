@@ -301,7 +301,7 @@ async function main() {
       }
       await tourPage.click('button[aria-label="Hilfe, Workflow-Tipps und Tastenkürzel"]');
       await tourPage.waitForSelector('#ow-help-title');
-      await tourPage.click('.ow-help-actions button:has-text("Tour neu starten")');
+      await tourPage.click('.ow-help-footer button:has-text("Tour neu starten")');
       await tourPage.waitForSelector('#ow-tour-title');
 
       const tourShot = path.join(OUT_DIR, 'i18n-de-tour.png');

@@ -103,10 +103,30 @@ export const enRibbon = {
   'tour.step3Body':
     'Export to Word, OpenDocument, Markdown, or HTML. Press Ctrl+K for the command palette.',
 
-  // Help modal
-  'help.title': 'Help & Online Documentation',
-  'help.closeLabel': 'Close Help',
+  // Help modal (4-tab Help Center)
+  'help.title': 'Help Center',
+  'help.closeLabel': 'Close Help Center',
   'help.close': 'Close',
+  'help.tabsLabel': 'Help Center tabs',
+  'help.tab.quickStart': 'Quick start',
+  'help.tab.features': 'Features',
+  'help.tab.shortcuts': 'Shortcuts',
+  'help.tab.videos': 'Video walkthroughs',
+  'help.searchPlaceholder': 'Search features…',
+  'help.searchAriaLabel': 'Search features',
+  'help.showSteps': 'Show steps, shortcuts & tips',
+  'help.where': 'Where',
+  'help.tip': 'Tip',
+  'help.keys': 'Key(s)',
+  'help.action': 'Action',
+  'help.allShortcuts': 'All shortcuts',
+  'help.chapters': 'Chapters',
+  'help.silentFilm': 'Silent film with captions, {seconds} s',
+  'help.inWiki': 'Read in the wiki',
+  'help.offlineTitle': 'Offline help',
+  'help.offlineBody':
+    'The complete help lives as a single HTML file next to the app. It needs no network, no cookies, no server — just download and open.',
+  'help.offlineDownload': 'Download offline help (help.html)',
   'help.onlineTitle': 'Online Help & Wiki',
   'help.onlineBody':
     'All processing happens locally in your browser. Open the repository documentation or wiki for full step-by-step guides:',
@@ -116,39 +136,15 @@ export const enRibbon = {
   'help.workflowTitle': 'Templates & Examples',
   'help.templatesBody':
     'OpenWrite starts on a clean blank sheet so you can type right away. Use the Examples strip or Home -> Examples & Templates to load DIN 5008 letters, invoices, CV drafts, Review-Mode contracts, Mail Merge samples, or Handbooks.',
-  'help.tocTitle': 'Table of Contents & Headers',
-  'help.tocBody':
-    'Use Insert -> Table of Contents to build clickable jump links with calculated page numbers for Paged Preview and PDF export. Click or double-click any header or footer band to insert {{page}} / {{pages}}, {{date}}, or document title tokens.',
-  'help.mediaStatsTitle': 'Images & Writing Statistics',
-  'help.mediaStatsBody':
-    'Paste, drop, or insert images and drag any corner handle to scale proportionally, or switch between Left, Center, Right, and Inline wrap. Open View -> Statistics or click the status bar summary for reading time, readability, and selection counts.',
   'help.openTemplates': 'Browse Examples & Templates',
-  'help.privacyTitle': 'What this browser keeps',
-  'help.privacyBody':
-    'By default nothing is stored: what you write lives in the open tab only, and a reload or a closed tab loses unsaved work. Turn the switch of the keeping on in the top bar to store the session in this browser, and Clear removes the document, the title, the margin notes, the page setup, the recording of the changes and the words of the proofing from the browser at once.',
+  'help.restartTour': 'Restart the tour',
+  'help.openShortcuts': 'Show all keyboard shortcuts',
+
   // Clear-all question
   'clearAll.title': 'Delete everything?',
   'clearAll.body':
     'The document, its title, the margin notes, the page setup, the recording of the changes and the words of the proofing are removed from this browser, and the switch of the keeping is thrown off. Unsaved changes are lost.',
   'clearAll.confirm': 'Delete everything',
   'clearAll.cancel': 'Keep working',
-
-  'help.changesTitle': 'Tracking changes',
-  'help.changesBody':
-    'Switch the recording on with the button of the formatting toolbar (Ctrl+Shift+E). While it is on, a typed text is underlined as an insertion and a deleted text stays struck through as a deletion — Enter records a new paragraph break itself, and Backspace or Delete at a break marks the break as deleted until the review decides. Open the list with the button next to it: every change is listed with its author and can be accepted or rejected on its own or all at once. The printed document, the paged preview and the PDF show the final text, and the changes travel in .docx, .odt and HTML. A recorded paragraph break survives saving and opening in .docx and .odt: the revision of the paragraph mark is read back on open, and in .odt the pair of markers wraps the break itself.',
-  'help.headerFooterTitle': 'Headers and footers',
-  'help.headerFooterBody':
-    'Enable the header or footer in Page Setup and fill both sides with plain text. The tokens {title}, {page}, {total}, {size}, {date} and {author} are replaced when the document is exported. {author} shows the author you set for the recorded changes, and nothing when none is set.',
-  'help.typographyTitle': 'Font and paragraph',
-  'help.typographyBody':
-    'Select some text and pick a font, font size, text colour or highlight in the typography bar — the rest of the formatting stays as it is. When the selection carries more than one font, size or colour, the list or the colour strip shows "Mixed". Alignment and line spacing apply to every paragraph and heading in the selection. "Default" and the eraser next to the colour field reset one setting. Code (inline and as a block) keeps its fixed font, so the fields are greyed out there. The formatting travels in .docx, .odt and HTML, not in Markdown.',
-  'help.exportTitle': 'Export',
-  'help.exportBody':
-    'Use the export buttons in the top bar for .docx, .odt, .html and .md. The sidecar file .openwrite.json keeps margin notes and the page setup next to the document.',
-  'help.shortcutsTitle': 'Shortcuts',
-  'help.shortcutsBody':
-    'Ctrl+K opens the command palette, Ctrl+F searches, Ctrl+Alt+M adds a margin note and F1 lists all keyboard shortcuts.',
-  'help.restartTour': 'Restart the tour',
-  'help.openShortcuts': 'Show all keyboard shortcuts',
 
 };
