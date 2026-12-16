@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Mail merge with a recipient list
+Placeholders in the letter, a list of recipients, and one letter per record.
+
+00:00:03.000 --> 00:00:07.000
+Open the template Mail Merge Letter + CSV: its fields stand in double braces.
+
+00:00:07.000 --> 00:00:11.000
+Under Import, open the mail merge source and load the sample list.
+
+00:00:11.000 --> 00:00:15.000
+The record bar shows how many records are loaded.
+
+00:00:15.000 --> 00:00:19.000
+The live preview puts the values of the record into the letter.
+
+00:00:19.000 --> 00:00:23.000
+With the next record, the letter moves on to the next recipient.

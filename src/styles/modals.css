@@ -339,43 +339,7 @@
   color: var(--ow-text-muted);
 }
 
-/* Help modal */
-.ow-help-section {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 16px;
-}
-
-.ow-help-section:last-child {
-  margin-bottom: 0;
-}
-
-.ow-help-section h3 {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ow-text-muted);
-}
-
-.ow-help-section p {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--ow-text);
-}
-
-.ow-help-section code {
-  font-family: var(--ow-font-mono);
-  font-size: 11.5px;
-  background: var(--ow-chrome);
-  border: 1px solid var(--ow-border);
-  border-radius: 3px;
-  padding: 1px 4px;
-}
-
+/* Help and shortcuts. The help center itself lives in helpCenter.css. */
 .ow-help-actions {
   display: flex;
   flex-wrap: wrap;

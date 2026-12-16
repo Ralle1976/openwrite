@@ -3,7 +3,9 @@
  * scripts/docs-check-drift.mjs — Auto-Drift-Prüfung für die Wiki-Dokumentation
  *
  * Prüft, dass alle Help-Features, Walkthroughs und Seiten auch als Wiki-Seiten
- * unter docs/wiki/ existieren und aktuell sind.
+ * unter docs/wiki/ existieren und aktuell sind — und dass die Offline-Hilfeseiten
+ * und die Walkthrough-Dateien (Poster, Film, beide Untertitelspuren) dem
+ * Registry entsprechen.
  *
  *   npm run docs:check-drift
  */
@@ -17,9 +19,12 @@ import {
   HELP_WALKTHROUGHS,
   featuresOfPage,
 } from '../src/core/helpContent.mjs';
+import { HELP_PAGE_FILES, renderHelpPage } from './build-help-pages.mjs';
+import { canProbe, checkWalkthroughFiles } from './help-proof-lib.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WIKI_DIR = path.join(root, 'docs/wiki');
+const FILM_DIR = path.join(root, 'public');
 
 /** Expected wiki files based on HELP_PAGES (without .md extension). */
 const expectedWikiFiles = HELP_PAGES.map((p) => `${p.file}.md`);
@@ -56,45 +61,20 @@ function checkFeatureAnchors(page) {
 }
 
 /**
- * Check if all walkthroughs have corresponding video files in public/help/videos/
+ * The offline help pages are written from the registry. One that is missing or
+ * differs from what the registry builds today is a page behind the help center.
  */
-function checkWalkthroughFiles() {
-  const videoDir = path.join(root, 'public/help/videos');
-  const missing = [];
+function checkHelpPages() {
+  const problems = [];
 
-  for (const walkthrough of HELP_WALKTHROUGHS) {
-    const files = [
-      `${walkthrough.id}.mp4`,
-      `${walkthrough.id}.png`,
-      `${walkthrough.id}.vtt`,
-    ];
-
-    for (const file of files) {
-      const filePath = path.join(videoDir, file);
-      if (!fs.existsSync(filePath)) {
-        missing.push({ walkthroughId: walkthrough.id, file });
-      }
+  for (const [locale, file] of Object.entries(HELP_PAGE_FILES)) {
+    const filePath = path.join(root, file);
+    if (!fs.existsSync(filePath) || fs.readFileSync(filePath, 'utf8') !== renderHelpPage(locale)) {
+      problems.push(file);
     }
   }
 
-  return missing;
-}
-
-/**
- * Check if help center exports match the registry (build parity).
- */
-function checkHelpPagesParity() {
-  const publicDir = path.join(root, 'public');
-  const missing = [];
-
-  for (const [locale, file] of Object.entries({ de: 'hilfe.html', en: 'help.html' })) {
-    const filePath = path.join(publicDir, file);
-    if (!fs.existsSync(filePath)) {
-      missing.push({ locale, file });
-    }
-  }
-
-  return missing;
+  return problems;
 }
 
 /**
@@ -145,29 +125,28 @@ function main() {
     }
   }
 
-  // 4. Check walkthrough video files
-  console.log('\n4. Checking walkthrough video files...');
-  const missingVideos = checkWalkthroughFiles();
-  if (missingVideos.length > 0) {
-    console.log('  ⚠ Missing walkthrough video files (expected if no video generation available):');
-    for (const m of missingVideos) {
-      console.log(`    - ${m.walkthroughId}/${m.file}`);
-    }
-    hasWarnings = true;
+  // 4. Check walkthrough files: poster, film and both caption tracks of every walkthrough
+  console.log('\n4. Checking walkthrough files...');
+  const filmProblems = HELP_WALKTHROUGHS.flatMap(
+    (walkthrough) => checkWalkthroughFiles(walkthrough, FILM_DIR).problems,
+  );
+  if (filmProblems.length > 0) {
+    for (const problem of filmProblems) console.error(`  ✗ ${problem}`);
+    console.error('    (npm run generate:walkthroughs films them from the registry)');
+    hasErrors = true;
   } else {
-    console.log('  ✓ All walkthrough video files present');
+    console.log(`  ✓ Poster, film and both caption tracks of every walkthrough${canProbe() ? ', as the registry says' : ' (no ffprobe: the films were not looked into)'}`);
   }
 
-  // 5. Check help pages parity
-  console.log('\n5. Checking offline help pages parity...');
-  const missingHelpPages = checkHelpPagesParity();
-  if (missingHelpPages.length > 0) {
-    for (const m of missingHelpPages) {
-      console.error(`  ✗ MISSING: public/${m.file} (${m.locale})`);
-      hasErrors = true;
-    }
+  // 5. Check offline help pages against the registry
+  console.log('\n5. Checking offline help pages...');
+  const pageProblems = checkHelpPages();
+  if (pageProblems.length > 0) {
+    for (const file of pageProblems) console.error(`  ✗ MISSING OR OUT OF DATE: ${file}`);
+    console.error('    (node scripts/build-help-pages.mjs writes them from the registry)');
+    hasErrors = true;
   } else {
-    console.log('  ✓ Both offline help pages present');
+    console.log(`  ✓ ${Object.values(HELP_PAGE_FILES).join(', ')} match the help registry`);
   }
 
   // 6. Check for extra wiki files not in registry

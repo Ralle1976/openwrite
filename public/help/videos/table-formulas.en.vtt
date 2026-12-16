@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Sort a table and calculate a sum
+The table bar sorts a column and calculates the sum of a column.
+
+00:00:03.000 --> 00:00:07.000
+Insert a table and type numbers into a column.
+
+00:00:07.000 --> 00:00:11.000
+With the cursor in the table, its bar appears with the sort and the formula.
+
+00:00:11.000 --> 00:00:15.000
+Select the cell under the numbers and choose the sum in the Formula menu.
+
+00:00:15.000 --> 00:00:19.000
+The sum stands in the cell and is calculated over the column above.
+
+00:00:19.000 --> 00:00:23.000
+Sort puts the column in ascending or descending order; the header row stays on top.

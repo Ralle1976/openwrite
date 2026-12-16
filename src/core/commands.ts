@@ -195,6 +195,8 @@ export function groupCommandsForShortcuts(commands: SuiteCommand[]): ShortcutGro
     if (cmd.showInShortcuts === false || !cmd.shortcut) continue;
     const keys = formatShortcut(cmd.shortcut, cmd.shortcutAliases);
     const list = groups.get(cmd.group) ?? [];
+    // Two bars that close with the same key read as one line: `Escape` is listed once.
+    if (list.some((item) => item.keys === keys && item.description === cmd.label)) continue;
     list.push({
       id: cmd.id,
       keys,

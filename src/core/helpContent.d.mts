@@ -83,7 +83,12 @@ export declare function wikiUrl(pageId: string, featureId?: string, locale?: 'de
 export declare function walkthroughFiles(id: string): {
   video: string;
   poster: string;
+  /** The German captions. */
   captions: string;
+  /** The English captions. */
+  captionsEn: string;
 };
+/** The second a step of a walkthrough begins at in its film. */
+export declare function walkthroughStepStart(step: number): number;
 /** The length of a walkthrough in seconds, as its storyboard lays it out. */
 export declare function walkthroughDuration(walkthrough: HelpWalkthrough): number;

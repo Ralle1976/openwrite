@@ -20,6 +20,8 @@ export const HELP_LABELS = {
     'help.page.otherLanguage': 'English version',
     'help.page.onThisPage': 'Auf dieser Seite',
     'help.page.description': 'OpenWrite-Hilfe – offline lesbar, durchsuchbar und mit Video-Walkthroughs.',
+    'help.page.filmsNote':
+      'Die Filme liegen im Ordner `help/videos/` neben dieser Datei; ihre Kapitel stehen hier auch als Text.',
     'help.page.switchLabel': 'Sprache und Anwendung wechseln',
     'help.where': 'Wo',
     'help.tip': 'Tipp',
@@ -27,6 +29,7 @@ export const HELP_LABELS = {
     'help.action': 'Aktion',
     'help.allShortcuts': 'Alle Tastenkürzel',
     'help.chapters': 'Kapitel',
+    'help.fullScreen': 'Im Vollbild ist der Text lesbar',
     'help.silentFilm': 'Stummer Film mit Untertiteln, {seconds} s',
     'help.inWiki': 'Im Wiki nachlesen',
     'help.offline': 'Hilfe für offline',
@@ -43,6 +46,8 @@ export const HELP_LABELS = {
     'help.page.otherLanguage': 'Deutsche Fassung',
     'help.page.onThisPage': 'On this page',
     'help.page.description': 'OpenWrite Help – offline readable, searchable, with video walkthroughs.',
+    'help.page.filmsNote':
+      'The films are in the `help/videos/` folder next to this file; their chapters are also written out here.',
     'help.page.switchLabel': 'Switch language and app',
     'help.where': 'Where',
     'help.tip': 'Tip',
@@ -50,6 +55,7 @@ export const HELP_LABELS = {
     'help.action': 'Action',
     'help.allShortcuts': 'All shortcuts',
     'help.chapters': 'Chapters',
+    'help.fullScreen': 'Full screen makes the text readable',
     'help.silentFilm': 'Silent film with captions, {seconds} s',
     'help.inWiki': 'Read in the wiki',
     'help.offline': 'Offline help',

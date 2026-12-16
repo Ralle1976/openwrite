@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Record and accept changes
+A contract with recorded changes is reviewed: insertions accepted, deletions rejected.
+
+00:00:03.000 --> 00:00:07.000
+Open the template Consulting Offer through New: it comes with recorded changes.
+
+00:00:07.000 --> 00:00:11.000
+In the document, an insertion is underlined and a deletion is struck through.
+
+00:00:11.000 --> 00:00:15.000
+While the recording runs, new text is marked as a change too.
+
+00:00:15.000 --> 00:00:19.000
+The list of changes shows every change with its author.
+
+00:00:19.000 --> 00:00:23.000
+Accept folds a change into the text; reject drops it.

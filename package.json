@@ -63,6 +63,7 @@
     "proof:headingmark": "node scripts/heading-mark-proof.mjs",
     "proof:pro": "node scripts/pro-kick-proof.mjs",
     "proof:wave2": "node scripts/wave2-proof.mjs",
+    "proof:help": "node scripts/help-center-proof.mjs",
     "hygiene": "node scripts/zero-leak-guard.mjs --worktree --history",
     "healthcheck": "node scripts/healthcheck.mjs",
     "docs:check-drift": "node scripts/docs-check-drift.mjs",

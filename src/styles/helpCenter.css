@@ -1,0 +1,284 @@
+/**
+ * Help center: the dialog, its tab strip, the quick start and the footer.
+ *
+ * The dialog keeps one height for all four tabs, so the tabs stay where they
+ * are when the reader switches. The strip sticks to the top of the scrolling
+ * body; only the content of the open tab moves under it. The other three tabs
+ * live in helpCenterTabs.css.
+ */
+
+.ow-modal-help {
+  width: min(840px, 100%);
+  height: min(640px, calc(100vh - 32px));
+}
+
+.ow-modal-help .ow-modal-header,
+.ow-modal-help .ow-modal-footer {
+  flex: none;
+}
+
+.ow-modal-help .ow-modal-body {
+  flex: 1 1 auto;
+  padding: 0 16px 16px;
+}
+
+.ow-help-center {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  font-family: var(--ow-font-ui);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ow-text);
+  overflow-wrap: break-word;
+}
+
+/* Text for readers of the page only, such as the caption of a table */
+.ow-help-center .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tab strip */
+
+.ow-help-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin: 0 -16px;
+  padding: 0 12px;
+  background: var(--ow-chrome);
+  border-bottom: 1px solid var(--ow-border);
+}
+
+.ow-help-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  margin-bottom: -1px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-bottom-width: 1px;
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  color: var(--ow-text-muted);
+  font-family: var(--ow-font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.ow-help-tab:hover {
+  background: var(--ow-chrome-hover);
+  color: var(--ow-text);
+}
+
+/* The open tab is a door into its panel: the paper of the panel, a line of the accent above. */
+.ow-help-tab.is-active {
+  background: var(--ow-paper);
+  border-color: var(--ow-border);
+  border-top-color: var(--ow-accent);
+  border-bottom-color: var(--ow-paper);
+  color: var(--ow-accent);
+}
+
+.ow-help-tab-icon {
+  display: inline-flex;
+}
+
+.ow-help-tab-panels {
+  min-width: 0;
+  padding-top: 12px;
+}
+
+/* Every part of the help center a keyboard reaches shows where it is. */
+.ow-help-tab:focus-visible,
+.ow-help-tab-panels:focus-visible,
+.ow-help-center summary:focus-visible,
+.ow-help-center a:not(.ow-btn):focus-visible {
+  outline: 2px solid var(--ow-accent);
+  outline-offset: -2px;
+}
+
+.ow-help-center a:not(.ow-btn):focus-visible,
+.ow-help-center summary:focus-visible {
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Inline code and keys: a label the reader meets, a key the reader types */
+
+.ow-help-center code {
+  padding: 0 4px;
+  border: 1px solid var(--ow-border);
+  border-radius: 3px;
+  background: var(--ow-chrome);
+  font-family: var(--ow-font-mono);
+  font-size: 11.5px;
+  color: var(--ow-text);
+}
+
+.ow-help-center kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 4px;
+  background: var(--ow-chrome);
+  font-family: var(--ow-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ow-text);
+  white-space: nowrap;
+}
+
+/* Quick start */
+
+.ow-help-quickstart {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 12px 16px;
+}
+
+.ow-help-quickstart-steps {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.ow-help-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.ow-help-steps > li::marker {
+  color: var(--ow-text-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ow-help-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ow-border);
+  border-radius: 6px;
+  background: var(--ow-paper);
+}
+
+.ow-help-box h3 {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ow-text-muted);
+}
+
+.ow-help-box p {
+  margin: 0;
+}
+
+.ow-help-online-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ow-accent);
+}
+
+/* The offline help is the one thing here the reader takes along: it gets the soft accent. */
+.ow-help-offline-box {
+  background: var(--ow-accent-soft);
+}
+
+.ow-help-offline-box > .ow-btn {
+  justify-content: center;
+}
+
+.ow-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ow-help-center a.ow-btn {
+  text-decoration: none;
+}
+
+/* Footer */
+
+.ow-help-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  /* A phone gives the help its whole height: the reader scrolls the body, not a small window. */
+  .ow-modal-help {
+    height: calc(100vh - 32px);
+  }
+
+  /* Four tabs of one width; the icon stands over the name so the longest name fits. */
+  .ow-help-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0 4px;
+  }
+
+  .ow-help-tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    height: 46px;
+    padding: 0 2px;
+    font-size: 11.5px;
+  }
+
+  .ow-help-quickstart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ow-help-quickstart-steps {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* A finger, not a pointer: every button of the help is a target of 44 px. */
+  .ow-help-center .ow-btn,
+  .ow-help-footer .ow-btn {
+    min-height: 44px;
+  }
+
+  /* The main action takes its own line; the two others share the next. */
+  .ow-help-footer {
+    justify-content: space-between;
+  }
+
+  .ow-help-footer .ow-btn-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

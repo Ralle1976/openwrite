@@ -14,12 +14,14 @@ export interface HelpLabels {
   'help.page.toApp': string;
   'help.page.otherLanguage': string;
   'help.page.onThisPage': string;
+  'help.page.filmsNote': string;
   'help.where': string;
   'help.tip': string;
   'help.keys': string;
   'help.action': string;
   'help.allShortcuts': string;
   'help.chapters': string;
+  'help.fullScreen': string;
   'help.silentFilm': string;
   'help.inWiki': string;
   'help.offline': string;

@@ -162,15 +162,25 @@ export function wikiUrl(pageId, featureId, locale = 'en') {
   return `${HELP_WIKI_BASE}/${folder}${pageById(pageId).file}.md${anchor}`;
 }
 
-/** Where a walkthrough's files live under `public/`. */
+/**
+ * Where a walkthrough's files live under `public/`. The captions come in both
+ * languages: `<id>.vtt` is the German one, `<id>.en.vtt` the English one.
+ */
 export function walkthroughFiles(id) {
   return {
     video: `help/videos/${id}.mp4`,
     poster: `help/videos/${id}.png`,
     captions: `help/videos/${id}.vtt`,
+    captionsEn: `help/videos/${id}.en.vtt`,
   };
 }
 
+/** The second a step of a walkthrough begins at in its film: after the title card, in the rhythm of the storyboard. */
+export function walkthroughStepStart(step) {
+  return WALKTHROUGH_FORMAT.titleSeconds + step * WALKTHROUGH_FORMAT.stepSeconds;
+}
+
 export function walkthroughDuration(walkthrough) {
-  return WALKTHROUGH_FORMAT.titleSeconds + WALKTHROUGH_FORMAT.stepSeconds * walkthrough.steps.length;
+  // The film ends where a further step would begin.
+  return walkthroughStepStart(walkthrough.steps.length);
 }

@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Änderungen aufzeichnen und annehmen
+Ein Vertrag mit aufgezeichneten Änderungen wird geprüft: Einfügungen annehmen, Löschungen ablehnen.
+
+00:00:03.000 --> 00:00:07.000
+Über Neu die Vorlage Beratungsvertrag öffnen: Sie kommt mit aufgezeichneten Änderungen.
+
+00:00:07.000 --> 00:00:11.000
+Im Dokument steht Eingefügtes unterstrichen und Gelöschtes durchgestrichen.
+
+00:00:11.000 --> 00:00:15.000
+Solange die Aufzeichnung läuft, wird auch neuer Text als Änderung markiert.
+
+00:00:15.000 --> 00:00:19.000
+Die Liste der Änderungen zeigt jede Änderung mit ihrem Autor.
+
+00:00:19.000 --> 00:00:23.000
+Annehmen übernimmt eine Änderung in den Text; ablehnen wirft sie weg.

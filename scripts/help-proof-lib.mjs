@@ -5,27 +5,35 @@
  * same three rules: text reaches 4.5:1 against what is behind it (3:1 for large
  * text), nothing leaves its box or the viewport, and a walkthrough file is a
  * silent film of known length. The audits run inside the page so they measure
- * what a visitor sees, not what a stylesheet says.
+ * what a visitor sees, not what a stylesheet says. The last one looks at the
+ * disk instead: the files of a walkthrough, which the drift gate and the proof
+ * hold to the same measure.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { WALKTHROUGH_FORMAT } from '../src/core/helpWalkthroughs.mjs';
+import { walkthroughDuration, walkthroughFiles } from '../src/core/helpContent.mjs';
 
 /**
- * The captions track of a walkthrough, in German, as WebVTT.
+ * A captions track of a walkthrough, as WebVTT. `locale` picks the language;
+ * the German track is the film's own, the English one is its translation.
  *
- * The generator writes it and the proof rebuilds it, so a caption that changed
- * without a new film fails the proof: the captions are part of the frames.
- * Backticks mark inline code in the registry; a caption track carries plain text.
+ * The generator writes the tracks and the proof rebuilds them, so a caption
+ * that changed without a new film fails the proof: the captions are part of
+ * the frames. Backticks mark inline code in the registry; a caption track
+ * carries plain text.
  */
-export function captionsVtt(walkthrough) {
+export function captionsVtt(walkthrough, locale = 'de') {
   const stamp = (seconds) => {
     const ms = Math.round(seconds * 1000);
     const pad = (n, width) => String(n).padStart(width, '0');
     return `${pad(Math.floor(ms / 3600000), 2)}:${pad(Math.floor(ms / 60000) % 60, 2)}:${pad(Math.floor(ms / 1000) % 60, 2)}.${pad(ms % 1000, 3)}`;
   };
-  const cues = [[WALKTHROUGH_FORMAT.titleSeconds, `${walkthrough.de.title}\n${walkthrough.de.summary}`]];
+  const text = walkthrough[locale];
+  const cues = [[WALKTHROUGH_FORMAT.titleSeconds, `${text.title}\n${text.summary}`]];
   for (const step of walkthrough.steps) {
-    cues.push([WALKTHROUGH_FORMAT.stepSeconds, step.de.replace(/`/g, '')]);
+    cues.push([WALKTHROUGH_FORMAT.stepSeconds, step[locale].replace(/`/g, '')]);
   }
   const lines = ['WEBVTT', ''];
   let at = 0;
@@ -122,11 +130,15 @@ export function auditContrast(selector) {
 /**
  * Runs in the page: what leaves its box or the viewport.
  *
- * `selector` names the box (a dialog, a page). Anything inside it that reaches
- * past the box, anything the box itself pushes outside the viewport, and text a
- * box cuts off all count — a phone must not scroll sideways to read help.
+ * Takes one object, because `page.evaluate` carries exactly one argument into
+ * the page. `selector` names the box (a dialog, a page). Anything inside it
+ * that reaches past the box, anything the box itself pushes outside the
+ * viewport, and text a box cuts off all count — a phone must not scroll
+ * sideways to read help. A `scrolling` box is a page that may grow downwards:
+ * the viewport is then not its measure. Text for readers of the page only
+ * (`.vh`) is hidden on purpose.
  */
-export function auditOverflow(selector) {
+export function auditOverflow({ selector = null, scrolling = false } = {}) {
   const root = selector ? document.querySelector(selector) : document.body;
   if (!root) return { missing: selector };
   const rect = root.getBoundingClientRect();
@@ -145,14 +157,14 @@ export function auditOverflow(selector) {
       detail: `${Math.round(rect.left)}–${Math.round(rect.right)} in ${viewport.width}px`,
     });
   }
-  if (rect.top < -0.5 || rect.bottom > viewport.height + 0.5) {
+  if (!scrolling && (rect.top < -0.5 || rect.bottom > viewport.height + 0.5)) {
     problems.push({
       kind: 'box-taller-than-viewport',
       detail: `${Math.round(rect.top)}–${Math.round(rect.bottom)} in ${viewport.height}px`,
     });
   }
   for (const el of root.querySelectorAll('*')) {
-    if (!el.getClientRects().length) continue;
+    if (!el.getClientRects().length || el.closest('.vh')) continue;
     const box = el.getBoundingClientRect();
     if (box.right > rect.right + 0.5 || box.left < rect.left - 0.5) {
       problems.push({
@@ -200,4 +212,57 @@ export function probeWalkthrough(file, { width, height, duration }) {
     problems.push(`runs ${seconds.toFixed(1)}s, the storyboard says ${duration}s`);
   }
   return { problems, bytes: Number(probe.format.size), seconds, video };
+}
+
+/** Whether this machine can look inside a film. Without ffprobe the files are only checked to be there. */
+export function canProbe() {
+  try {
+    execFileSync('ffprobe', ['-version'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The files of one walkthrough under `dir` (the folder that holds help/):
+ * its poster, its film and both caption tracks. They are part of the
+ * repository, so one that is missing is a request that fails for every reader.
+ * A film is also held to its storyboard, a poster to the film's size, and a
+ * caption track to the one the registry builds. `film` is the probe of the
+ * film, or null where there is none or no ffprobe to look inside it.
+ */
+export function checkWalkthroughFiles(walkthrough, dir) {
+  const problems = [];
+  const files = walkthroughFiles(walkthrough.id);
+  const onDisk = (file) => path.join(dir, file);
+  for (const file of Object.values(files)) {
+    if (!fs.existsSync(onDisk(file))) problems.push(`${file} is missing`);
+  }
+
+  let film = null;
+  const size = `${WALKTHROUGH_FORMAT.width}x${WALKTHROUGH_FORMAT.height}`;
+  if (canProbe() && fs.existsSync(onDisk(files.video))) {
+    film = probeWalkthrough(onDisk(files.video), {
+      width: WALKTHROUGH_FORMAT.width,
+      height: WALKTHROUGH_FORMAT.height,
+      duration: walkthroughDuration(walkthrough),
+    });
+    problems.push(...film.problems.map((problem) => `${files.video}: ${problem}`));
+  }
+  if (fs.existsSync(onDisk(files.poster))) {
+    const png = fs.readFileSync(onDisk(files.poster));
+    const poster = `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+    if (poster !== size) problems.push(`${files.poster} is ${poster}, not ${size}`);
+  }
+  for (const [file, locale] of [
+    [files.captions, 'de'],
+    [files.captionsEn, 'en'],
+  ]) {
+    const track = fs.existsSync(onDisk(file)) ? fs.readFileSync(onDisk(file), 'utf8') : null;
+    if (track !== null && track !== captionsVtt(walkthrough, locale)) {
+      problems.push(`${file} differs from the captions the registry builds`);
+    }
+  }
+  return { problems, film };
 }

@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Serienbrief mit einer Empfängerliste
+Platzhalter im Brief, eine Liste mit Empfängern, und ein Brief je Datensatz.
+
+00:00:03.000 --> 00:00:07.000
+Die Vorlage Serienbrief + Muster-CSV öffnen: Die Felder stehen in doppelten geschweiften Klammern.
+
+00:00:07.000 --> 00:00:11.000
+Unter Import die Serienbrief-Quelle öffnen und die Beispiel-Liste laden.
+
+00:00:11.000 --> 00:00:15.000
+Die Datensatz-Leiste zeigt, wie viele Datensätze geladen sind.
+
+00:00:15.000 --> 00:00:19.000
+Die Live-Vorschau setzt die Werte des Datensatzes in den Brief ein.
+
+00:00:19.000 --> 00:00:23.000
+Mit dem nächsten Datensatz wechselt der Brief zum nächsten Empfänger.

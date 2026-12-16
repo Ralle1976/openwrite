@@ -1,5 +1,4 @@
-/* Mail merge paste and online help box */
-/* Mail merge paste + online help box */
+/* Mail merge paste */
 .ow-merge-paste-box {
   display: flex;
   flex-direction: column;
@@ -26,35 +25,6 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-}
-
-.ow-help-online-box {
-  padding: 10px 12px;
-  border: 1px solid var(--ow-border);
-  border-left: 3px solid var(--ow-accent);
-  border-radius: 5px;
-  background: #f8fafc;
-}
-
-.ow-help-online-head {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--ow-accent);
-}
-
-.ow-help-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.ow-help-links a.ow-btn {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
 }
 
 @media print {

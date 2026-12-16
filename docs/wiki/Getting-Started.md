@@ -19,7 +19,7 @@ The help center explains every feature with its steps, lists every keyboard shor
 2. Schnellstart nennt die ersten Schritte und verlinkt die Online-Doku und die Offline-Hilfe. / Quick start gives the first steps and links the online documentation and the offline help.
 3. Funktionen durchsucht alle Einträge. Ein Klick klappt Schritte und Tastenkürzel eines Eintrags auf. / Features searches every entry. A click unfolds the steps and shortcuts of an entry.
 4. Tastenkürzel zeigt dieselbe Liste wie das Tastenkürzel-Fenster. / Shortcuts shows the same list as the shortcuts window.
-5. Video-Walkthroughs spielt stumme Aufnahmen mit Untertiteln ab; ein Klick auf ein Kapitel springt dorthin. / Video walkthroughs plays silent recordings with captions; a click on a chapter jumps there.
+5. Videos spielt stumme Aufnahmen mit Untertiteln ab; ein Klick auf ein Kapitel springt dorthin. / Videos plays silent recordings with captions; a click on a chapter jumps there.
 
 **Tipp:** Die Offline-Hilfe liegt als `hilfe.html` neben der App und öffnet auch ohne Netzwerk. / The offline help sits next to the app as `help.html` and opens without a network.
 

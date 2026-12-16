@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: 'self' file:; media-src 'self' file:">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: 'self' file:; media-src data: 'self' file:">
     <meta name="description" content="OpenWrite Help – offline readable, searchable, with video walkthroughs.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%231f5e4b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold' font-size='14'%3EW%3C/text%3E%3C/svg%3E" />
     <title>OpenWrite Help</title>
@@ -99,6 +99,7 @@
   video { display: block; width: 100%; max-width: 40rem; height: auto; aspect-ratio: 16 / 10; background: var(--chrome); border: 1px solid var(--border); border-radius: 8px; margin: 0.75rem 0 0.5rem; }
   .film-meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
   .film > h3 { margin: 0; }
+  .film .chapters { margin: 0.75rem 0 0; font-size: 0.92rem; line-height: 1.4; font-weight: 600; }
   @media (min-width: 70rem) {
     .layout { grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; }
     .toc { position: sticky; top: 1.25rem; align-self: start; max-height: calc(100vh - 2.5rem); overflow-y: auto; }
@@ -183,7 +184,7 @@
         <li>Quick start gives the first steps and links the online documentation and the offline help.</li>
         <li>Features searches every entry. A click unfolds the steps and shortcuts of an entry.</li>
         <li>Shortcuts shows the same list as the shortcuts window.</li>
-        <li>Video walkthroughs plays silent recordings with captions; a click on a chapter jumps there.</li>
+        <li>Videos plays silent recordings with captions; a click on a chapter jumps there.</li>
       </ol>
     <p class="tip"><strong>Tip:</strong> The offline help sits next to the app as <code>help.html</code> and opens without a network.</p>
     <table>
@@ -217,7 +218,7 @@
       <p class="where"><span class="where-label">Where:</span> Top bar: <code>Write</code> and <code>Paged Preview</code> · View → Panels</p>
       <p class="summary">The command palette, the outline and the paged preview take you to any command, any section and to the printed page.</p>
       <ol class="steps">
-        <li><code>Ctrl + K</code> opens the command palette. Type to find a command.</li>
+        <li><kbd>Ctrl + K</kbd> opens the command palette. Type to find a command.</li>
         <li>The outline lists the headings. A click jumps to the section.</li>
         <li>The paged preview shows the document page by page, as it will print.</li>
         <li>The zoom sits in the status bar: 90, 100, 110 or 125 %.</li>
@@ -333,10 +334,10 @@
       <p class="where"><span class="where-label">Where:</span> Home → Editing → Find &amp; Replace</p>
       <p class="summary">The find bar finds text and replaces it. A regular expression, Whole Word and Match Case narrow the matches.</p>
       <ol class="steps">
-        <li>Open the bar through Find &amp; Replace or with <code>Ctrl + F</code>; <code>Ctrl + H</code> opens it with the replacement field.</li>
+        <li>Open the bar through Find &amp; Replace or with <kbd>Ctrl + F</kbd>; <kbd>Ctrl + H</kbd> opens it with the replacement field.</li>
         <li>Switch on Regular Expression to search with a pattern, for example <code>\d{4}</code>. Whole Word and Regular Expression exclude each other.</li>
         <li>Replace swaps the current match, All every match. The replacement stands literally; references like <code>$1</code> do not exist.</li>
-        <li><code>Esc</code> closes the bar.</li>
+        <li><kbd>Esc</kbd> closes the bar.</li>
       </ol>
     <p class="tip"><strong>Tip:</strong> A match ends at the end of the paragraph: a pattern never reaches across paragraphs.</p>
     <table>
@@ -372,7 +373,7 @@
         <li>Three backticks and a space start a code block. <code>--- </code>, <code>*** </code> or <code>___ </code> at the start of a paragraph set a divider.</li>
         <li>A web address becomes a clickable link with the space after it.</li>
       </ol>
-    <p class="tip"><strong>Tip:</strong> <code>Ctrl + Z</code> takes the conversion back and restores the characters you wrote.</p>
+    <p class="tip"><strong>Tip:</strong> <kbd>Ctrl + Z</kbd> takes the conversion back and restores the characters you wrote.</p>
     </article>
     <article id="f-clipboard" aria-labelledby="f-clipboard-title">
       <h3 id="f-clipboard-title">Cut, copy and paste</h3>
@@ -381,7 +382,7 @@
       <ol class="steps">
         <li>Select text and choose Cut or Copy: the text goes into the system clipboard as plain text.</li>
         <li>Paste reads the clipboard and puts the text at the cursor without formatting. The browser asks for permission first.</li>
-        <li>With <code>Ctrl + X</code>, <code>Ctrl + C</code> and <code>Ctrl + V</code>, formatting, lists and tables survive, also from other programs.</li>
+        <li>With <kbd>Ctrl + X</kbd>, <kbd>Ctrl + C</kbd> and <kbd>Ctrl + V</kbd>, formatting, lists and tables survive, also from other programs.</li>
       </ol>
     </article>
     </section>,
@@ -451,7 +452,7 @@
       <p class="summary">A manual page break ends the page at a spot of your choice.</p>
       <ol class="steps">
         <li>Put the cursor where the new page should begin.</li>
-        <li>Press <code>Ctrl + Enter</code> or choose Insert → Page break.</li>
+        <li>Press <kbd>Ctrl + Enter</kbd> or choose Insert → Page break.</li>
         <li>In the paged preview a new page starts there.</li>
       </ol>
     <table>
@@ -553,7 +554,7 @@
       <ol class="steps">
         <li>Choose the language: Automatic, English, German or Off.</li>
         <li>A wrong word appears as a chip in the status bar. A click applies the suggestion.</li>
-        <li>Open the panel with <code>F7</code> for the list of findings and the dictionary.</li>
+        <li>Open the panel with <kbd>F7</kbd> for the list of findings and the dictionary.</li>
         <li>Add your own words to the personal dictionary and export or import it as a file.</li>
       </ol>
     <p class="tip"><strong>Tip:</strong> Confusable words such as <code>its</code> and <code>it’s</code> are told apart by their context.</p>
@@ -648,7 +649,7 @@
         <li>Open the export menu and choose <code>.docx</code>, <code>.odt</code>, <code>.pdf</code>, <code>.html</code> or <code>.md</code>.</li>
         <li>The <code>.json</code> file is the sidecar: it keeps the margin notes and the page setup next to the document.</li>
         <li>With Clean Export, the export accepts the recorded changes and removes the marks and notes.</li>
-        <li><code>Ctrl + P</code> prints or saves a PDF.</li>
+        <li><kbd>Ctrl + P</kbd> prints or saves a PDF.</li>
       </ol>
     <p class="tip"><strong>Tip:</strong> Word and OpenDocument carry the header and footer on with live page numbers.</p>
     <table>
@@ -665,7 +666,7 @@
       <p class="summary">By default OpenWrite stores nothing: what you write lives in the open tab only. A reload or a closed tab loses unsaved work.</p>
       <ol class="steps">
         <li>Switch on <code>Keep</code> to store the session in this browser.</li>
-        <li><code>Ctrl + S</code> saves a local snapshot; the status bar reports it.</li>
+        <li><kbd>Ctrl + S</kbd> saves a local snapshot; the status bar reports it.</li>
         <li>When you switch Keep off, the browser discards the stored session.</li>
         <li><code>Clear</code> asks and then removes the document, the title, the margin notes, the page setup, the recorded changes and the words of the proofing. The language and the tour setting stay.</li>
         <li>When the browser can no longer read a stored document, a notice offers a copy to download.</li>
@@ -737,15 +738,18 @@
 
     <section id="videos" aria-labelledby="videos-title">
       <h2 id="videos-title">Videos</h2>
+      <p class="intro">The films are in the <code>help/videos/</code> folder next to this file; their chapters are also written out here.</p>
     <article class="film" id="w-track-changes" aria-labelledby="w-track-changes-title">
       <h3 id="w-track-changes-title">Record and accept changes</h3>
       <p class="summary">A contract with recorded changes is reviewed: insertions accepted, deletions rejected.</p>
       <video controls preload="none" width="1280" height="800" poster="help/videos/track-changes.png" aria-label="Record and accept changes">
         <source src="help/videos/track-changes.mp4" type="video/mp4">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMArDhG5kZXJ1bmdlbiBhdWZ6ZWljaG5lbiB1bmQgYW5uZWhtZW4KRWluIFZlcnRyYWcgbWl0IGF1ZmdlemVpY2huZXRlbiDDhG5kZXJ1bmdlbiB3aXJkIGdlcHLDvGZ0OiBFaW5mw7xndW5nZW4gYW5uZWhtZW4sIEzDtnNjaHVuZ2VuIGFibGVobmVuLgoKMDA6MDA6MDMuMDAwIC0tPiAwMDowMDowNy4wMDAKw5xiZXIgTmV1IGRpZSBWb3JsYWdlIEJlcmF0dW5nc3ZlcnRyYWcgw7ZmZm5lbjogU2llIGtvbW10IG1pdCBhdWZnZXplaWNobmV0ZW4gw4RuZGVydW5nZW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApJbSBEb2t1bWVudCBzdGVodCBFaW5nZWbDvGd0ZXMgdW50ZXJzdHJpY2hlbiB1bmQgR2Vsw7ZzY2h0ZXMgZHVyY2hnZXN0cmljaGVuLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKU29sYW5nZSBkaWUgQXVmemVpY2hudW5nIGzDpHVmdCwgd2lyZCBhdWNoIG5ldWVyIFRleHQgYWxzIMOEbmRlcnVuZyBtYXJraWVydC4KCjAwOjAwOjE1LjAwMCAtLT4gMDA6MDA6MTkuMDAwCkRpZSBMaXN0ZSBkZXIgw4RuZGVydW5nZW4gemVpZ3QgamVkZSDDhG5kZXJ1bmcgbWl0IGlocmVtIEF1dG9yLgoKMDA6MDA6MTkuMDAwIC0tPiAwMDowMDoyMy4wMDAKQW5uZWhtZW4gw7xiZXJuaW1tdCBlaW5lIMOEbmRlcnVuZyBpbiBkZW4gVGV4dDsgYWJsZWhuZW4gd2lyZnQgc2llIHdlZy4K" kind="captions" srclang="de" label="Deutsch">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApSZWNvcmQgYW5kIGFjY2VwdCBjaGFuZ2VzCkEgY29udHJhY3Qgd2l0aCByZWNvcmRlZCBjaGFuZ2VzIGlzIHJldmlld2VkOiBpbnNlcnRpb25zIGFjY2VwdGVkLCBkZWxldGlvbnMgcmVqZWN0ZWQuCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApPcGVuIHRoZSB0ZW1wbGF0ZSBDb25zdWx0aW5nIE9mZmVyIHRocm91Z2ggTmV3OiBpdCBjb21lcyB3aXRoIHJlY29yZGVkIGNoYW5nZXMuCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApJbiB0aGUgZG9jdW1lbnQsIGFuIGluc2VydGlvbiBpcyB1bmRlcmxpbmVkIGFuZCBhIGRlbGV0aW9uIGlzIHN0cnVjayB0aHJvdWdoLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKV2hpbGUgdGhlIHJlY29yZGluZyBydW5zLCBuZXcgdGV4dCBpcyBtYXJrZWQgYXMgYSBjaGFuZ2UgdG9vLgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKVGhlIGxpc3Qgb2YgY2hhbmdlcyBzaG93cyBldmVyeSBjaGFuZ2Ugd2l0aCBpdHMgYXV0aG9yLgoKMDA6MDA6MTkuMDAwIC0tPiAwMDowMDoyMy4wMDAKQWNjZXB0IGZvbGRzIGEgY2hhbmdlIGludG8gdGhlIHRleHQ7IHJlamVjdCBkcm9wcyBpdC4K" kind="captions" srclang="en" label="English" default>
       </video>
-      <p class="film-meta">Silent film with captions, 23 s</p>
+      <p class="film-meta">Silent film with captions, 23 s · Full screen makes the text readable</p>
+      <h4 class="chapters" id="w-track-changes-chapters">Chapters</h4>
       <ol class="steps" aria-labelledby="w-track-changes-chapters">
-        <li class="vh" id="w-track-changes-chapters" aria-level="2">Chapters</li>
         <li>Open the template Consulting Offer through <code>New</code>: it comes with recorded changes.</li>
         <li>In the document, an insertion is underlined and a deletion is struck through.</li>
         <li>While the recording runs, new text is marked as a change too.</li>
@@ -758,10 +762,12 @@
       <p class="summary">Placeholders in the letter, a list of recipients, and one letter per record.</p>
       <video controls preload="none" width="1280" height="800" poster="help/videos/mail-merge.png" aria-label="Mail merge with a recipient list">
         <source src="help/videos/mail-merge.mp4" type="video/mp4">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApTZXJpZW5icmllZiBtaXQgZWluZXIgRW1wZsOkbmdlcmxpc3RlClBsYXR6aGFsdGVyIGltIEJyaWVmLCBlaW5lIExpc3RlIG1pdCBFbXBmw6RuZ2VybiwgdW5kIGVpbiBCcmllZiBqZSBEYXRlbnNhdHouCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApEaWUgVm9ybGFnZSBTZXJpZW5icmllZiArIE11c3Rlci1DU1Ygw7ZmZm5lbjogRGllIEZlbGRlciBzdGVoZW4gaW4gZG9wcGVsdGVuIGdlc2Nod2VpZnRlbiBLbGFtbWVybi4KCjAwOjAwOjA3LjAwMCAtLT4gMDA6MDA6MTEuMDAwClVudGVyIEltcG9ydCBkaWUgU2VyaWVuYnJpZWYtUXVlbGxlIMO2ZmZuZW4gdW5kIGRpZSBCZWlzcGllbC1MaXN0ZSBsYWRlbi4KCjAwOjAwOjExLjAwMCAtLT4gMDA6MDA6MTUuMDAwCkRpZSBEYXRlbnNhdHotTGVpc3RlIHplaWd0LCB3aWUgdmllbGUgRGF0ZW5zw6R0emUgZ2VsYWRlbiBzaW5kLgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKRGllIExpdmUtVm9yc2NoYXUgc2V0enQgZGllIFdlcnRlIGRlcyBEYXRlbnNhdHplcyBpbiBkZW4gQnJpZWYgZWluLgoKMDA6MDA6MTkuMDAwIC0tPiAwMDowMDoyMy4wMDAKTWl0IGRlbSBuw6RjaHN0ZW4gRGF0ZW5zYXR6IHdlY2hzZWx0IGRlciBCcmllZiB6dW0gbsOkY2hzdGVuIEVtcGbDpG5nZXIuCg==" kind="captions" srclang="de" label="Deutsch">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApNYWlsIG1lcmdlIHdpdGggYSByZWNpcGllbnQgbGlzdApQbGFjZWhvbGRlcnMgaW4gdGhlIGxldHRlciwgYSBsaXN0IG9mIHJlY2lwaWVudHMsIGFuZCBvbmUgbGV0dGVyIHBlciByZWNvcmQuCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApPcGVuIHRoZSB0ZW1wbGF0ZSBNYWlsIE1lcmdlIExldHRlciArIENTVjogaXRzIGZpZWxkcyBzdGFuZCBpbiBkb3VibGUgYnJhY2VzLgoKMDA6MDA6MDcuMDAwIC0tPiAwMDowMDoxMS4wMDAKVW5kZXIgSW1wb3J0LCBvcGVuIHRoZSBtYWlsIG1lcmdlIHNvdXJjZSBhbmQgbG9hZCB0aGUgc2FtcGxlIGxpc3QuCgowMDowMDoxMS4wMDAgLS0+IDAwOjAwOjE1LjAwMApUaGUgcmVjb3JkIGJhciBzaG93cyBob3cgbWFueSByZWNvcmRzIGFyZSBsb2FkZWQuCgowMDowMDoxNS4wMDAgLS0+IDAwOjAwOjE5LjAwMApUaGUgbGl2ZSBwcmV2aWV3IHB1dHMgdGhlIHZhbHVlcyBvZiB0aGUgcmVjb3JkIGludG8gdGhlIGxldHRlci4KCjAwOjAwOjE5LjAwMCAtLT4gMDA6MDA6MjMuMDAwCldpdGggdGhlIG5leHQgcmVjb3JkLCB0aGUgbGV0dGVyIG1vdmVzIG9uIHRvIHRoZSBuZXh0IHJlY2lwaWVudC4K" kind="captions" srclang="en" label="English" default>
       </video>
-      <p class="film-meta">Silent film with captions, 23 s</p>
+      <p class="film-meta">Silent film with captions, 23 s · Full screen makes the text readable</p>
+      <h4 class="chapters" id="w-mail-merge-chapters">Chapters</h4>
       <ol class="steps" aria-labelledby="w-mail-merge-chapters">
-        <li class="vh" id="w-mail-merge-chapters" aria-level="2">Chapters</li>
         <li>Open the template Mail Merge Letter + CSV: its fields stand in double braces.</li>
         <li>Under <code>Import</code>, open the mail merge source and load the sample list.</li>
         <li>The record bar shows how many records are loaded.</li>
@@ -774,10 +780,12 @@
       <p class="summary">The page setup gives a page two columns, a watermark and a border.</p>
       <video controls preload="none" width="1280" height="800" poster="help/videos/page-setup-pro.png" aria-label="Columns, watermark and page border">
         <source src="help/videos/page-setup-pro.mp4" type="video/mp4">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApTcGFsdGVuLCBXYXNzZXJ6ZWljaGVuIHVuZCBTZWl0ZW5yYW5kCkRhcyBTZWl0ZW5sYXlvdXQgZ2lidCBlaW5lciBTZWl0ZSB6d2VpIFNwYWx0ZW4sIGVpbiBXYXNzZXJ6ZWljaGVuIHVuZCBlaW5lbiBSYW5kLgoKMDA6MDA6MDMuMDAwIC0tPiAwMDowMDowNy4wMDAKQXVmIGRlciBSZWdpc3RlcmthcnRlIExheW91dCBkYXMgU2VpdGVubGF5b3V0IMO2ZmZuZW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApVbnRlciBTcGFsdGVuIHp3ZWkgU3BhbHRlbiBtaXQgVHJlbm5saW5pZSB3w6RobGVuLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKRGFzIFdhc3NlcnplaWNoZW4gZWluc2NoYWx0ZW4gdW5kIHNlaW5lbiBUZXh0IGVpbmdlYmVuLgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKRGVuIFNlaXRlbnJhbmQgZWluc2NoYWx0ZW4gdW5kIExpbmllbmFydCB1bmQgTGluaWVuZmFyYmUgd8OkaGxlbi4K" kind="captions" srclang="de" label="Deutsch">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApDb2x1bW5zLCB3YXRlcm1hcmsgYW5kIHBhZ2UgYm9yZGVyClRoZSBwYWdlIHNldHVwIGdpdmVzIGEgcGFnZSB0d28gY29sdW1ucywgYSB3YXRlcm1hcmsgYW5kIGEgYm9yZGVyLgoKMDA6MDA6MDMuMDAwIC0tPiAwMDowMDowNy4wMDAKT3BlbiB0aGUgcGFnZSBzZXR1cCBvbiB0aGUgTGF5b3V0IHRhYi4KCjAwOjAwOjA3LjAwMCAtLT4gMDA6MDA6MTEuMDAwClVuZGVyIENvbHVtbnMsIGNob29zZSB0d28gY29sdW1ucyB3aXRoIGEgZGl2aWRlciBsaW5lLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKU3dpdGNoIHRoZSB3YXRlcm1hcmsgb24gYW5kIGVudGVyIGl0cyB0ZXh0LgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKU3dpdGNoIHRoZSBwYWdlIGJvcmRlciBvbiBhbmQgY2hvb3NlIGl0cyBsaW5lIHN0eWxlIGFuZCBjb2xvdXIuCg==" kind="captions" srclang="en" label="English" default>
       </video>
-      <p class="film-meta">Silent film with captions, 19 s</p>
+      <p class="film-meta">Silent film with captions, 19 s · Full screen makes the text readable</p>
+      <h4 class="chapters" id="w-page-setup-pro-chapters">Chapters</h4>
       <ol class="steps" aria-labelledby="w-page-setup-pro-chapters">
-        <li class="vh" id="w-page-setup-pro-chapters" aria-level="2">Chapters</li>
         <li>Open the page setup on the <code>Layout</code> tab.</li>
         <li>Under Columns, choose two columns with a divider line.</li>
         <li>Switch the watermark on and enter its text.</li>
@@ -789,10 +797,12 @@
       <p class="summary">The table bar sorts a column and calculates the sum of a column.</p>
       <video controls preload="none" width="1280" height="800" poster="help/videos/table-formulas.png" aria-label="Sort a table and calculate a sum">
         <source src="help/videos/table-formulas.mp4" type="video/mp4">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApUYWJlbGxlIHNvcnRpZXJlbiB1bmQgZWluZSBTdW1tZSByZWNobmVuCkRpZSBUYWJlbGxlbmxlaXN0ZSBzb3J0aWVydCBlaW5lIFNwYWx0ZSB1bmQgcmVjaG5ldCBkaWUgU3VtbWUgZWluZXIgU3BhbHRlIGF1cy4KCjAwOjAwOjAzLjAwMCAtLT4gMDA6MDA6MDcuMDAwCkVpbmUgVGFiZWxsZSBlaW5mw7xnZW4gdW5kIFphaGxlbiBpbiBlaW5lIFNwYWx0ZSBzY2hyZWliZW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApTdGVodCBkZXIgQ3Vyc29yIGluIGRlciBUYWJlbGxlLCBlcnNjaGVpbnQgaWhyZSBMZWlzdGUgbWl0IFNvcnRpZXJlbiB1bmQgRm9ybWVsLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKRGllIFplbGxlIHVudGVyIGRlbiBaYWhsZW4gbWFya2llcmVuIHVuZCBpbSBNZW7DvCBGb3JtZWwgZGllIFN1bW1lIHfDpGhsZW4uCgowMDowMDoxNS4wMDAgLS0+IDAwOjAwOjE5LjAwMApEaWUgU3VtbWUgc3RlaHQgaW4gZGVyIFplbGxlIHVuZCByZWNobmV0IMO8YmVyIGRpZSBTcGFsdGUgZGFyw7xiZXIuCgowMDowMDoxOS4wMDAgLS0+IDAwOjAwOjIzLjAwMApTb3J0aWVyZW4gb3JkbmV0IGRpZSBTcGFsdGUgYXVmc3RlaWdlbmQgb2RlciBhYnN0ZWlnZW5kOyBkaWUgS29wZnplaWxlIGJsZWlidCBvYmVuLgo=" kind="captions" srclang="de" label="Deutsch">
+        <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApTb3J0IGEgdGFibGUgYW5kIGNhbGN1bGF0ZSBhIHN1bQpUaGUgdGFibGUgYmFyIHNvcnRzIGEgY29sdW1uIGFuZCBjYWxjdWxhdGVzIHRoZSBzdW0gb2YgYSBjb2x1bW4uCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApJbnNlcnQgYSB0YWJsZSBhbmQgdHlwZSBudW1iZXJzIGludG8gYSBjb2x1bW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApXaXRoIHRoZSBjdXJzb3IgaW4gdGhlIHRhYmxlLCBpdHMgYmFyIGFwcGVhcnMgd2l0aCB0aGUgc29ydCBhbmQgdGhlIGZvcm11bGEuCgowMDowMDoxMS4wMDAgLS0+IDAwOjAwOjE1LjAwMApTZWxlY3QgdGhlIGNlbGwgdW5kZXIgdGhlIG51bWJlcnMgYW5kIGNob29zZSB0aGUgc3VtIGluIHRoZSBGb3JtdWxhIG1lbnUuCgowMDowMDoxNS4wMDAgLS0+IDAwOjAwOjE5LjAwMApUaGUgc3VtIHN0YW5kcyBpbiB0aGUgY2VsbCBhbmQgaXMgY2FsY3VsYXRlZCBvdmVyIHRoZSBjb2x1bW4gYWJvdmUuCgowMDowMDoxOS4wMDAgLS0+IDAwOjAwOjIzLjAwMApTb3J0IHB1dHMgdGhlIGNvbHVtbiBpbiBhc2NlbmRpbmcgb3IgZGVzY2VuZGluZyBvcmRlcjsgdGhlIGhlYWRlciByb3cgc3RheXMgb24gdG9wLgo=" kind="captions" srclang="en" label="English" default>
       </video>
-      <p class="film-meta">Silent film with captions, 23 s</p>
+      <p class="film-meta">Silent film with captions, 23 s · Full screen makes the text readable</p>
+      <h4 class="chapters" id="w-table-formulas-chapters">Chapters</h4>
       <ol class="steps" aria-labelledby="w-table-formulas-chapters">
-        <li class="vh" id="w-table-formulas-chapters" aria-level="2">Chapters</li>
         <li>Insert a table and type numbers into a column.</li>
         <li>With the cursor in the table, its bar appears with the sort and the formula.</li>
         <li>Select the cell under the numbers and choose the sum in the <code>Formula</code> menu.</li>

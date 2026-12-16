@@ -259,4 +259,18 @@ describe('SuiteCommand registry & Command Palette helpers', () => {
       },
     ]);
   });
+
+  it('lists a key with the same description once, however many bars it closes', () => {
+    const close = (id: string): SuiteCommand => ({
+      id,
+      label: 'Close active dialog or search bar',
+      group: 'Document & Navigation',
+      shortcut: 'Escape',
+      run: () => {},
+    });
+
+    const [group] = groupCommandsForShortcuts([close('find.close'), close('merge.close')]);
+
+    expect(group.items.map((item) => item.id)).toEqual(['find.close']);
+  });
 });

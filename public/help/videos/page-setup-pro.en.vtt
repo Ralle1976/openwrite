@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Columns, watermark and page border
+The page setup gives a page two columns, a watermark and a border.
+
+00:00:03.000 --> 00:00:07.000
+Open the page setup on the Layout tab.
+
+00:00:07.000 --> 00:00:11.000
+Under Columns, choose two columns with a divider line.
+
+00:00:11.000 --> 00:00:15.000
+Switch the watermark on and enter its text.
+
+00:00:15.000 --> 00:00:19.000
+Switch the page border on and choose its line style and colour.
