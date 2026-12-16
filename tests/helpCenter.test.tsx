@@ -192,9 +192,10 @@ describe('HelpModal', () => {
         ),
         id,
       ).toEqual(['de:false', 'en:true']);
-      // The film is too small in the dialog to read: the line under it says where it can be read.
+      // The film is too small in the dialog to read, and it shows the German app: the line under it says both.
+      // Full screen shows the text on a large display alone: a phone leaves the film as small.
       expect(card.querySelector('.ow-help-film-meta')?.textContent, id).toBe(
-        `Silent film with captions, ${walkthroughDuration(HELP_WALKTHROUGHS[i])} s · Full screen makes the text readable`,
+        `Silent film with captions, ${walkthroughDuration(HELP_WALKTHROUGHS[i])} s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English`,
       );
     }
 
@@ -251,6 +252,32 @@ describe('HelpModal', () => {
     expect(play).toHaveBeenCalledTimes(2);
   });
 
+  it('leaves one caption on a film after a seek: the one of the time the film is at', async () => {
+    await openHelp();
+    await openTab('videos');
+    const film = host.querySelector('video') as HTMLMediaElement;
+    // What the browser was asked of its tracks. Chromium keeps the caption a seek sets out from on the film, beside
+    // the one it lands in; a track that leaves the film and comes back is drawn anew.
+    const asked: string[] = [];
+    const showing = {
+      get mode() {
+        return 'showing';
+      },
+      set mode(value: string) {
+        asked.push(value);
+      },
+    };
+    const off = { mode: 'disabled' };
+    Object.defineProperty(film, 'textTracks', { value: [showing, off], configurable: true });
+
+    await act(() => {
+      film.dispatchEvent(new Event('seeked'));
+    });
+    expect(asked).toEqual(['hidden', 'showing']);
+    // A track the reader turned off is left alone.
+    expect(off.mode).toBe('disabled');
+  });
+
   it('opens the German captions first on a German page', async () => {
     localStorage.setItem(LOCALE_STORAGE_KEY, 'de');
     await openHelp();
@@ -262,5 +289,9 @@ describe('HelpModal', () => {
           ?.getAttribute('srclang'),
     );
     expect(defaults).toEqual(HELP_WALKTHROUGHS.map(() => 'de'));
+    // A German page needs no note that the film shows the German app.
+    expect(host.querySelector('.ow-help-film-meta')?.textContent).toBe(
+      `Stummer Film mit Untertiteln, ${walkthroughDuration(HELP_WALKTHROUGHS[0])} s · Im Vollbild auf einem großen Bildschirm ist der Text lesbar`,
+    );
   });
 });

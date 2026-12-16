@@ -9,20 +9,85 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT } from '../src/core/helpWalkthroughs.mjs';
-import {
-  walkthroughDuration,
-  walkthroughFiles,
-  walkthroughStepStart,
-} from '../src/core/helpContent.mjs';
+import { walkthroughDuration, walkthroughFiles } from '../src/core/helpContent.mjs';
 import { checkWalkthroughFiles } from './help-proof-lib.mjs';
+import { drawnCaptions } from './help-proof-captions.mjs';
 
 // A film card of the Videos tab of the app; an offline page names its cards `.film`.
 const FILM_CARD = '.ow-help-video-card';
-// Inside the first step of every film: the title card is over, a caption is on.
-const FIRST_STEP_SECOND = WALKTHROUGH_FORMAT.titleSeconds + 1.5;
-// The chapter the proof clicks: the third step of the second film.
+// The chapters the proof clicks: the third step of the second film, then the one after it.
 const CHAPTER_FILM = 1;
 const CHAPTER_STEP = 2;
+
+/**
+ * Runs in the page: what a film is doing. `on` are the captions its track
+ * counts at the film's time; more than one is a seek that left the caption
+ * it set out from on the film.
+ */
+function filmState(selector) {
+  const video = document.querySelector(selector);
+  const showing = [...video.textTracks].find((track) => track.mode === 'showing');
+  return {
+    time: Math.round(video.currentTime * 10) / 10,
+    paused: video.paused,
+    seeking: video.seeking,
+    ready: video.readyState,
+    error: video.error?.code ?? null,
+    cues: showing?.cues?.length ?? -1,
+    on: [...(showing?.activeCues ?? [])].map((cue) => cue.text),
+  };
+}
+
+/**
+ * Waits until `test`, run in the page with the selector and a text, holds for
+ * the film. The film is asked ten times a second, not on the frames of the
+ * page. A wait that runs out of time says what it waited for and the states
+ * the film went through meanwhile — without the times, which change with
+ * every look at a film that plays.
+ */
+async function waitForFilm(page, selector, test, text) {
+  const trail = [];
+  let last = '';
+  const deadline = Date.now() + 15000;
+  while (Date.now() < deadline) {
+    if (await page.evaluate(test, { selector, text })) return;
+    const { time, ...state } = await page.evaluate(filmState, selector);
+    const line = JSON.stringify(state);
+    if (line !== last) trail.push(`${time}s ${line}`);
+    last = line;
+    await page.waitForTimeout(100);
+  }
+  throw new Error(`the film never met ${test.name}: ${trail.join(' > ')}`);
+}
+
+/** Runs in the page: the film plays and has a frame to show. */
+function isPlaying({ selector }) {
+  const video = document.querySelector(selector);
+  return !video.paused && video.readyState >= 2;
+}
+
+/** Runs in the page: the film rests from its seek, and one caption is on it, the one that reads `text`. */
+function showsCaption({ selector, text }) {
+  const video = document.querySelector(selector);
+  const showing = [...video.textTracks].find((track) => track.mode === 'showing');
+  return !video.seeking && showing?.activeCues.length === 1 && showing.activeCues[0].text === text;
+}
+
+/**
+ * Waits until the track counts one caption on the film, the one that reads
+ * `text`, and returns what the film draws: a seek can leave the box of the
+ * caption it set out from on the film, a box the track does not count. The
+ * film plays on a moment longer, so that the screenshot that follows is not
+ * of the frame a seek landed on.
+ */
+async function settleOnCaption(page, selector, text) {
+  await waitForFilm(page, selector, showsCaption, text);
+  await page.waitForTimeout(400);
+  return drawnCaptions(page, selector);
+}
+
+/** Whether the boxes a film draws are the caption `text` alone. */
+const drawsAlone = (drawn, text) => drawn.length === 1 && drawn[0] === text;
 
 /**
  * A film that rests on its poster shows the poster, and nothing that moves.
@@ -82,34 +147,12 @@ export async function checkFilm(page, locale, check, place, cards = FILM_CARD) {
   } else {
     await page.evaluate((selector) => document.querySelector(selector).play(), selector);
   }
-  await page.waitForFunction(
-    (selector) => {
-      const video = document.querySelector(selector);
-      return !video.paused && video.readyState >= 2;
-    },
-    selector,
-    { timeout: 15000 },
-  );
-  await page.evaluate(
-    ({ selector, second }) => {
-      document.querySelector(selector).currentTime = second;
-    },
-    { selector, second: FIRST_STEP_SECOND },
-  );
-  // On the first frames after the seek the caption of the title card is still on the film.
+  await waitForFilm(page, selector, isPlaying);
+  // The film runs into its first step by itself. A seek there from the title
+  // card crosses the caption of the title, and a film on an offline page,
+  // which has no script, can keep that caption on.
   const expected = HELP_WALKTHROUGHS[0].steps[0][locale].replace(/`/g, '');
-  await page.waitForFunction(
-    ({ selector, expected }) => {
-      const showing = [...document.querySelector(selector).textTracks].find(
-        (track) => track.mode === 'showing',
-      );
-      return showing?.activeCues.length === 1 && showing.activeCues[0].text === expected;
-    },
-    { selector, expected },
-    { timeout: 15000 },
-  );
-  // The box of the caption that went fades out over the one that came: the screenshot waits for it.
-  await page.waitForTimeout(400);
+  const drawn = await settleOnCaption(page, selector, expected);
   const film = await page.evaluate((selector) => {
     const video = document.querySelector(selector);
     const showing = [...video.textTracks].find((track) => track.mode === 'showing');
@@ -142,39 +185,37 @@ export async function checkFilm(page, locale, check, place, cards = FILM_CARD) {
     film.tracks.join(', '),
   );
   check(film.caption === expected, `${place} caption on the film`, film.caption);
+  check(
+    drawsAlone(drawn, expected),
+    `${place} caption drawn on the film`,
+    `"${drawn.join(' | ')}" is not "${expected}" alone`,
+  );
 }
 
 /**
- * A chapter under a film starts the film where its step begins. It is the
- * second film, which still rests on its poster: that is how a reader comes
- * to a chapter, with nothing of the film loaded. Returns the height of the
- * chapter that was clicked, for the target a phone owes a finger. The film is
- * left playing and in view for the screenshot.
+ * A chapter under a film starts the film where its step begins, and the
+ * caption of that step is the one on the film. It is the second film, which
+ * still rests on its poster: that is how a reader comes to a chapter, with
+ * nothing of the film loaded. A second chapter is chosen while the film
+ * plays, the way a reader goes from one to the next. Returns the height of
+ * the chapter that was clicked, for the target a phone owes a finger. The
+ * film is left playing and in view for the screenshot.
  */
 export async function checkChapterJump(page, locale, check, place) {
   const selector = `${FILM_CARD}:nth-of-type(${CHAPTER_FILM + 1})`;
   const card = page.locator(selector);
   await card.locator('summary').click();
-  const chapter = card.locator('.ow-help-chapter').nth(CHAPTER_STEP);
-  await chapter.scrollIntoViewIfNeeded();
-  const box = await chapter.boundingBox();
-  await chapter.click();
-  const second = walkthroughStepStart(CHAPTER_STEP);
-  await page.waitForFunction(
-    ({ selector, second, stepSeconds }) => {
-      const video = document.querySelector(selector);
-      const showing = [...video.textTracks].find((track) => track.mode === 'showing');
-      return (
-        !video.paused &&
-        video.readyState >= 2 &&
-        video.currentTime >= second &&
-        video.currentTime < second + stepSeconds &&
-        showing?.activeCues.length > 0
-      );
-    },
-    { selector: `${selector} video`, second, stepSeconds: WALKTHROUGH_FORMAT.stepSeconds },
-    { timeout: 15000 },
-  );
+  const chapters = card.locator('.ow-help-chapter');
+  await chapters.nth(CHAPTER_STEP).scrollIntoViewIfNeeded();
+  const box = await chapters.nth(CHAPTER_STEP).boundingBox();
+  // The caption of a step in the plain text the track carries.
+  const caption = (step) => HELP_WALKTHROUGHS[CHAPTER_FILM].steps[step][locale].replace(/`/g, '');
+
+  // The film rests: the chapter starts it where the step begins.
+  const step = caption(CHAPTER_STEP);
+  await chapters.nth(CHAPTER_STEP).click();
+  await waitForFilm(page, `${selector} video`, isPlaying);
+  const drawn = await settleOnCaption(page, `${selector} video`, step);
   const film = await page.evaluate((selector) => {
     const video = document.querySelector(selector);
     const showing = [...video.textTracks].find((track) => track.mode === 'showing');
@@ -184,13 +225,26 @@ export async function checkChapterJump(page, locale, check, place) {
       caption: [...showing.activeCues].map((cue) => cue.text).join(' | '),
     };
   }, `${selector} video`);
-  // On the first frames of a step the browser still counts the cue before it.
-  const step = HELP_WALKTHROUGHS[CHAPTER_FILM].steps[CHAPTER_STEP][locale].replace(/`/g, '');
   check(film.playing, `${place} chapter plays the film`);
   check(
-    film.caption.includes(step),
+    film.caption === step,
     `${place} chapter at its step`,
-    `${film.time.toFixed(1)}s: "${film.caption}" does not carry "${step}"`,
+    `${film.time.toFixed(1)}s: "${film.caption}" is not "${step}"`,
+  );
+  check(
+    drawsAlone(drawn, step),
+    `${place} chapter draws its caption alone`,
+    `"${drawn.join(' | ')}" is not "${step}" alone`,
+  );
+
+  // The film plays: the chapter leads it out of a step, and the caption of that step does not stay on it.
+  const next = caption(CHAPTER_STEP + 1);
+  await chapters.nth(CHAPTER_STEP + 1).click();
+  const after = await settleOnCaption(page, `${selector} video`, next);
+  check(
+    drawsAlone(after, next),
+    `${place} chapter from a playing film draws its caption alone`,
+    `"${after.join(' | ')}" is not "${next}" alone`,
   );
   await page.locator(`${selector} video`).scrollIntoViewIfNeeded();
   return box?.height ?? 0;

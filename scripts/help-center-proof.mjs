@@ -10,8 +10,9 @@
  *                request, and the strip keeps its place while the reader
  *                switches and while a tab scrolls. Screenshot of each tab.
  *   legible      Every text inside the dialog reaches 4.5:1 against what is
- *                behind it, is 11 px or larger, and no button cuts its label.
- *                On the phone every tab is a target of 44 px.
+ *                behind it, is 11 px or larger, is set in the font of the
+ *                interface or of the keys, and no button cuts its label. On
+ *                a phone every tab and the close button are targets of 44 px.
  *   in its box   Nothing inside the dialog reaches past it or the viewport,
  *                and the page does not scroll sideways.
  *   no backtick  A label of the interface or a key shows as code or as a key,
@@ -25,11 +26,13 @@
  *                film plays, is H.264 of 1280 x 800, is silent, is as long as
  *                its storyboard says, shows the captions of the page's
  *                language, and the server answers every film file. Screenshot
- *                of the first film playing. A chapter under a film that rests
- *                on its poster starts it at its step. Screenshot.
+ *                of the first film playing. A chapter starts a film at its
+ *                step, from its poster or out of a step, and leaves the caption
+ *                of the step alone on it. Screenshot.
  *   offline      The offline help page opens from the server and from disk, on
- *                both viewports, legible and without a backtick, and its first
- *                film plays with both caption tracks. Screenshot of each view.
+ *                both viewports, legible, in the font of the interface, with no
+ *                backtick; its first film plays with both caption tracks.
+ *                Screenshot of each view.
  *
  * Usage: npm run build && npm run proof:help
  */
@@ -42,7 +45,7 @@ import {
   seedLocalFlags,
   startPreviewServer,
 } from './browser-harness.mjs';
-import { auditContrast, auditOverflow } from './help-proof-lib.mjs';
+import { auditContrast, auditOverflow, blame } from './help-proof-lib.mjs';
 import { HELP_PAGE_FILES } from './build-help-pages.mjs';
 import {
   checkChapterJump,
@@ -52,7 +55,14 @@ import {
   checkRestingFilm,
 } from './help-center-films.mjs';
 import { showFilm, showsPicture } from './help-proof-picture.mjs';
-import { checkOfflinePage, measureHelpCenter, measureOfflineLink, measureStrip } from './help-center-checks.mjs';
+import {
+  checkOfflinePage,
+  checkPhoneTargets,
+  findOtherFonts,
+  measureHelpCenter,
+  measureOfflineLink,
+  measureStrip,
+} from './help-center-checks.mjs';
 
 const OUT_DIR = path.resolve('proof-artifacts/help-center');
 const VIEWPORTS = {
@@ -113,8 +123,6 @@ async function main() {
     };
     const where = (locale, viewportName) =>
       `${locale} ${VIEWPORTS[viewportName].width}x${VIEWPORTS[viewportName].height}`;
-    const pauseFirstFilm = (page, cards) =>
-      page.evaluate((root) => document.querySelector(`${root} video`).pause(), cards);
     // The shot of a playing film shows its picture: the first film, in view, after the browser drew it.
     const checkPicture = async (page, file, note, selector = '.ow-help-video-card video') => {
       const box = await showFilm(page, selector);
@@ -148,14 +156,11 @@ async function main() {
             check(measured.clipped.length === 0, `${note} clipped`, measured.clipped.join(' | '));
             check(measured.smallestText >= 11, `${note} text size`, `${measured.smallestText}px`);
             check(measured.fontFamily.includes('Segoe UI'), `${note} font`, measured.fontFamily);
+            // Nothing in the dialog is left to the browser's own font, and nothing is set in the font of the document.
+            const fonts = await page.evaluate(findOtherFonts, '.ow-modal');
+            check(fonts.length === 0, `${note} fonts`, fonts.join(' | '));
             tabTops.add(measured.tabTops[0]);
-            if (viewportName === 'mobile') {
-              check(
-                measured.tabHeights.every((height) => height >= 44),
-                `${note} tab targets`,
-                measured.tabHeights.join(', '),
-              );
-            }
+            if (viewportName === 'mobile') await checkPhoneTargets(page, check, note, measured);
             if (tab === 'quickStart') {
               const expected = `./${path.basename(HELP_PAGE_FILES[locale])}`;
               check(measured.offline.includes(expected), `${note} offline link`, measured.offline.join(', '));
@@ -209,9 +214,9 @@ async function main() {
           await page.click('#tab-videos');
           await checkFilm(page, locale, check, place);
           await checkPicture(page, `${locale}-${viewportName}-videos-playing.png`, place);
-          await pauseFirstFilm(page, '.ow-help-video-card');
+          await page.evaluate(() => document.querySelector('.ow-help-video-card video').pause());
 
-          // A chapter under a film that still rests on its poster starts it at that step.
+          // A chapter starts a film that rests on its poster at that step, then one starts a film that plays.
           const chapter = await checkChapterJump(page, locale, check, place);
           check(
             viewportName !== 'mobile' || chapter >= 44,
@@ -220,7 +225,7 @@ async function main() {
           );
           await takeShot(page, `${locale}-${viewportName}-videos-chapter.png`);
         } catch (err) {
-          problems.push(`${place}: ${String(err instanceof Error ? err.message : err).split('\n')[0]}`);
+          problems.push(`${place}: ${blame(err)}`);
         }
         await page.close();
       }
@@ -235,7 +240,7 @@ async function main() {
           await checkOfflinePage(page, new URL(file, `${server.baseUrl}/`).href, check, note);
           await takeShot(page, `${locale}-${viewportName}-offline.png`);
         } catch (err) {
-          problems.push(`${note}: ${String(err instanceof Error ? err.message : err).split('\n')[0]}`);
+          problems.push(`${note}: ${blame(err)}`);
         }
         await page.close();
       }
@@ -249,7 +254,7 @@ async function main() {
         await checkFilm(fromDisk, locale, check, note, '.film');
         await checkPicture(fromDisk, `${locale}-desktop-offline-from-disk.png`, note, '.film video');
       } catch (err) {
-        problems.push(`${note}: ${String(err instanceof Error ? err.message : err).split('\n')[0]}`);
+        problems.push(`${note}: ${blame(err)}`);
       }
       await fromDisk.close();
     }
@@ -269,14 +274,15 @@ async function main() {
     }
     console.log('[HELP-CENTER-PROOF] PASS');
     console.log(
-      '  - 4 tabs x {1440x900, 390x844} x {de, en}: contrast >= 4.5:1, nothing past the dialog, no backtick, no failed request',
+      '  - 4 tabs x {1440x900, 390x844} x {de, en}: contrast >= 4.5:1, every text in the font of the interface, nothing past the dialog, no backtick, no failed request',
     );
+    console.log('  - on the phone every tab and the close button are targets of 44 px');
     console.log('  - the tab strip keeps its place while switching and while a tab scrolls');
     console.log('  - the offline help link is in the dialog before scrolling; a search clears with one button');
     console.log(
       "  - every film plays with the captions of the page's language; the server answers all 16 film files",
     );
-    console.log('  - a film rests on its poster without anything turning on it; a chapter starts it at its step');
+    console.log('  - a film rests on its poster; a chapter starts it at its step, with the caption of the step alone on it');
     for (const line of report) console.log(`  - ${line}`);
     console.log(`  - screenshots: ${path.relative(process.cwd(), OUT_DIR)}/`);
   } finally {

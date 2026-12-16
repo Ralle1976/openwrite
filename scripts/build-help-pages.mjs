@@ -21,6 +21,7 @@ import {
   featuresOfPage,
   walkthroughDuration,
   walkthroughFiles,
+  WALKTHROUGH_LANGUAGE,
 } from '../src/core/helpContent.mjs';
 import { inlineSpans } from '../src/core/helpInline.mjs';
 import { HELP_PAGE_CSS } from './help-page-css.mjs';
@@ -107,14 +108,16 @@ function captionTracks(files, locale) {
 function filmHtml(walkthrough, locale, labels) {
   const files = walkthroughFiles(walkthrough.id);
   const text = walkthrough[locale];
+  // The captions speak the language of the page; the app on the film does not, where the two differ.
+  const filmLanguage = locale === WALKTHROUGH_LANGUAGE ? '' : ` · ${escape(labels['help.filmLanguage'])}`;
   return `\n    <article class="film" id="w-${walkthrough.id}" aria-labelledby="w-${walkthrough.id}-title">
       <h3 id="w-${walkthrough.id}-title">${escape(text.title)}</h3>
       <p class="summary">${escape(text.summary)}</p>
-      <video controls preload="none" width="1280" height="800" poster="${files.poster}" aria-label="${escape(text.title)}">
+      <video controls muted preload="none" width="1280" height="800" poster="${files.poster}" aria-label="${escape(text.title)}">
         <source src="${files.video}" type="video/mp4">
 ${captionTracks(files, locale)}
       </video>
-      <p class="film-meta">${escape(fillLabel(labels['help.silentFilm'], { seconds: walkthroughDuration(walkthrough) }))} · ${escape(labels['help.fullScreen'])}</p>
+      <p class="film-meta">${escape(fillLabel(labels['help.silentFilm'], { seconds: walkthroughDuration(walkthrough) }))} · ${escape(labels['help.fullScreen'])}${filmLanguage}</p>
       <h4 class="chapters" id="w-${walkthrough.id}-chapters">${escape(labels['help.chapters'])}</h4>
       <ol class="steps" aria-labelledby="w-${walkthrough.id}-chapters">
         ${walkthrough.steps.map((step) => `<li>${rich(step[locale])}</li>`).join('\n        ')}

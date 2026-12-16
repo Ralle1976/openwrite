@@ -29,4 +29,6 @@ export interface WalkthroughFormat {
 }
 
 export const WALKTHROUGH_FORMAT: Readonly<WalkthroughFormat>;
+/** The language of the app the films show; the captions come in both. */
+export const WALKTHROUGH_LANGUAGE: 'de';
 export const HELP_WALKTHROUGHS: HelpWalkthrough[];

@@ -22,6 +22,7 @@ export interface HelpLabels {
   'help.allShortcuts': string;
   'help.chapters': string;
   'help.fullScreen': string;
+  'help.filmLanguage': string;
   'help.silentFilm': string;
   'help.inWiki': string;
   'help.offline': string;

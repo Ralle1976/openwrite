@@ -18,7 +18,7 @@ describe('SuiteCommand registry & Command Palette helpers', () => {
       key: 'p',
     });
     expect(formatShortcut('Mod+Shift+P')).toBe('Ctrl + Shift + P');
-    expect(formatShortcut('Mod+/', ['F1'])).toBe('Ctrl + / or F1');
+    expect(formatShortcut('Mod+/', ['F1'])).toBe('Ctrl + / · F1');
     expect(formatShortcut('Escape')).toBe('Esc');
   });
 

@@ -13,6 +13,12 @@ export const WALKTHROUGH_FORMAT = Object.freeze({
   stepSeconds: 4,
 });
 
+/**
+ * The language of the app the films show; only the captions come in both.
+ * A page in another language than this one says so under a film.
+ */
+export const WALKTHROUGH_LANGUAGE = 'de';
+
 /** `scripts/help-walkthroughs.mjs` films the steps; the captions stand here. */
 export const HELP_WALKTHROUGHS = [
   {

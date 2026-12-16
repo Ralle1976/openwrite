@@ -16,6 +16,18 @@ import { WALKTHROUGH_FORMAT } from '../src/core/helpWalkthroughs.mjs';
 import { walkthroughDuration, walkthroughFiles } from '../src/core/helpContent.mjs';
 
 /**
+ * What went wrong in a proof, in one line, and the line of the scripts that
+ * waited for it: a wait that runs out of time says that it did, not where.
+ */
+export function blame(err) {
+  const text = String(err instanceof Error ? err.message : err).split('\n')[0];
+  const frame = String(err instanceof Error ? err.stack : '')
+    .split('\n')
+    .find((line) => line.includes('scripts/'));
+  return frame ? `${text} (${frame.trim()})` : text;
+}
+
+/**
  * A captions track of a walkthrough, as WebVTT. `locale` picks the language;
  * the German track is the film's own, the English one is its translation.
  *

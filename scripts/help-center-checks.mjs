@@ -24,18 +24,93 @@ export function measureHelpCenter() {
     .filter(ownsText)
     .map((el) => Number.parseFloat(getComputedStyle(el).fontSize));
   const round = (value) => Math.round(value * 10) / 10;
+  // What a button shows has to be inside it. Its scroll box is no measure: a
+  // button may carry an invisible part that reaches out on purpose, such as
+  // the room a finger has around the button that closes the dialog.
+  const cut = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const shown = range.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    return (
+      shown.left < box.left - 1 ||
+      shown.right > box.right + 1 ||
+      shown.top < box.top - 1 ||
+      shown.bottom > box.bottom + 1
+    );
+  };
   return {
     backticks: (center.textContent.match(/`/g) ?? []).length,
     smallestText: sizes.length > 0 ? Math.min(...sizes) : null,
     sideways: body.scrollWidth - body.clientWidth,
     clipped: [...modal.querySelectorAll('button, a.ow-btn')]
-      .filter((el) => el.scrollWidth > el.clientWidth + 1)
-      .map((el) => el.textContent.trim()),
+      .filter(cut)
+      .map((el) => el.getAttribute('aria-label') ?? el.textContent.trim()),
     tabTops: tabs.map((tab) => round(tab.getBoundingClientRect().top)),
     tabHeights: tabs.map((tab) => round(tab.getBoundingClientRect().height)),
     offline: [...center.querySelectorAll('a[download]')].map((a) => a.getAttribute('href')),
     fontFamily: getComputedStyle(center).fontFamily,
   };
+}
+
+/**
+ * Runs in the page: how far the target of the button that closes the dialog
+ * reaches, as the browser hands a tap out — the pixels, from its middle into
+ * the four directions, that hit the button or what lies in it. A style sheet
+ * can give a small button more room than it shows; its own box does not say so.
+ */
+export function measureCloseTarget() {
+  const button = document.querySelector('.ow-modal-header .ow-btn');
+  const box = button.getBoundingClientRect();
+  const x = Math.floor(box.left + box.width / 2);
+  const y = Math.floor(box.top + box.height / 2);
+  const hits = (px, py) => button.contains(document.elementFromPoint(px, py));
+  const reach = (dx, dy) => {
+    let pixels = 0;
+    while (pixels < 60 && hits(x + dx * (pixels + 1), y + dy * (pixels + 1))) pixels += 1;
+    return pixels;
+  };
+  return { width: reach(-1, 0) + reach(1, 0) + 1, height: reach(0, -1) + reach(0, 1) + 1 };
+}
+
+/**
+ * A phone owes every control a finger: the tabs and the button that closes
+ * the dialog are targets of 44 px. `measured` is what `measureHelpCenter` said.
+ */
+export async function checkPhoneTargets(page, check, note, measured) {
+  check(
+    measured.tabHeights.every((height) => height >= 44),
+    `${note} tab targets`,
+    measured.tabHeights.join(', '),
+  );
+  const close = await page.evaluate(measureCloseTarget);
+  check(
+    close.width >= 44 && close.height >= 44,
+    `${note} close target`,
+    `${close.width}x${close.height}`,
+  );
+}
+
+/**
+ * Runs in the page: the elements under `selector` that own a text and are set
+ * in neither the font of the root nor the mono font of a key or code in it. A
+ * text in any other font was left to the browser, or given the font of the
+ * document.
+ */
+export function findOtherFonts(selector) {
+  const root = document.querySelector(selector);
+  const ownsText = (el) =>
+    Array.from(el.childNodes).some(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
+    );
+  const fonts = new Set(
+    [root, root.querySelector('kbd, code')].filter(Boolean).map((el) => getComputedStyle(el).fontFamily),
+  );
+  return [...root.querySelectorAll('*')]
+    .filter(ownsText)
+    .map((el) => ({ el, font: getComputedStyle(el).fontFamily }))
+    .filter(({ font }) => !fonts.has(font))
+    .map(({ el }) => `${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''}`);
 }
 
 /**
@@ -102,4 +177,6 @@ export async function checkOfflinePage(page, url, check, note) {
     measured.tracks.join(' | '),
   );
   check(measured.keys > 0 && measured.code > 0, `${note} inline spans`, JSON.stringify(measured));
+  const fonts = await page.evaluate(findOtherFonts, 'main');
+  check(fonts.length === 0, `${note} fonts`, fonts.join(' | '));
 }

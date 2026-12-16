@@ -10,7 +10,6 @@
   position: relative;
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
 }
 
 .ow-help-search > svg {
@@ -78,21 +77,26 @@
 
 /* Features of the reference */
 
+.ow-help-features-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* A page of the reference begins under a hairline; the list parts the pages. */
 .ow-help-page-section {
   display: grid;
   gap: 8px;
-  padding-top: 16px;
   border-top: 1px solid var(--ow-border);
 }
 
 .ow-help-page-section:first-child {
-  padding-top: 0;
   border-top: none;
 }
 
+/* The heading of a section is chrome of the dialog, set like its title; the serif is the document's. */
 .ow-help-page-section h3 {
   margin: 0;
-  font-family: var(--ow-font-serif);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;

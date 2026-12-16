@@ -99,6 +99,8 @@ export const HELP_PAGE_CSS = `
   td:first-child { width: 42%; }
   video { display: block; width: 100%; max-width: 40rem; height: auto; aspect-ratio: 16 / 10; background: var(--chrome); border: 1px solid var(--border); border-radius: 8px; margin: 0.75rem 0 0.5rem; }
   .film-meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  /* In full screen the black of the browser shows around a film, without a frame. */
+  video:fullscreen { border: 0; border-radius: 0; background: transparent; }
   .film > h3 { margin: 0; }
   .film .chapters { margin: 0.75rem 0 0; font-size: 0.92rem; line-height: 1.4; font-weight: 600; }
   @media (min-width: 70rem) {
@@ -109,6 +111,12 @@ export const HELP_PAGE_CSS = `
     section { padding: 1rem; }
     .steps { padding-left: 1.2rem; }
     th, td { padding: 0.4rem 0.4rem; }
+    /* The browser scales a caption with its film, and the film is small on a phone: the caption is 11 px. */
+    video:not(:fullscreen)::cue { font-size: 11px; }
+  }
+  /* Full screen keeps the size the browser gives a caption, except on a phone held upright: the film stays as small, and the caption has the width of the screen to itself: 13 px. */
+  @media (orientation: portrait) and (max-width: 30rem) {
+    video:fullscreen::cue { font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

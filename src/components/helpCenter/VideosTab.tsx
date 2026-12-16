@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n/context';
 import {
   HELP_WALKTHROUGHS,
   WALKTHROUGH_FORMAT,
+  WALKTHROUGH_LANGUAGE,
   walkthroughDuration,
   walkthroughFiles,
   walkthroughStepStart,
@@ -27,6 +28,20 @@ function playFilm(film: HTMLVideoElement, step: number | null) {
     else film.addEventListener('loadedmetadata', seek, { once: true });
   }
   film.play().catch(() => {});
+}
+
+/**
+ * Sets the captions a film draws to the ones of the time it is at: Chromium
+ * keeps the caption a seek sets out from on the film, beside the one of the
+ * step the film lands in, for as long as that step lasts. A track that
+ * leaves the film and comes back is drawn anew.
+ */
+function showCaptionsOfNow(film: HTMLVideoElement) {
+  for (const track of film.textTracks) {
+    if (track.mode !== 'showing') continue;
+    track.mode = 'hidden';
+    track.mode = 'showing';
+  }
 }
 
 /**
@@ -66,11 +81,13 @@ const FilmCard: React.FC<{ walkthrough: HelpWalkthrough }> = ({ walkthrough }) =
         <video
           ref={film}
           controls={ask !== null}
+          muted
           preload="none"
           width={WALKTHROUGH_FORMAT.width}
           height={WALKTHROUGH_FORMAT.height}
           poster={files.poster}
           aria-label={text.title}
+          onSeeked={(event) => showCaptionsOfNow(event.currentTarget)}
         >
           {ask !== null && <source src={files.video} type="video/mp4" />}
           <track
@@ -103,10 +120,14 @@ const FilmCard: React.FC<{ walkthrough: HelpWalkthrough }> = ({ walkthrough }) =
       <p className="ow-help-film-meta">
         {tWith('help.silentFilm', { seconds: String(walkthroughDuration(walkthrough)) })}
         {' · '}
+        {/* Full screen shows a film's text on a large display alone. shortcut: one wording for every
+            viewport; a phone that opens a film in full screen is due a note that points at the chapters. */}
         {t('help.fullScreen')}
+        {/* The captions speak the language of the page; the app on the film does not. */}
+        {lang !== WALKTHROUGH_LANGUAGE && ` · ${t('help.filmLanguage')}`}
       </p>
       <p className="ow-help-video-summary">{text.summary}</p>
-      <details className="ow-help-details ow-help-video-chapters">
+      <details className="ow-help-details">
         <summary>{t('help.chapters')}</summary>
         <ol className="ow-help-chapters">
           {walkthrough.steps.map((step, i: number) => (
@@ -134,9 +155,10 @@ const FilmCard: React.FC<{ walkthrough: HelpWalkthrough }> = ({ walkthrough }) =
 };
 
 /**
- * The walkthrough films. Each is a silent film of the app's own screens, with
- * captions in both languages; the chapters below a film repeat its captions
- * and start the film where their step begins.
+ * The walkthrough films. Each is a silent film of the German app's own
+ * screens, with captions in both languages; a page in another language says
+ * so under the film. The chapters below a film repeat its captions and start
+ * the film where their step begins.
  */
 export const VideosTab: React.FC = () => (
   <div className="ow-help-tab-content">

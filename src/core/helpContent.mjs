@@ -10,7 +10,7 @@
  * command, a dialog, a ribbon group or a proof, and a generated page that is
  * stale.
  */
-import { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT } from './helpWalkthroughs.mjs';
+import { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT, WALKTHROUGH_LANGUAGE } from './helpWalkthroughs.mjs';
 import { HELP_FEATURES_REVIEW } from './helpFeaturesReview.mjs';
 import { HELP_FEATURES_START } from './helpFeaturesStart.mjs';
 import { HELP_FEATURES_EDITING } from './helpFeaturesEditing.mjs';
@@ -137,7 +137,7 @@ export const HELP_FEATURES = [
   ...HELP_FEATURES_REVIEW,
 ];
 
-export { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT };
+export { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT, WALKTHROUGH_LANGUAGE };
 
 const byPage = (page) => HELP_FEATURES.filter((feature) => feature.page === page);
 

@@ -6,11 +6,11 @@
 
 /* Shortcuts */
 
+/* Two columns that each fill from the top: a group is never held down by a
+   taller group beside it. */
 .ow-help-shortcuts-all {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 16px 24px;
+  columns: 2;
+  column-gap: 24px;
 }
 
 .ow-help-shortcut-section {
@@ -18,6 +18,13 @@
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  margin-bottom: 16px;
+  /* A group stays whole; the second column begins with the group after it. */
+  break-inside: avoid;
+}
+
+.ow-help-shortcut-section:last-child {
+  margin-bottom: 0;
 }
 
 .ow-help-shortcut-section .ow-shortcut-row {
@@ -52,6 +59,27 @@
   border: 1px solid var(--ow-border-strong);
   border-radius: 4px;
   background: var(--ow-chrome);
+}
+
+/* In full screen a film is a film: the black of the browser shows around it, without a frame. */
+.ow-help-video-card video:fullscreen {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* The browser scales a caption with its film, and the film is small here: a
+   caption is 11 px. Full screen keeps the size the browser gives it, except on
+   a phone held upright: the film stays as small, and the caption, at the foot
+   of the screen, has the width of the screen to itself: 13 px. */
+.ow-help-video-card video:not(:fullscreen)::cue {
+  font-size: 11px;
+}
+
+@media (orientation: portrait) and (max-width: 480px) {
+  .ow-help-video-card video:fullscreen::cue {
+    font-size: 13px;
+  }
 }
 
 /* The button on a poster that starts the film; it goes once the film has its controls. */
@@ -153,7 +181,10 @@
 }
 
 @media (max-width: 600px) {
-  .ow-help-shortcuts-all,
+  .ow-help-shortcuts-all {
+    columns: 1;
+  }
+
   .ow-help-videos {
     grid-template-columns: minmax(0, 1fr);
   }

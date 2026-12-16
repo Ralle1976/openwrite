@@ -6,7 +6,7 @@
  */
 import type { HelpWalkthrough } from './helpWalkthroughs.mjs';
 
-export { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT } from './helpWalkthroughs.mjs';
+export { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT, WALKTHROUGH_LANGUAGE } from './helpWalkthroughs.mjs';
 export type { HelpWalkthrough, WalkthroughFormat, WalkthroughStep } from './helpWalkthroughs.mjs';
 
 /** One feature in one language. Backticks in a text mark inline code. */

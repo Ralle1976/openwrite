@@ -98,6 +98,8 @@
   td:first-child { width: 42%; }
   video { display: block; width: 100%; max-width: 40rem; height: auto; aspect-ratio: 16 / 10; background: var(--chrome); border: 1px solid var(--border); border-radius: 8px; margin: 0.75rem 0 0.5rem; }
   .film-meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  /* In full screen the black of the browser shows around a film, without a frame. */
+  video:fullscreen { border: 0; border-radius: 0; background: transparent; }
   .film > h3 { margin: 0; }
   .film .chapters { margin: 0.75rem 0 0; font-size: 0.92rem; line-height: 1.4; font-weight: 600; }
   @media (min-width: 70rem) {
@@ -108,6 +110,12 @@
     section { padding: 1rem; }
     .steps { padding-left: 1.2rem; }
     th, td { padding: 0.4rem 0.4rem; }
+    /* The browser scales a caption with its film, and the film is small on a phone: the caption is 11 px. */
+    video:not(:fullscreen)::cue { font-size: 11px; }
+  }
+  /* Full screen keeps the size the browser gives a caption, except on a phone held upright: the film stays as small, and the caption has the width of the screen to itself: 13 px. */
+  @media (orientation: portrait) and (max-width: 30rem) {
+    video:fullscreen::cue { font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -191,7 +199,7 @@
       <caption class="vh">Hilfe-Center: Tastenkürzel</caption>
       <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
       <tbody>
-        <tr><td><kbd>Ctrl + / or F1</kbd></td><td>Tastenkürzel-Fenster ein- und ausblenden</td></tr>
+        <tr><td><kbd>Ctrl + / · F1</kbd></td><td>Tastenkürzel-Fenster ein- und ausblenden</td></tr>
       </tbody>
     </table>
     </article>
@@ -700,7 +708,7 @@
         <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
         <tbody>
         <tr class="group"><th scope="rowgroup" colspan="2">Erste Schritte</th></tr>
-        <tr><td><kbd>Ctrl + / or F1</kbd></td><td>Tastenkürzel-Fenster ein- und ausblenden</td></tr>
+        <tr><td><kbd>Ctrl + / · F1</kbd></td><td>Tastenkürzel-Fenster ein- und ausblenden</td></tr>
         <tr><td><kbd>Ctrl + Alt + N</kbd></td><td>Neues Dokument aus Vorlage</td></tr>
         <tr><td><kbd>Ctrl + K</kbd></td><td>Befehlspalette öffnen</td></tr>
         <tr><td><kbd>Ctrl + Alt + O</kbd></td><td>Dokumentgliederung ein-/ausblenden</td></tr>
@@ -743,12 +751,12 @@
     <article class="film" id="w-track-changes" aria-labelledby="w-track-changes-title">
       <h3 id="w-track-changes-title">Änderungen aufzeichnen und annehmen</h3>
       <p class="summary">Ein Vertrag mit aufgezeichneten Änderungen wird geprüft: Einfügungen annehmen, Löschungen ablehnen.</p>
-      <video controls preload="none" width="1280" height="800" poster="help/videos/track-changes.png" aria-label="Änderungen aufzeichnen und annehmen">
+      <video controls muted preload="none" width="1280" height="800" poster="help/videos/track-changes.png" aria-label="Änderungen aufzeichnen und annehmen">
         <source src="help/videos/track-changes.mp4" type="video/mp4">
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMArDhG5kZXJ1bmdlbiBhdWZ6ZWljaG5lbiB1bmQgYW5uZWhtZW4KRWluIFZlcnRyYWcgbWl0IGF1ZmdlemVpY2huZXRlbiDDhG5kZXJ1bmdlbiB3aXJkIGdlcHLDvGZ0OiBFaW5mw7xndW5nZW4gYW5uZWhtZW4sIEzDtnNjaHVuZ2VuIGFibGVobmVuLgoKMDA6MDA6MDMuMDAwIC0tPiAwMDowMDowNy4wMDAKw5xiZXIgTmV1IGRpZSBWb3JsYWdlIEJlcmF0dW5nc3ZlcnRyYWcgw7ZmZm5lbjogU2llIGtvbW10IG1pdCBhdWZnZXplaWNobmV0ZW4gw4RuZGVydW5nZW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApJbSBEb2t1bWVudCBzdGVodCBFaW5nZWbDvGd0ZXMgdW50ZXJzdHJpY2hlbiB1bmQgR2Vsw7ZzY2h0ZXMgZHVyY2hnZXN0cmljaGVuLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKU29sYW5nZSBkaWUgQXVmemVpY2hudW5nIGzDpHVmdCwgd2lyZCBhdWNoIG5ldWVyIFRleHQgYWxzIMOEbmRlcnVuZyBtYXJraWVydC4KCjAwOjAwOjE1LjAwMCAtLT4gMDA6MDA6MTkuMDAwCkRpZSBMaXN0ZSBkZXIgw4RuZGVydW5nZW4gemVpZ3QgamVkZSDDhG5kZXJ1bmcgbWl0IGlocmVtIEF1dG9yLgoKMDA6MDA6MTkuMDAwIC0tPiAwMDowMDoyMy4wMDAKQW5uZWhtZW4gw7xiZXJuaW1tdCBlaW5lIMOEbmRlcnVuZyBpbiBkZW4gVGV4dDsgYWJsZWhuZW4gd2lyZnQgc2llIHdlZy4K" kind="captions" srclang="de" label="Deutsch" default>
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApSZWNvcmQgYW5kIGFjY2VwdCBjaGFuZ2VzCkEgY29udHJhY3Qgd2l0aCByZWNvcmRlZCBjaGFuZ2VzIGlzIHJldmlld2VkOiBpbnNlcnRpb25zIGFjY2VwdGVkLCBkZWxldGlvbnMgcmVqZWN0ZWQuCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApPcGVuIHRoZSB0ZW1wbGF0ZSBDb25zdWx0aW5nIE9mZmVyIHRocm91Z2ggTmV3OiBpdCBjb21lcyB3aXRoIHJlY29yZGVkIGNoYW5nZXMuCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApJbiB0aGUgZG9jdW1lbnQsIGFuIGluc2VydGlvbiBpcyB1bmRlcmxpbmVkIGFuZCBhIGRlbGV0aW9uIGlzIHN0cnVjayB0aHJvdWdoLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKV2hpbGUgdGhlIHJlY29yZGluZyBydW5zLCBuZXcgdGV4dCBpcyBtYXJrZWQgYXMgYSBjaGFuZ2UgdG9vLgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKVGhlIGxpc3Qgb2YgY2hhbmdlcyBzaG93cyBldmVyeSBjaGFuZ2Ugd2l0aCBpdHMgYXV0aG9yLgoKMDA6MDA6MTkuMDAwIC0tPiAwMDowMDoyMy4wMDAKQWNjZXB0IGZvbGRzIGEgY2hhbmdlIGludG8gdGhlIHRleHQ7IHJlamVjdCBkcm9wcyBpdC4K" kind="captions" srclang="en" label="English">
       </video>
-      <p class="film-meta">Stummer Film mit Untertiteln, 23 s · Im Vollbild ist der Text lesbar</p>
+      <p class="film-meta">Stummer Film mit Untertiteln, 23 s · Im Vollbild auf einem großen Bildschirm ist der Text lesbar</p>
       <h4 class="chapters" id="w-track-changes-chapters">Kapitel</h4>
       <ol class="steps" aria-labelledby="w-track-changes-chapters">
         <li>Über <code>Neu</code> die Vorlage Beratungsvertrag öffnen: Sie kommt mit aufgezeichneten Änderungen.</li>
@@ -761,12 +769,12 @@
     <article class="film" id="w-mail-merge" aria-labelledby="w-mail-merge-title">
       <h3 id="w-mail-merge-title">Serienbrief mit einer Empfängerliste</h3>
       <p class="summary">Platzhalter im Brief, eine Liste mit Empfängern, und ein Brief je Datensatz.</p>
-      <video controls preload="none" width="1280" height="800" poster="help/videos/mail-merge.png" aria-label="Serienbrief mit einer Empfängerliste">
+      <video controls muted preload="none" width="1280" height="800" poster="help/videos/mail-merge.png" aria-label="Serienbrief mit einer Empfängerliste">
         <source src="help/videos/mail-merge.mp4" type="video/mp4">
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApTZXJpZW5icmllZiBtaXQgZWluZXIgRW1wZsOkbmdlcmxpc3RlClBsYXR6aGFsdGVyIGltIEJyaWVmLCBlaW5lIExpc3RlIG1pdCBFbXBmw6RuZ2VybiwgdW5kIGVpbiBCcmllZiBqZSBEYXRlbnNhdHouCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApEaWUgVm9ybGFnZSBTZXJpZW5icmllZiArIE11c3Rlci1DU1Ygw7ZmZm5lbjogRGllIEZlbGRlciBzdGVoZW4gaW4gZG9wcGVsdGVuIGdlc2Nod2VpZnRlbiBLbGFtbWVybi4KCjAwOjAwOjA3LjAwMCAtLT4gMDA6MDA6MTEuMDAwClVudGVyIEltcG9ydCBkaWUgU2VyaWVuYnJpZWYtUXVlbGxlIMO2ZmZuZW4gdW5kIGRpZSBCZWlzcGllbC1MaXN0ZSBsYWRlbi4KCjAwOjAwOjExLjAwMCAtLT4gMDA6MDA6MTUuMDAwCkRpZSBEYXRlbnNhdHotTGVpc3RlIHplaWd0LCB3aWUgdmllbGUgRGF0ZW5zw6R0emUgZ2VsYWRlbiBzaW5kLgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKRGllIExpdmUtVm9yc2NoYXUgc2V0enQgZGllIFdlcnRlIGRlcyBEYXRlbnNhdHplcyBpbiBkZW4gQnJpZWYgZWluLgoKMDA6MDA6MTkuMDAwIC0tPiAwMDowMDoyMy4wMDAKTWl0IGRlbSBuw6RjaHN0ZW4gRGF0ZW5zYXR6IHdlY2hzZWx0IGRlciBCcmllZiB6dW0gbsOkY2hzdGVuIEVtcGbDpG5nZXIuCg==" kind="captions" srclang="de" label="Deutsch" default>
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApNYWlsIG1lcmdlIHdpdGggYSByZWNpcGllbnQgbGlzdApQbGFjZWhvbGRlcnMgaW4gdGhlIGxldHRlciwgYSBsaXN0IG9mIHJlY2lwaWVudHMsIGFuZCBvbmUgbGV0dGVyIHBlciByZWNvcmQuCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApPcGVuIHRoZSB0ZW1wbGF0ZSBNYWlsIE1lcmdlIExldHRlciArIENTVjogaXRzIGZpZWxkcyBzdGFuZCBpbiBkb3VibGUgYnJhY2VzLgoKMDA6MDA6MDcuMDAwIC0tPiAwMDowMDoxMS4wMDAKVW5kZXIgSW1wb3J0LCBvcGVuIHRoZSBtYWlsIG1lcmdlIHNvdXJjZSBhbmQgbG9hZCB0aGUgc2FtcGxlIGxpc3QuCgowMDowMDoxMS4wMDAgLS0+IDAwOjAwOjE1LjAwMApUaGUgcmVjb3JkIGJhciBzaG93cyBob3cgbWFueSByZWNvcmRzIGFyZSBsb2FkZWQuCgowMDowMDoxNS4wMDAgLS0+IDAwOjAwOjE5LjAwMApUaGUgbGl2ZSBwcmV2aWV3IHB1dHMgdGhlIHZhbHVlcyBvZiB0aGUgcmVjb3JkIGludG8gdGhlIGxldHRlci4KCjAwOjAwOjE5LjAwMCAtLT4gMDA6MDA6MjMuMDAwCldpdGggdGhlIG5leHQgcmVjb3JkLCB0aGUgbGV0dGVyIG1vdmVzIG9uIHRvIHRoZSBuZXh0IHJlY2lwaWVudC4K" kind="captions" srclang="en" label="English">
       </video>
-      <p class="film-meta">Stummer Film mit Untertiteln, 23 s · Im Vollbild ist der Text lesbar</p>
+      <p class="film-meta">Stummer Film mit Untertiteln, 23 s · Im Vollbild auf einem großen Bildschirm ist der Text lesbar</p>
       <h4 class="chapters" id="w-mail-merge-chapters">Kapitel</h4>
       <ol class="steps" aria-labelledby="w-mail-merge-chapters">
         <li>Die Vorlage Serienbrief + Muster-CSV öffnen: Die Felder stehen in doppelten geschweiften Klammern.</li>
@@ -779,12 +787,12 @@
     <article class="film" id="w-page-setup-pro" aria-labelledby="w-page-setup-pro-title">
       <h3 id="w-page-setup-pro-title">Spalten, Wasserzeichen und Seitenrand</h3>
       <p class="summary">Das Seitenlayout gibt einer Seite zwei Spalten, ein Wasserzeichen und einen Rand.</p>
-      <video controls preload="none" width="1280" height="800" poster="help/videos/page-setup-pro.png" aria-label="Spalten, Wasserzeichen und Seitenrand">
+      <video controls muted preload="none" width="1280" height="800" poster="help/videos/page-setup-pro.png" aria-label="Spalten, Wasserzeichen und Seitenrand">
         <source src="help/videos/page-setup-pro.mp4" type="video/mp4">
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApTcGFsdGVuLCBXYXNzZXJ6ZWljaGVuIHVuZCBTZWl0ZW5yYW5kCkRhcyBTZWl0ZW5sYXlvdXQgZ2lidCBlaW5lciBTZWl0ZSB6d2VpIFNwYWx0ZW4sIGVpbiBXYXNzZXJ6ZWljaGVuIHVuZCBlaW5lbiBSYW5kLgoKMDA6MDA6MDMuMDAwIC0tPiAwMDowMDowNy4wMDAKQXVmIGRlciBSZWdpc3RlcmthcnRlIExheW91dCBkYXMgU2VpdGVubGF5b3V0IMO2ZmZuZW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApVbnRlciBTcGFsdGVuIHp3ZWkgU3BhbHRlbiBtaXQgVHJlbm5saW5pZSB3w6RobGVuLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKRGFzIFdhc3NlcnplaWNoZW4gZWluc2NoYWx0ZW4gdW5kIHNlaW5lbiBUZXh0IGVpbmdlYmVuLgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKRGVuIFNlaXRlbnJhbmQgZWluc2NoYWx0ZW4gdW5kIExpbmllbmFydCB1bmQgTGluaWVuZmFyYmUgd8OkaGxlbi4K" kind="captions" srclang="de" label="Deutsch" default>
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApDb2x1bW5zLCB3YXRlcm1hcmsgYW5kIHBhZ2UgYm9yZGVyClRoZSBwYWdlIHNldHVwIGdpdmVzIGEgcGFnZSB0d28gY29sdW1ucywgYSB3YXRlcm1hcmsgYW5kIGEgYm9yZGVyLgoKMDA6MDA6MDMuMDAwIC0tPiAwMDowMDowNy4wMDAKT3BlbiB0aGUgcGFnZSBzZXR1cCBvbiB0aGUgTGF5b3V0IHRhYi4KCjAwOjAwOjA3LjAwMCAtLT4gMDA6MDA6MTEuMDAwClVuZGVyIENvbHVtbnMsIGNob29zZSB0d28gY29sdW1ucyB3aXRoIGEgZGl2aWRlciBsaW5lLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKU3dpdGNoIHRoZSB3YXRlcm1hcmsgb24gYW5kIGVudGVyIGl0cyB0ZXh0LgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKU3dpdGNoIHRoZSBwYWdlIGJvcmRlciBvbiBhbmQgY2hvb3NlIGl0cyBsaW5lIHN0eWxlIGFuZCBjb2xvdXIuCg==" kind="captions" srclang="en" label="English">
       </video>
-      <p class="film-meta">Stummer Film mit Untertiteln, 19 s · Im Vollbild ist der Text lesbar</p>
+      <p class="film-meta">Stummer Film mit Untertiteln, 19 s · Im Vollbild auf einem großen Bildschirm ist der Text lesbar</p>
       <h4 class="chapters" id="w-page-setup-pro-chapters">Kapitel</h4>
       <ol class="steps" aria-labelledby="w-page-setup-pro-chapters">
         <li>Auf der Registerkarte <code>Layout</code> das Seitenlayout öffnen.</li>
@@ -796,12 +804,12 @@
     <article class="film" id="w-table-formulas" aria-labelledby="w-table-formulas-title">
       <h3 id="w-table-formulas-title">Tabelle sortieren und eine Summe rechnen</h3>
       <p class="summary">Die Tabellenleiste sortiert eine Spalte und rechnet die Summe einer Spalte aus.</p>
-      <video controls preload="none" width="1280" height="800" poster="help/videos/table-formulas.png" aria-label="Tabelle sortieren und eine Summe rechnen">
+      <video controls muted preload="none" width="1280" height="800" poster="help/videos/table-formulas.png" aria-label="Tabelle sortieren und eine Summe rechnen">
         <source src="help/videos/table-formulas.mp4" type="video/mp4">
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApUYWJlbGxlIHNvcnRpZXJlbiB1bmQgZWluZSBTdW1tZSByZWNobmVuCkRpZSBUYWJlbGxlbmxlaXN0ZSBzb3J0aWVydCBlaW5lIFNwYWx0ZSB1bmQgcmVjaG5ldCBkaWUgU3VtbWUgZWluZXIgU3BhbHRlIGF1cy4KCjAwOjAwOjAzLjAwMCAtLT4gMDA6MDA6MDcuMDAwCkVpbmUgVGFiZWxsZSBlaW5mw7xnZW4gdW5kIFphaGxlbiBpbiBlaW5lIFNwYWx0ZSBzY2hyZWliZW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApTdGVodCBkZXIgQ3Vyc29yIGluIGRlciBUYWJlbGxlLCBlcnNjaGVpbnQgaWhyZSBMZWlzdGUgbWl0IFNvcnRpZXJlbiB1bmQgRm9ybWVsLgoKMDA6MDA6MTEuMDAwIC0tPiAwMDowMDoxNS4wMDAKRGllIFplbGxlIHVudGVyIGRlbiBaYWhsZW4gbWFya2llcmVuIHVuZCBpbSBNZW7DvCBGb3JtZWwgZGllIFN1bW1lIHfDpGhsZW4uCgowMDowMDoxNS4wMDAgLS0+IDAwOjAwOjE5LjAwMApEaWUgU3VtbWUgc3RlaHQgaW4gZGVyIFplbGxlIHVuZCByZWNobmV0IMO8YmVyIGRpZSBTcGFsdGUgZGFyw7xiZXIuCgowMDowMDoxOS4wMDAgLS0+IDAwOjAwOjIzLjAwMApTb3J0aWVyZW4gb3JkbmV0IGRpZSBTcGFsdGUgYXVmc3RlaWdlbmQgb2RlciBhYnN0ZWlnZW5kOyBkaWUgS29wZnplaWxlIGJsZWlidCBvYmVuLgo=" kind="captions" srclang="de" label="Deutsch" default>
         <track src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC4wMDAgLS0+IDAwOjAwOjAzLjAwMApTb3J0IGEgdGFibGUgYW5kIGNhbGN1bGF0ZSBhIHN1bQpUaGUgdGFibGUgYmFyIHNvcnRzIGEgY29sdW1uIGFuZCBjYWxjdWxhdGVzIHRoZSBzdW0gb2YgYSBjb2x1bW4uCgowMDowMDowMy4wMDAgLS0+IDAwOjAwOjA3LjAwMApJbnNlcnQgYSB0YWJsZSBhbmQgdHlwZSBudW1iZXJzIGludG8gYSBjb2x1bW4uCgowMDowMDowNy4wMDAgLS0+IDAwOjAwOjExLjAwMApXaXRoIHRoZSBjdXJzb3IgaW4gdGhlIHRhYmxlLCBpdHMgYmFyIGFwcGVhcnMgd2l0aCB0aGUgc29ydCBhbmQgdGhlIGZvcm11bGEuCgowMDowMDoxMS4wMDAgLS0+IDAwOjAwOjE1LjAwMApTZWxlY3QgdGhlIGNlbGwgdW5kZXIgdGhlIG51bWJlcnMgYW5kIGNob29zZSB0aGUgc3VtIGluIHRoZSBGb3JtdWxhIG1lbnUuCgowMDowMDoxNS4wMDAgLS0+IDAwOjAwOjE5LjAwMApUaGUgc3VtIHN0YW5kcyBpbiB0aGUgY2VsbCBhbmQgaXMgY2FsY3VsYXRlZCBvdmVyIHRoZSBjb2x1bW4gYWJvdmUuCgowMDowMDoxOS4wMDAgLS0+IDAwOjAwOjIzLjAwMApTb3J0IHB1dHMgdGhlIGNvbHVtbiBpbiBhc2NlbmRpbmcgb3IgZGVzY2VuZGluZyBvcmRlcjsgdGhlIGhlYWRlciByb3cgc3RheXMgb24gdG9wLgo=" kind="captions" srclang="en" label="English">
       </video>
-      <p class="film-meta">Stummer Film mit Untertiteln, 23 s · Im Vollbild ist der Text lesbar</p>
+      <p class="film-meta">Stummer Film mit Untertiteln, 23 s · Im Vollbild auf einem großen Bildschirm ist der Text lesbar</p>
       <h4 class="chapters" id="w-table-formulas-chapters">Kapitel</h4>
       <ol class="steps" aria-labelledby="w-table-formulas-chapters">
         <li>Eine Tabelle einfügen und Zahlen in eine Spalte schreiben.</li>

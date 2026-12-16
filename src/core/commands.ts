@@ -95,10 +95,13 @@ function formatSingleShortcut(shortcut: string): string {
   return tokens.join(' + ');
 }
 
-/** Format a shortcut (and optional aliases) into a human-readable key label. */
+/**
+ * Format a shortcut (and optional aliases) into a human-readable key label.
+ * A middle dot parts the alternatives: it reads the same in every language.
+ */
 export function formatShortcut(shortcut: string, aliases?: string[]): string {
   const all = [shortcut, ...(aliases ?? [])].map(formatSingleShortcut).filter(Boolean);
-  return all.join(' or ');
+  return all.join(' · ');
 }
 
 /** Check whether a keyboard event matches a declarative shortcut string. */

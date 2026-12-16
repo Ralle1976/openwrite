@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, ExternalLink } from 'lucide-react';
+import { BookOpen, Download, ExternalLink } from 'lucide-react';
 import { useI18n } from '../../i18n/context';
 import {
   HELP_GITHUB_WIKI_URL,
@@ -33,7 +33,10 @@ export const QuickStartTab: React.FC = () => {
 
       {/* The offline help comes first: it is complete on its own, and on a phone it is still on the first screen. */}
       <section className="ow-help-box ow-help-offline-box" aria-labelledby="offline-title">
-        <h3 id="offline-title">{t('help.offlineTitle')}</h3>
+        <div className="ow-help-box-head">
+          <Download size={15} aria-hidden="true" />
+          <h3 id="offline-title">{t('help.offlineTitle')}</h3>
+        </div>
         <p>
           <Rich text={t('help.offlineBody')} />
         </p>
@@ -47,7 +50,7 @@ export const QuickStartTab: React.FC = () => {
       </section>
 
       <section className="ow-help-box ow-help-online-box" aria-labelledby="online-title">
-        <div className="ow-help-online-head">
+        <div className="ow-help-box-head">
           <BookOpen size={15} aria-hidden="true" />
           <h3 id="online-title">{t('help.onlineTitle')}</h3>
         </div>

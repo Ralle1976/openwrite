@@ -13,7 +13,7 @@ export const HELP_FEATURES_START = [
     shortcuts: [
       {
         command: 'help.shortcuts',
-        keys: 'Ctrl + / or F1',
+        keys: 'Ctrl + / · F1',
         de: 'Tastenkürzel-Fenster ein- und ausblenden',
         en: 'Toggle the keyboard shortcuts window',
       },
