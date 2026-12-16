@@ -3,6 +3,12 @@
 .githooks/* text eol=lf
 *.sh text eol=lf
 
+# Offline help pages embed the WebVTT caption bytes verbatim and the drift
+# gate compares generated LF strings against disk, so keep LF on Windows too.
+*.vtt text eol=lf
+public/hilfe.html text eol=lf
+public/help.html text eol=lf
+
 # A PDF is bytes, not lines: a checkout with `core.autocrlf=true` would slide
 # a CR before every LF and move the cross reference table off its `startxref`.
 *.pdf binary
