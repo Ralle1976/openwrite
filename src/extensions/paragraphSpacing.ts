@@ -127,6 +127,7 @@ export const ParagraphWithSpacing = ParagraphWithLayout.extend({
   },
   addCommands() {
     return {
+      ...this.parent?.(),
       setParagraphSpacing:
         (spaceBefore: number | null, spaceAfter: number | null) =>
         ({ commands }) => {
@@ -156,6 +157,7 @@ export const HeadingWithSpacing = HeadingWithLayout.extend({
   },
   addCommands() {
     return {
+      ...this.parent?.(),
       setParagraphSpacing:
         (spaceBefore: number | null, spaceAfter: number | null) =>
         ({ commands }) => {

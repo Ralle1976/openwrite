@@ -45,6 +45,73 @@
   background: var(--ow-chrome-hover);
 }
 
+/* Tool dropdown (the formula menu of the table bar) --------------------- */
+
+.ow-tool-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.ow-tool-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 4px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(28, 25, 23, 0.16);
+}
+
+.ow-tool-dropdown-item {
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ow-text);
+  font-family: var(--ow-font-ui);
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ow-tool-dropdown-item:hover {
+  background: var(--ow-chrome-hover);
+}
+
+/* The formula menu of the table bar stays in the DOM, so it waits for its
+   button: open, it covers the cells under the bar. The bar sits on the lower
+   edge of the screen, so the menu opens upward. */
+.ow-table-bar .ow-tool-dropdown-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  display: none;
+}
+
+.ow-table-bar .ow-tool-dropdown:has(.ow-tool-btn:not(:disabled)):hover .ow-tool-dropdown-menu,
+.ow-table-bar .ow-tool-dropdown:has(.ow-tool-btn:not(:disabled)):focus-within .ow-tool-dropdown-menu {
+  display: flex;
+}
+
+/* On one row nothing stands above the button: the strip over it keeps the
+   hover while the pointer crosses the gap to the menu. */
+@media (min-width: 561px) {
+  .ow-table-bar .ow-tool-dropdown::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 6px;
+  }
+}
+
 /* Floating table bar --------------------------------------------------- */
 
 .ow-table-bar {
@@ -85,6 +152,28 @@
     justify-content: center;
     padding: 4px 6px;
     white-space: normal;
+  }
+
+  /* Two rows keep the bar clear of a cell in the middle of the page: the
+     buttons pack without the gaps of their groups, and the dividers and the
+     label of the auto format button go. */
+  .ow-table-bar .ow-table-bar-group {
+    display: contents;
+  }
+
+  .ow-table-bar .ow-tool-divider,
+  .ow-table-bar .ow-table-autoformat-label {
+    display: none;
+  }
+
+  /* The bar wraps, so its button can end up at either edge: the menu spans the bar. */
+  .ow-table-bar .ow-tool-dropdown {
+    position: static;
+  }
+
+  .ow-table-bar .ow-tool-dropdown-menu {
+    right: 6px;
+    left: 6px;
   }
 }
 

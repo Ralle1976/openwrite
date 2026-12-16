@@ -395,12 +395,15 @@ async function main() {
     await phone.click('button[title="Insert 3×3 Table"]');
     await phone.waitForTimeout(400);
     const phoneCell = phone.locator('.ow-prose table td').first();
-    await phoneCell.click();
-    await phone.waitForTimeout(200);
+    // On a phone the bar wraps and covers the first rows of a table at the top
+    // of a page, so the page scrolls the cell free before the tap, as a finger
+    // would.
     await phone.evaluate(() => {
       document.querySelector('.ow-prose table td')?.scrollIntoView({ block: 'center' });
     });
     await phone.waitForTimeout(300);
+    await phoneCell.click();
+    await phone.waitForTimeout(200);
 
     // Nothing of the document runs past the phone.
     const overflow = await phone.evaluate(() => ({

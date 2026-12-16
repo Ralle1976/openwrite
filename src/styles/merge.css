@@ -182,8 +182,22 @@
     grid-area: step;
   }
 
+  /* The export line keeps its three controls however wide a font draws the
+     labels: a label that does not fit wraps inside its button instead of
+     pushing the button onto a line of its own. */
   .ow-merge-export {
     grid-area: exports;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .ow-merge-export .ow-btn {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: auto;
+    min-height: 28px;
+    padding: 0 6px;
+    white-space: normal;
   }
 
   .ow-merge-export > button:nth-of-type(n + 3) {
