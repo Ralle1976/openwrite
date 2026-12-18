@@ -1,0 +1,259 @@
+/* Wave W4 Pro Parity: formatting marks, layout overlays, spacing popover, modals, >=44px mobile touch targets */
+
+/* Non-printing formatting marks (¶, ·, ↩) */
+.ow-fm-mark {
+  display: inline;
+  color: var(--ow-accent, #1f5e4b);
+  opacity: 0.45;
+  font-family: var(--ow-font-mono);
+  font-size: 0.85em;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media print {
+  .ow-fm-mark {
+    display: none !important;
+  }
+}
+
+/* Page watermark & multi-column sheet layout */
+.ow-sheet,
+.ow-page-card {
+  position: relative;
+}
+
+.ow-page-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  max-width: 85%;
+  font-family: var(--ow-font-ui);
+  font-size: 46pt;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ow-sheet-body,
+.ow-page-body {
+  position: relative;
+  z-index: 2;
+}
+
+.ow-sheet-body[data-columns] .ProseMirror {
+  column-count: inherit;
+  column-gap: inherit;
+  column-rule: inherit;
+}
+
+/* Ribbon controls: inline column selector & paragraph spacing popover */
+.ow-ribbon-inline-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ow-text-muted);
+}
+
+.ow-spacing-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 8px;
+  min-width: 268px;
+  padding: 10px 12px;
+  background: var(--ow-paper);
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.ow-spacing-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--ow-text-muted);
+}
+
+.ow-spacing-field input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font-family: var(--ow-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.ow-spacing-reset {
+  grid-column: 1 / -1;
+}
+
+/* Shared W4 modal tabs & segmented buttons */
+.ow-compare-modal,
+.ow-equation-modal,
+.ow-goto-modal,
+.ow-symbol-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ow-equation-tabs,
+.ow-goto-tabs,
+.ow-symbol-categories,
+.ow-compare-view-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ow-equation-tab,
+.ow-goto-tab,
+.ow-symbol-category-tab {
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.ow-equation-tab.is-active,
+.ow-goto-tab.is-active,
+.ow-symbol-category-tab.is-active {
+  background: var(--ow-accent);
+  border-color: var(--ow-accent);
+  color: #ffffff;
+}
+
+/* Go To & Symbol Picker Modals */
+.ow-goto-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.ow-goto-field input,
+.ow-symbol-search input {
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--ow-border-strong);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+}
+
+.ow-goto-headings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.ow-goto-heading-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ow-goto-heading-item.is-selected {
+  border-color: var(--ow-accent);
+  background: var(--ow-accent-soft);
+}
+
+.ow-symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.ow-symbol-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border: 1px solid var(--ow-border);
+  border-radius: 4px;
+  background: var(--ow-paper);
+  color: var(--ow-text);
+  cursor: pointer;
+}
+
+.ow-symbol-btn:hover {
+  border-color: var(--ow-accent);
+  background: var(--ow-accent-soft);
+}
+
+.ow-symbol-char { font-size: 18px; line-height: 1.2; }
+.ow-symbol-name { font-size: 9.5px; color: var(--ow-text-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hidden { display: none !important; }
+
+@media (max-width: 768px), (pointer: coarse) {
+  .ow-compare-side-by-side {
+    grid-template-columns: 1fr;
+  }
+
+  .ow-spacing-popover {
+    left: 0;
+    right: auto;
+    min-width: min(280px, 90vw);
+  }
+
+  .ow-equation-tab,
+  .ow-goto-tab,
+  .ow-symbol-category-tab,
+  .ow-goto-heading-item,
+  .ow-symbol-btn,
+  .ow-spacing-field input,
+  .ow-spacing-reset,
+  .ow-goto-field input,
+  .ow-symbol-search input,
+  .ow-ribbon-inline-select select,
+  .ow-goto-footer button,
+  .ow-equation-actions button,
+  .ow-compare-actions button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ow-sheet-body[data-columns],
+  .ow-sheet-body[data-columns] .ProseMirror,
+  .ow-page-body[data-columns] {
+    column-count: 1 !important;
+  }
+}

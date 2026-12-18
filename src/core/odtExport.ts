@@ -3,6 +3,12 @@ import type { DocumentComment, PageSetup, TipTapNode } from '../types/document';
 import { BASE_PAGE_DIMENSIONS, bandsCarryAuthor, normalizePageSetup } from './pageSetup';
 import { buildHeaderFooterTabStop } from './odtHeaderFooter';
 import { buildDocumentStylesXml } from './odtDocumentStyles';
+import {
+  buildOdtColumns,
+  buildOdtPageBorder,
+  buildOdtWatermarkHeader,
+  buildOdtWatermarkStyles,
+} from './odtPageLayout';
 import { createChangeRegistry } from './odtChanges';
 import { createOdtNoteRenderer } from './odtNotes';
 import { createOdtCommentRenderer } from './odtComments';
@@ -86,8 +92,19 @@ export async function exportOdtBytes(
   };
   const headerParagraph = bandParagraphXml(normalizedSetup.header, hfCtx, 'Header');
   const footerParagraph = bandParagraphXml(normalizedSetup.footer, hfCtx, 'Footer');
+  const watermarkHeaderXml = normalizedSetup.watermark
+    ? buildOdtWatermarkHeader(normalizedSetup.watermark, pageWidthMm)
+    : '';
+  const watermarkStylesXml = normalizedSetup.watermark
+    ? buildOdtWatermarkStyles(normalizedSetup.watermark)
+    : '';
+  const columnsXml = normalizedSetup.columns ? buildOdtColumns(normalizedSetup.columns) : '';
+  const pageBorderAttrs = normalizedSetup.pageBorder
+    ? buildOdtPageBorder(normalizedSetup.pageBorder)
+    : '';
 
-  const headerXml = headerParagraph ? `<style:header>${headerParagraph}</style:header>` : '';
+  const headerInner = `${headerParagraph}${watermarkHeaderXml}`;
+  const headerXml = headerInner ? `<style:header>${headerInner}</style:header>` : '';
   const footerXml = footerParagraph ? `<style:footer>${footerParagraph}</style:footer>` : '';
 
   // The title page and the even pages may carry bands of their own;
@@ -118,6 +135,9 @@ export async function exportOdtBytes(
     firstFooterXml,
     evenHeaderXml,
     evenFooterXml,
+    columnsXml,
+    pageBorderAttrs,
+    watermarkStylesXml,
   });
   const autoStyles = buildAutoStyles(registry, paragraphRegistry, cellRegistry, columnRegistry);
   const contentXml = buildContentXml(autoStyles, changes.toXml(), bodyChunks);

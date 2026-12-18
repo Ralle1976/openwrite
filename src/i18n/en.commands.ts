@@ -62,4 +62,11 @@ export const enCommands = {
   'cmd.insertFootnote': 'Insert Footnote',
   'cmd.insertBibliography': 'Insert Bibliography',
   'cmd.insertToc': 'Insert Table of Contents',
+  'cmd.goTo': 'Go to page or heading…',
+  'cmd.compareDocs': 'Compare document…',
+  'cmd.insertEquation': 'Insert equation…',
+  'cmd.insertSymbol': 'Insert symbol…',
+  'cmd.subscript': 'Subscript',
+  'cmd.superscript': 'Superscript',
+  'cmd.formattingMarks': 'Toggle formatting marks',
 };

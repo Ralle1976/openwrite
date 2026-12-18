@@ -14,7 +14,9 @@ import {
   PanelTop,
   Quote,
   SeparatorHorizontal,
+  Sigma,
   SlidersHorizontal,
+  Smile,
   Superscript,
   Table as TableIcon,
 } from 'lucide-react';
@@ -31,6 +33,8 @@ export interface RibbonInsertTabProps {
   onEditFooter: () => void;
   onOpenMerge: () => void;
   onOpenLibrary: () => void;
+  onOpenEquation?: () => void;
+  onOpenSymbols?: () => void;
   showReferencesRail?: boolean;
   onToggleReferencesRail?: () => void;
 }
@@ -45,6 +49,8 @@ export const RibbonInsertTab: React.FC<RibbonInsertTabProps> = ({
   onEditFooter,
   onOpenMerge,
   onOpenLibrary,
+  onOpenEquation,
+  onOpenSymbols,
   showReferencesRail = false,
   onToggleReferencesRail,
 }) => {
@@ -176,6 +182,30 @@ export const RibbonInsertTab: React.FC<RibbonInsertTabProps> = ({
           >
             <Minus size={14} />
           </button>
+          {onOpenEquation && (
+            <button
+              type="button"
+              className="ow-tool-btn ow-ribbon-text-btn"
+              disabled={disabled}
+              onClick={onOpenEquation}
+              title={t('ribbon.equationTitle')}
+            >
+              <Sigma size={14} />
+              <span>{t('ribbon.equation')}</span>
+            </button>
+          )}
+          {onOpenSymbols && (
+            <button
+              type="button"
+              className="ow-tool-btn ow-ribbon-text-btn"
+              disabled={disabled}
+              onClick={onOpenSymbols}
+              title={t('ribbon.symbolTitle')}
+            >
+              <Smile size={14} />
+              <span>{t('ribbon.symbol')}</span>
+            </button>
+          )}
         </div>
         <span className="ow-ribbon-group-label">{t('ribbon.group.mediaLinks')}</span>
       </div>

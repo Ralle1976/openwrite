@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Editor } from '@tiptap/react';
-import { Combine, Columns3, Rows3, Split, TableProperties, Trash2 } from 'lucide-react';
+import { ArrowDownAZ, ArrowUpAZ, Combine, Columns3, Rows3, Sigma, Split, TableProperties, Trash2 } from 'lucide-react';
+import { anchorCellColumn, applyFormula, sortTable } from '../../core/tableCalc';
 import { useI18n } from '../../i18n/context';
 import {
   TableAutoFormatMenu,
@@ -142,6 +143,65 @@ export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled
           <TableWidthMenu editor={editor} disabled={disabled} textWidthMm={textWidthMm} />
         </div>
         <span className="ow-ribbon-group-label">{t('ribbon.group.tableStyle')}</span>
+      </div>
+
+      <div className="ow-ribbon-group">
+        <div className="ow-ribbon-group-body">
+          <button
+            type="button"
+            className="ow-tool-btn"
+            disabled={disabled}
+            onClick={() => sortTable(editor, anchorCellColumn(editor), 'asc')}
+            title={t('tableBar.sortAsc')}
+            aria-label={t('tableBar.sortAsc')}
+          >
+            <ArrowUpAZ size={14} />
+          </button>
+          <button
+            type="button"
+            className="ow-tool-btn"
+            disabled={disabled}
+            onClick={() => sortTable(editor, anchorCellColumn(editor), 'desc')}
+            title={t('tableBar.sortDesc')}
+            aria-label={t('tableBar.sortDesc')}
+          >
+            <ArrowDownAZ size={14} />
+          </button>
+          <div className="ow-tool-dropdown">
+            <button
+              type="button"
+              className="ow-tool-btn"
+              disabled={disabled}
+              title={t('tableBar.formulaAria')}
+              aria-label={t('tableBar.formulaAria')}
+              aria-haspopup="true"
+            >
+              <Sigma size={14} />
+            </button>
+            <div className="ow-tool-dropdown-menu" role="menu">
+              {(
+                [
+                  ['SUM', 'tableBar.formulaSum'],
+                  ['AVERAGE', 'tableBar.formulaAvg'],
+                  ['COUNT', 'tableBar.formulaCount'],
+                  ['MIN', 'tableBar.formulaMin'],
+                  ['MAX', 'tableBar.formulaMax'],
+                ] as const
+              ).map(([fn, key]) => (
+                <button
+                  key={fn}
+                  type="button"
+                  role="menuitem"
+                  className="ow-tool-dropdown-item"
+                  onClick={() => applyFormula(editor, fn)}
+                >
+                  {t(key)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <span className="ow-ribbon-group-label">{t('tableBar.formulaAria')}</span>
       </div>
     </>
   );

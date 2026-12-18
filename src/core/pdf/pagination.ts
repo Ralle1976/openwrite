@@ -7,6 +7,7 @@
  * to the next page; only one that is taller than the page itself is placed
  * anyway, so the index always advances and no page break can loop.
  */
+import type { PageBorder, PageWatermark } from '../../types/document';
 import type { LaidBlock } from './layout';
 import type { LaidRow } from './tableLayout';
 
@@ -21,6 +22,12 @@ export interface PdfPageGeometry {
   contentHeight: number;
   headerHeight: number;
   footerHeight: number;
+  columnCount?: number;
+  columnGap?: number;
+  columnDivider?: boolean;
+  columnWidth?: number;
+  watermark?: PageWatermark;
+  pageBorder?: PageBorder;
 }
 
 export interface PlacedBlock {
@@ -35,6 +42,8 @@ export interface PlacedBlock {
   height: number;
   /** The first line or row of the block that this part starts with. */
   start: number;
+  /** 0-based column index on multi-column pages (omitted when 0). */
+  column?: number;
 }
 
 export interface PdfPage {
@@ -87,12 +96,25 @@ export function paginate(blocks: LaidBlock[], geometry: PdfPageGeometry): PdfPag
   const pages: PdfPage[] = [];
   let page: PdfPage = { blocks: [] };
   let used = 0;
+  let column = 0;
+  const columnCount = Math.max(1, geometry.columnCount ?? 1);
   const limit = geometry.contentHeight;
+  const hasBlocksInColumn = () => page.blocks.some((item) => (item.column ?? 0) === column);
 
   const newPage = () => {
     pages.push(page);
     page = { blocks: [] };
+    column = 0;
     used = 0;
+  };
+
+  const advanceFlow = () => {
+    if (column + 1 < columnCount) {
+      column += 1;
+      used = 0;
+    } else {
+      newPage();
+    }
   };
 
   /**
@@ -112,12 +134,12 @@ export function paginate(blocks: LaidBlock[], geometry: PdfPageGeometry): PdfPag
     let index = 0;
     while (index < items.length) {
       if (used + spaceBefore > limit) {
-        newPage();
+        advanceFlow();
         continue;
       }
       let { count, height } = fittingCount(items, index, limit - used - spaceBefore - leadHeight);
-      if (count === 0 && page.blocks.length > 0) {
-        newPage();
+      if (count === 0 && hasBlocksInColumn()) {
+        advanceFlow();
         continue;
       }
       if (count === 0 && spaceBefore > 0) {
@@ -135,6 +157,7 @@ export function paginate(blocks: LaidBlock[], geometry: PdfPageGeometry): PdfPag
         offset: used + spaceBefore,
         height: leadHeight + height,
         start: index,
+        ...(column > 0 ? { column } : {}),
       });
       index += count;
       used += spaceBefore + leadHeight + height;
@@ -144,7 +167,7 @@ export function paginate(blocks: LaidBlock[], geometry: PdfPageGeometry): PdfPag
 
   for (const block of blocks) {
     if (block.kind === 'pageBreak') {
-      if (page.blocks.length > 0) newPage();
+      if (page.blocks.length > 0 || column > 0) newPage();
       continue;
     }
 
@@ -195,7 +218,7 @@ export function paginate(blocks: LaidBlock[], geometry: PdfPageGeometry): PdfPag
     if (block.kind === 'image') {
       let height = block.image.height + (block.image.caption ? 14 : 0);
       if (used + block.spaceBefore + height > limit) {
-        if (page.blocks.length > 0) newPage();
+        if (hasBlocksInColumn()) advanceFlow();
         const free = limit - block.spaceBefore;
         if (height > free && free > 0) {
           const factor = free / height;
@@ -204,14 +227,14 @@ export function paginate(blocks: LaidBlock[], geometry: PdfPageGeometry): PdfPag
           height = free;
         }
       }
-      page.blocks.push({ block, offset: used + block.spaceBefore, height, start: 0 });
+      page.blocks.push({ block, offset: used + block.spaceBefore, height, start: 0, ...(column > 0 ? { column } : {}) });
       used += block.spaceBefore + height + block.spaceAfter;
       continue;
     }
 
     // A horizontal rule.
-    if (used + block.spaceBefore + 1 > limit) newPage();
-    page.blocks.push({ block, offset: used + block.spaceBefore, height: 1, start: 0 });
+    if (used + block.spaceBefore + 1 > limit) advanceFlow();
+    page.blocks.push({ block, offset: used + block.spaceBefore, height: 1, start: 0, ...(column > 0 ? { column } : {}) });
     used += block.spaceBefore + 1 + block.spaceAfter;
   }
 

@@ -286,6 +286,7 @@
         <li><a href="#f-images">Bilder</a></li>
         <li><a href="#f-markdown-shortcuts">Markdown-Zeichen beim Schreiben</a></li>
         <li><a href="#f-clipboard">Ausschneiden, kopieren und einfügen</a></li>
+        <li><a href="#f-equations-symbols">Formeln, Symbole, Formatpinsel und Absatzmarken</a></li>
         </ul>
       </nav>
     <article id="f-typography" aria-labelledby="f-typography-title">
@@ -394,6 +395,17 @@
         <li>Mit <kbd>Ctrl + X</kbd>, <kbd>Ctrl + C</kbd> und <kbd>Ctrl + V</kbd> bleiben Formatierung, Listen und Tabellen erhalten, auch aus anderen Programmen.</li>
       </ol>
     </article>
+    <article id="f-equations-symbols" aria-labelledby="f-equations-symbols-title">
+      <h3 id="f-equations-symbols-title">Formeln, Symbole, Formatpinsel und Absatzmarken</h3>
+      <p class="where"><span class="where-label">Wo:</span> Einfügen → Formel / Sonderzeichen · Start → Schriftart &amp; Absatz</p>
+      <p class="summary">Tief-/Hochstellung, Groß-/Kleinschreibung, Formatpinsel, Formatierungszeichen (<code>¶</code>), Abstände &amp; Einzüge sowie lokale LaTeX-Formeln und Sonderzeichen.</p>
+      <ol class="steps">
+        <li>Wähle unter <code>Start</code> Tiefgestellt (<code>x₂</code>), Hochgestellt (<code>x²</code>), Groß-/Kleinschreibung, den Formatpinsel (einfacher Klick oder Doppelklick-Sperre) oder <code>¶</code> für Formatierungszeichen.</li>
+        <li>Stelle unter <code>Absatzabstände &amp; Einzüge</code> Abstand davor/danach (<code>pt</code>) sowie Erstzeilen-/Hängeeinzug (<code>mm</code>) ein.</li>
+        <li>Wähle <code>Einfügen → Formel…</code> für lokale LaTeX-Formeln als hochaufgelöstes Rasterbild oder <code>Einfügen → Sonderzeichen…</code> für typografische und mathematische Zeichen.</li>
+      </ol>
+    <p class="tip"><strong>Tipp:</strong> Alle Formeln und Sonderzeichen werden 100 % lokal ohne CDN erzeugt und in <code>.docx</code>, <code>.odt</code>, HTML und PDF exportiert.</p>
+    </article>
     </section>,
     <section id="p-layout" aria-labelledby="p-layout-title">
       <h2 id="layout-title">Seitenlayout</h2>
@@ -423,13 +435,13 @@
     <article id="f-page-setup-pro" aria-labelledby="f-page-setup-pro-title">
       <h3 id="f-page-setup-pro-title">Spalten, Wasserzeichen und Seitenrand</h3>
       <p class="where"><span class="where-label">Wo:</span> Layout → Seite einrichten: Spalten, Wasserzeichen und Seitenrand</p>
-      <p class="summary">Spalten, Wasserzeichen und Seitenrand gelten für jede Seite und wandern in den Word- und OpenDocument-Export.</p>
+      <p class="summary">Spalten, Wasserzeichen und Seitenrand gelten für jede Seite und erscheinen in Schreibansicht, Seitenansicht, Druck, PDF, Word und OpenDocument.</p>
       <ol class="steps">
         <li>Spalten: Wähle 1, 2 oder 3 Spalten, einen Abstand von 0 bis 20 mm und optional eine Trennlinie.</li>
         <li>Wasserzeichen: Schalte es ein und gib einen Text bis 200 Zeichen, Winkel, Deckkraft und Farbe an.</li>
         <li>Seitenrand: Wähle Linienart, Linienstärke, Linienfarbe und optional eine Hintergrundfarbe der Seite.</li>
       </ol>
-    <p class="tip"><strong>Tipp:</strong> Seitenansicht, Druck und PDF zeigen Spalten, Wasserzeichen und Seitenrand nicht. Sie stehen in der exportierten <code>.docx</code>- und <code>.odt</code>-Datei.</p>
+    <p class="tip"><strong>Tipp:</strong> Alle Ausgaben — Seitenansicht, Druck, PDF, <code>.docx</code> und <code>.odt</code> — zeigen Spalten, Wasserzeichen und Seitenrand konsistent an.</p>
     </article>
     <article id="f-header-footer" aria-labelledby="f-header-footer-title">
       <h3 id="f-header-footer-title">Kopf- und Fußzeilen</h3>
@@ -515,6 +527,7 @@
         <li><a href="#f-track-changes">Änderungen aufzeichnen</a></li>
         <li><a href="#f-margin-notes">Marginnoten</a></li>
         <li><a href="#f-proofing">Schreibprüfung</a></li>
+        <li><a href="#f-compare-goto">Dokumente vergleichen und Gehe zu</a></li>
         </ul>
       </nav>
     <article id="f-track-changes" aria-labelledby="f-track-changes-title">
@@ -572,6 +585,23 @@
       <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
       <tbody>
         <tr><td><kbd>F7</kbd></td><td>Schreibprüfung öffnen</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-compare-goto" aria-labelledby="f-compare-goto-title">
+      <h3 id="f-compare-goto-title">Dokumente vergleichen und Gehe zu</h3>
+      <p class="where"><span class="where-label">Wo:</span> Überprüfen → Vergleichen… / Gehe zu… (<kbd>Ctrl + G</kbd>)</p>
+      <p class="summary">Vergleiche das aktuelle Dokument lokal mit einer <code>.docx</code>-, <code>.odt</code>-, <code>.md</code>- oder <code>.openwrite.json</code>-Datei, übernimm Abweichungen als Änderungsmarkierungen oder springe direkt zu Seiten und Überschriften.</p>
+      <ol class="steps">
+        <li>Klicke auf <code>Überprüfen → Vergleichen…</code> und wähle eine lokale Vergleichsdatei.</li>
+        <li>Prüfe die Unterschiede nebeneinander oder als Änderungsliste und klicke optional auf <code>Als Änderungsmarkierungen einfügen</code>.</li>
+        <li>Drücke <kbd>Ctrl + G</kbd> oder klicke <code>Gehe zu…</code>, um zu einer Seitennummer oder Überschrift (<code>H1</code>–<code>H3</code>) zu springen.</li>
+      </ol>
+    <table>
+      <caption class="vh">Dokumente vergleichen und Gehe zu: Tastenkürzel</caption>
+      <thead><tr><th scope="col">Taste(n)</th><th scope="col">Aktion</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + G</kbd></td><td>Gehe zu Seite oder Überschrift</td></tr>
       </tbody>
     </table>
     </article>
@@ -736,6 +766,7 @@
         <tr><td><kbd>Ctrl + Alt + M</kbd></td><td>Marginnote aus Auswahl hinzufügen</td></tr>
         <tr><td><kbd>Ctrl + Alt + C</kbd></td><td>Marginnoten ein-/ausblenden</td></tr>
         <tr><td><kbd>F7</kbd></td><td>Schreibprüfung öffnen</td></tr>
+        <tr><td><kbd>Ctrl + G</kbd></td><td>Gehe zu Seite oder Überschrift</td></tr>
         <tr class="group"><th scope="rowgroup" colspan="2">Fußnoten &amp; Quellen</th></tr>
         <tr><td><kbd>Ctrl + Alt + F</kbd></td><td>Fußnote einfügen</td></tr>
         <tr class="group"><th scope="rowgroup" colspan="2">Dateien &amp; Aufbewahrung</th></tr>

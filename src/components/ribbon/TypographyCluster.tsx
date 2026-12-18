@@ -22,7 +22,9 @@ import type { TextAlignment, TextStyleAttributes } from '../../core/typography';
 import type { ResolvedTextStyle } from '../../core/typographySelection';
 import { useI18n } from '../../i18n/context';
 import { TypographyColourField } from '../TypographyColourField';
+import { TypographyExtras } from '../TypographyExtras';
 import { TypographyList } from '../TypographyList';
+import { ParagraphSpacingPopover } from './ParagraphSpacingPopover';
 
 interface TypographyClusterProps {
   editor: Editor;
@@ -42,6 +44,7 @@ interface TypographyClusterProps {
   pickLineHeight: (value: string, viaPointer: boolean) => void;
   toggleAlign: (value: TextAlignment) => void;
   applyTextStyle: (patch: TextStyleAttributes, refocus?: boolean) => void;
+  onOpenSymbols?: () => void;
 }
 
 /**
@@ -66,6 +69,7 @@ export const RibbonTypographyCluster: React.FC<TypographyClusterProps> = ({
   pickLineHeight,
   toggleAlign,
   applyTextStyle,
+  onOpenSymbols,
 }) => {
   const { t } = useI18n();
 
@@ -178,6 +182,8 @@ export const RibbonTypographyCluster: React.FC<TypographyClusterProps> = ({
                   onDialogClosed={() => editor.commands.focus()}
                 />
               </div>
+              <span className="ow-ribbon-mini-sep" aria-hidden="true" />
+              <TypographyExtras editor={editor} disabled={disabled} onOpenSymbols={onOpenSymbols} />
             </div>
           </div>
           <span className="ow-ribbon-group-label">{t('ribbon.group.font')}</span>
@@ -274,6 +280,7 @@ export const RibbonTypographyCluster: React.FC<TypographyClusterProps> = ({
                 disabled={!inText}
                 onPick={pickLineHeight}
               />
+              <ParagraphSpacingPopover editor={editor} disabled={!inText} />
             </div>
           </div>
           <span className="ow-ribbon-group-label">{t('ribbon.group.paragraph')}</span>

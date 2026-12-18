@@ -10,26 +10,30 @@ import {
   Smile,
 } from 'lucide-react';
 import { changeCaseCommand, type CaseMode } from '../core/changeCase';
-import { captureFormat, applyFormat, hasCapturedFormat } from '../core/formatPainter';
+import { captureFormat, applyFormat, type CapturedFormat } from '../core/formatPainter';
+import { isFormattingMarksEnabled, setFormattingMarksEnabled } from '../extensions/formattingMarks';
 import { SymbolPickerModal } from './SymbolPickerModal';
 
 interface TypographyExtrasProps {
   editor: Editor | null;
   disabled?: boolean;
+  onOpenSymbols?: () => void;
 }
 
 export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
   editor,
   disabled,
+  onOpenSymbols,
 }) => {
   const { t } = useI18n();
   const [formatPainterActive, setFormatPainterActive] = useState(false);
   const [formatPainterLocked, setFormatPainterLocked] = useState(false);
-  const [capturedFormat, setCapturedFormat] = useState<any>(null);
-  const [formattingMarksEnabled, setFormattingMarksEnabled] = useState(false);
+  const [capturedFormat, setCapturedFormat] = useState<CapturedFormat | null>(null);
   const [showSymbolPicker, setShowSymbolPicker] = useState(false);
   const [changeCaseMenu, setChangeCaseMenu] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const formattingMarksEnabled = editor ? isFormattingMarksEnabled(editor.state) : false;
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -42,24 +46,42 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Apply painted format when the user finishes selecting/clicking inside the editor
+  useEffect(() => {
+    if (!editor || !formatPainterActive || !capturedFormat) return;
+    const dom = editor.view?.dom;
+    if (!dom) return;
+
+    const handlePaintTarget = () => {
+      applyFormat(editor, capturedFormat);
+      if (!formatPainterLocked) {
+        setFormatPainterActive(false);
+        setCapturedFormat(null);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setFormatPainterLocked(false);
+        setFormatPainterActive(false);
+        setCapturedFormat(null);
+      }
+    };
+
+    dom.addEventListener('mouseup', handlePaintTarget);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      dom.removeEventListener('mouseup', handlePaintTarget);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [editor, formatPainterActive, formatPainterLocked, capturedFormat]);
+
   if (!editor) return null;
 
-  const handleFormatPainterClick = (_e: React.MouseEvent) => {
-    if (formatPainterLocked) {
+  const handleFormatPainterClick = () => {
+    if (formatPainterActive || formatPainterLocked) {
       setFormatPainterLocked(false);
       setFormatPainterActive(false);
       setCapturedFormat(null);
-      return;
-    }
-
-    if (formatPainterActive) {
-      const format = capturedFormat;
-      if (format && applyFormat(editor, format)) {
-        if (!formatPainterLocked) {
-          setFormatPainterActive(false);
-          setCapturedFormat(null);
-        }
-      }
       return;
     }
 
@@ -91,6 +113,8 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
         type="button"
         className={`ow-tool-btn ${editor.isActive('subscript') ? 'is-active' : ''}`}
         disabled={disabled}
+        aria-pressed={editor.isActive('subscript')}
+        aria-label={t('typography.subscript')}
         onClick={() => editor.chain().focus().toggleSubscript().run()}
         title={t('typography.subscript')}
       >
@@ -102,6 +126,8 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
         type="button"
         className={`ow-tool-btn ${editor.isActive('superscript') ? 'is-active' : ''}`}
         disabled={disabled}
+        aria-pressed={editor.isActive('superscript')}
+        aria-label={t('typography.superscript')}
         onClick={() => editor.chain().focus().toggleSuperscript().run()}
         title={t('typography.superscript')}
       >
@@ -117,6 +143,7 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
           onClick={() => setChangeCaseMenu(changeCaseMenu ? null : 'case')}
           aria-expanded={Boolean(changeCaseMenu)}
           aria-haspopup="true"
+          aria-label={t('typography.changeCase')}
           title={t('typography.changeCase')}
         >
           <Type size={14} />
@@ -155,7 +182,9 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
       <button
         type="button"
         className={`ow-tool-btn ${formatPainterActive ? 'is-active' : ''} ${formatPainterLocked ? 'is-locked' : ''}`}
-        disabled={disabled || !hasCapturedFormat(capturedFormat)}
+        disabled={disabled}
+        aria-pressed={formatPainterActive}
+        aria-label={t('typography.formatPainterTitle')}
         onClick={handleFormatPainterClick}
         onDoubleClick={handleFormatPainterDoubleClick}
         title={t('typography.formatPainterTitle')}
@@ -168,7 +197,9 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
         type="button"
         className={`ow-tool-btn ${formattingMarksEnabled ? 'is-active' : ''}`}
         disabled={disabled}
-        onClick={() => setFormattingMarksEnabled(!formattingMarksEnabled)}
+        aria-pressed={formattingMarksEnabled}
+        aria-label={t('typography.formattingMarksTitle')}
+        onClick={() => setFormattingMarksEnabled(editor, !formattingMarksEnabled)}
         title={t('typography.formattingMarksTitle')}
       >
         <Pilcrow size={14} />
@@ -179,14 +210,15 @@ export const TypographyExtras: React.FC<TypographyExtrasProps> = ({
         type="button"
         className={`ow-tool-btn ${showSymbolPicker ? 'is-active' : ''}`}
         disabled={disabled}
-        onClick={() => setShowSymbolPicker(!showSymbolPicker)}
+        aria-label={t('typography.symbolsTitle')}
+        onClick={() => (onOpenSymbols ? onOpenSymbols() : setShowSymbolPicker(!showSymbolPicker))}
         title={t('typography.symbolsTitle')}
       >
         <Smile size={14} />
       </button>
 
-      {/* Symbol Picker Modal */}
-      {showSymbolPicker && (
+      {/* Fallback Symbol Picker Modal when opened outside Ribbon/AppModals */}
+      {!onOpenSymbols && showSymbolPicker && (
         <SymbolPickerModal
           editor={editor}
           onClose={() => setShowSymbolPicker(false)}

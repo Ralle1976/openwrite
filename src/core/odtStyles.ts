@@ -45,9 +45,11 @@ export function createInlineStyleRegistry(): InlineStyleRegistry {
     const italic = hasMark(marks, 'italic');
     const underline = hasMark(marks, 'underline');
     const strike = hasMark(marks, 'strike');
+    const subscript = hasMark(marks, 'subscript');
+    const superscript = hasMark(marks, 'superscript');
     const code = hasMark(marks, 'code');
     const typography = readTextStyle(marks);
-    if (!bold && !italic && !underline && !strike && !code && isEmptyTextStyle(typography)) {
+    if (!bold && !italic && !underline && !strike && !subscript && !superscript && !code && isEmptyTextStyle(typography)) {
       return null;
     }
 
@@ -56,6 +58,8 @@ export function createInlineStyleRegistry(): InlineStyleRegistry {
       italic ? 'i' : '',
       underline ? 'u' : '',
       strike ? 's' : '',
+      subscript ? '_sub' : '',
+      superscript ? '_sup' : '',
       code ? 'c' : '',
       typography.fontFamily ? `_f${styleIdPart(typography.fontFamily)}` : '',
       typography.fontSize ? `_s${typography.fontSize}` : '',
@@ -80,6 +84,8 @@ export function createInlineStyleRegistry(): InlineStyleRegistry {
         attrs.set('style:text-line-through-style', 'solid');
         attrs.set('style:text-line-through-type', 'single');
       }
+      if (subscript) attrs.set('style:text-position', 'sub 58%');
+      else if (superscript) attrs.set('style:text-position', 'super 58%');
       if (code) {
         attrs.set('fo:font-family', 'Consolas, monospace');
         attrs.set('style:font-family-generic', 'modern');
@@ -119,13 +125,35 @@ export function createParagraphStyleRegistry(): ParagraphStyleRegistry {
   const getStyleName = (baseStyle: string, attrs?: Record<string, unknown>): string => {
     const align = normalizeTextAlign(attrs?.textAlign);
     const lineHeight = normalizeLineHeight(attrs?.lineHeight);
-    if (!align && !lineHeight) return baseStyle;
+    const spaceBefore = typeof attrs?.spaceBefore === 'number' && attrs.spaceBefore >= 0 ? Math.round(attrs.spaceBefore) : null;
+    const spaceAfter = typeof attrs?.spaceAfter === 'number' && attrs.spaceAfter >= 0 ? Math.round(attrs.spaceAfter) : null;
+    const firstLine = typeof attrs?.firstLineIndent === 'number' && attrs.firstLineIndent !== 0 ? Math.round(attrs.firstLineIndent * 10) / 10 : null;
+    const hanging = typeof attrs?.hangingIndent === 'number' && attrs.hangingIndent > 0 ? Math.round(attrs.hangingIndent * 10) / 10 : null;
+    if (!align && !lineHeight && spaceBefore === null && spaceAfter === null && firstLine === null && hanging === null) {
+      return baseStyle;
+    }
 
-    const key = `${baseStyle}_${align ?? ''}${lineHeight ? `_lh${Math.round(lineHeight * 100)}` : ''}`;
+    const key = [
+      baseStyle,
+      align ?? '',
+      lineHeight ? `lh${Math.round(lineHeight * 100)}` : '',
+      spaceBefore !== null ? `sb${spaceBefore}` : '',
+      spaceAfter !== null ? `sa${spaceAfter}` : '',
+      firstLine !== null ? `fi${String(firstLine).replace('-', 'n').replace('.', '_')}` : '',
+      hanging !== null ? `hi${String(hanging).replace('.', '_')}` : '',
+    ].filter(Boolean).join('_');
     if (!styles.has(key)) {
       const props: string[] = [];
       if (align) props.push(`fo:text-align="${align}"`);
       if (lineHeight) props.push(`fo:line-height="${odtLineHeight(lineHeight)}"`);
+      if (spaceBefore !== null) props.push(`fo:margin-top="${spaceBefore}pt"`);
+      if (spaceAfter !== null) props.push(`fo:margin-bottom="${spaceAfter}pt"`);
+      if (hanging !== null) {
+        props.push(`fo:margin-left="${hanging}mm"`);
+        props.push(`fo:text-indent="-${hanging}mm"`);
+      } else if (firstLine !== null) {
+        props.push(`fo:text-indent="${firstLine}mm"`);
+      }
       styles.set(
         key,
         `<style:style style:name="${key}" style:family="paragraph" style:parent-style-name="${baseStyle}"><style:paragraph-properties ${props.join(' ')}/></style:style>`,

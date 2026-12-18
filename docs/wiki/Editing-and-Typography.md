@@ -131,3 +131,20 @@ The three buttons of the clipboard work with plain text. The keyboard shortcuts 
 1. Markiere Text und wähle Ausschneiden oder Kopieren: Der Text kommt als reiner Text in die Zwischenablage des Systems. / Select text and choose Cut or Copy: the text goes into the system clipboard as plain text.
 2. Einfügen liest die Zwischenablage aus und setzt den Text ohne Formatierung an den Cursor. Der Browser fragt vorher nach der Erlaubnis. / Paste reads the clipboard and puts the text at the cursor without formatting. The browser asks for permission first.
 3. Mit `Ctrl + X`, `Ctrl + C` und `Ctrl + V` bleiben Formatierung, Listen und Tabellen erhalten, auch aus anderen Programmen. / With `Ctrl + X`, `Ctrl + C` and `Ctrl + V`, formatting, lists and tables survive, also from other programs.
+
+---
+
+## Formeln, Symbole und Formatierungshilfen / Equations, Symbols and Formatting Aids {#f-equations-symbols}
+
+Tief-/Hochstellung, Groß-/Kleinschreibung, Formatpinsel, Formatierungszeichen (`¶`), Abstände & Einzüge sowie lokale LaTeX-Formeln und Sonderzeichen.
+
+Subscript, superscript, change case, format painter, non-printing formatting marks (`¶`), spacing & indents, plus offline LaTeX equations and special symbols.
+
+**Wo:** Einfügen → Formel / Sonderzeichen · Start → Schriftart & Absatz / Insert → Equation / Symbol · Home → Font & Paragraph
+
+### Schritte / Steps
+1. Wähle unter `Start` Tiefgestellt (`x₂`), Hochgestellt (`x²`), Groß-/Kleinschreibung, den Formatpinsel (einfacher Klick oder Doppelklick-Sperre) oder `¶` für Formatierungszeichen. / In `Home`, use Subscript (`x₂`), Superscript (`x²`), Change Case, Format Painter (single click or double-click lock), or `¶` for Formatting Marks.
+2. Stelle unter `Absatzabstände & Einzüge` Abstand davor/danach (`pt`) sowie Erstzeilen-/Hängeeinzug (`mm`) ein. / Open `Paragraph Spacing & Indents` to set before/after spacing (`pt`) and first-line or hanging indents (`mm`).
+3. Wähle `Einfügen → Formel…` für lokale LaTeX-Formeln als hochaufgelöstes Rasterbild oder `Einfügen → Sonderzeichen…` für typografische und mathematische Zeichen. / Choose `Insert → Equation…` to render offline LaTeX formulas into the document or `Insert → Symbol…` to pick currency, math, or typographic symbols.
+
+**Tipp:** Alle Formeln und Sonderzeichen werden 100 % lokal ohne CDN erzeugt und in `.docx`, `.odt`, HTML und PDF exportiert. / All equations and symbols work 100% locally with zero CDN calls and export to `.docx`, `.odt`, HTML and PDF.

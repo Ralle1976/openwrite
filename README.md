@@ -49,6 +49,7 @@ OpenWrite is built in a clean-room React, TypeScript, and TipTap (ProseMirror) a
 - **100% Client-Side Interoperability**:
   - Import `.docx` (`mammoth`, with the typography of the file's named styles under its paragraphs), `.odt` (native ODF ZIP/XML parser), `.md` (`marked`), `.html`, and `.json` sidecars.
   - Export `.docx` (`docx`), `.odt` (native ODF ZIP/XML generator), `.md`, standalone `.html`, and `.json`.
+- **Wave W4 Word Pro Parity**: 1–3 column page layouts, diagonal watermarks, page borders/tints (live across Write mode, Paged Preview, Print, PDF, `.docx`, and `.odt`), Format Painter, Subscript/Superscript, Change Case, reactive Formatting Marks (`¶`), Paragraph Spacing & Indents, `Ctrl+G` Go To page/heading navigation, offline Symbol Picker, local Document Comparison (with atomic tracked-change diff insertion), Table Sort & `ABOVE` formulas, and offline LaTeX Equations rendered locally as crisp raster blocks.
 
 ---
 

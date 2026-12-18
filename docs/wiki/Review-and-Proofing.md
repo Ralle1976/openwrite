@@ -67,3 +67,21 @@ The proofing marks misspelt words and confusable words and proposes corrections.
 
 **Tastenkürzel / Shortcuts:**
 - `F7` – Schreibprüfung öffnen / Open the proofing panel
+
+---
+
+## Dokumentvergleich und Gehe zu / Compare Documents and Go To {#f-compare-goto}
+
+Vergleiche das aktuelle Dokument lokal mit einer `.docx`-, `.odt`-, `.md`- oder `.openwrite.json`-Datei, übernimm Abweichungen als Änderungsmarkierungen oder springe direkt zu Seiten und Überschriften.
+
+Compare the active document locally against a `.docx`, `.odt`, `.md`, or `.openwrite.json` file, insert differences as tracked changes, or jump straight to pages and headings.
+
+**Wo:** Überprüfen → Vergleichen… / Gehe zu… (`Ctrl + G`) / Review → Compare… / Go To… (`Ctrl + G`)
+
+### Schritte / Steps
+1. Klicke auf `Überprüfen → Vergleichen…` und wähle eine lokale Vergleichsdatei. / Open `Review → Compare…` and choose a second local document.
+2. Prüfe die Unterschiede nebeneinander oder als Änderungsliste und klicke optional auf `Als Änderungsmarkierungen einfügen`. / Inspect differences side by side or unified, and optionally apply `Insert as Tracked Changes`.
+3. Drücke `Ctrl + G` oder klicke `Gehe zu…`, um zu einer Seitennummer oder Überschrift (`H1`–`H3`) zu springen. / Press `Ctrl + G` or choose `Go To…` to jump directly to a rendered page number or `H1`–`H3` heading.
+
+**Tastenkürzel / Shortcuts:**
+- `Ctrl + G` – Gehe zu Seite oder Überschrift / Go to page or heading

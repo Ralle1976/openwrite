@@ -5,10 +5,16 @@
  * Watermark is rendered as a TextWatermark in the default header.
  */
 
-import { Document, Header, Paragraph } from 'docx';
+import { BorderStyle, Document, Header, Paragraph } from 'docx';
 import { TextWatermark, WatermarkLayout } from 'docx/watermarks';
 import type { PageSetup, PageColumns, PageWatermark, PageBorder } from '../types/document';
 import { mmToTwips } from './docxContent';
+
+function mapPageBorderStyle(style: PageBorder['style']) {
+  if (style === 'dashed') return BorderStyle.DASHED;
+  if (style === 'dotted') return BorderStyle.DOTTED;
+  return BorderStyle.SINGLE;
+}
 
 /** Add column layout to section properties. */
 export function applyDocxColumns(sectionProps: any, columns: PageColumns): void {
@@ -22,42 +28,47 @@ export function applyDocxColumns(sectionProps: any, columns: PageColumns): void 
 
 /** Add page border to section properties. */
 export function applyDocxPageBorder(sectionProps: any, border: PageBorder): void {
-  const widthTwips = Math.round(border.widthPt * 20); // pt to twips (1pt = 20 twips)
+  const borderStyle = mapPageBorderStyle(border.style);
+  const sizeEighths = Math.max(4, Math.round(border.widthPt * 8));
+  const colorHex = border.color.replace('#', '').toUpperCase();
+  const side = { style: borderStyle, size: sizeEighths, color: colorHex, space: 24 };
 
   sectionProps.page = {
     ...(sectionProps.page ?? {}),
     borders: {
-      top: { style: border.style, size: widthTwips, color: border.color.replace('#', '') },
-      bottom: { style: border.style, size: widthTwips, color: border.color.replace('#', '') },
-      left: { style: border.style, size: widthTwips, color: border.color.replace('#', '') },
-      right: { style: border.style, size: widthTwips, color: border.color.replace('#', '') },
+      top: side,
+      bottom: side,
+      left: side,
+      right: side,
     },
   };
+}
 
-  // Page tint (background color) is not directly supported in section properties
-  // It would require a shape in the background - skip for now as it's optional
+/** Create a watermark paragraph when watermark text is non-empty. */
+export function watermarkParagraph(watermark: PageWatermark): Paragraph | null {
+  if (!watermark.text.trim()) return null;
+  const layout: WatermarkLayout = watermark.angle === 0 || watermark.angle === 180 ? 'horizontal' : 'diagonal';
+  const rotation = watermark.angle !== 45 && watermark.angle !== -45 ? watermark.angle : undefined;
+
+  return new Paragraph({
+    children: [
+      new TextWatermark({
+        text: watermark.text,
+        font: 'Calibri',
+        color: watermark.color.replace('#', ''),
+        opacity: watermark.opacity,
+        layout,
+        rotation,
+      }),
+    ],
+  });
 }
 
 /** Create a header with watermark for the section. */
 export function createWatermarkHeader(watermark: PageWatermark): Header {
-  const layout: WatermarkLayout = watermark.angle === 0 || watermark.angle === 180 ? 'horizontal' : 'diagonal';
-  const rotation = watermark.angle !== 45 && watermark.angle !== -45 ? watermark.angle : undefined;
-
+  const paragraph = watermarkParagraph(watermark);
   return new Header({
-    children: [
-      new Paragraph({
-        children: [
-          new TextWatermark({
-            text: watermark.text,
-            font: 'Calibri',
-            color: watermark.color.replace('#', ''),
-            opacity: watermark.opacity,
-            layout,
-            rotation,
-          }),
-        ],
-      }),
-    ],
+    children: paragraph ? [paragraph] : [],
   });
 }
 

@@ -153,4 +153,26 @@ export const enRibbon = {
   'clearAll.confirm': 'Delete everything',
   'clearAll.cancel': 'Keep working',
 
+  // Wave 4 Ribbon controls (Equation, Symbol, Columns, Spacing, Compare, Go To)
+  'ribbon.equation': 'Equation',
+  'ribbon.equationTitle': 'Insert math equation (LaTeX)',
+  'ribbon.symbol': 'Symbol',
+  'ribbon.symbolTitle': 'Insert special symbol',
+  'ribbon.columns': 'Columns',
+  'ribbon.columnsAria': 'Page column count',
+  'ribbon.compareDocs': 'Compare…',
+  'ribbon.compareDocsTitle': 'Compare with another local document',
+  'ribbon.goTo': 'Go to…',
+  'ribbon.goToTitle': 'Go to page or heading (Ctrl+G)',
+  'ribbon.group.compareNav': 'Compare & Go To',
+  'ribbon.spacing': 'Spacing',
+  'ribbon.spacingTitle': 'Paragraph spacing and indents',
+  'ribbon.spaceBefore': 'Space before (pt)',
+  'ribbon.spaceAfter': 'Space after (pt)',
+  'ribbon.firstLineIndent': 'First line indent (mm)',
+  'ribbon.hangingIndent': 'Hanging indent (mm)',
+  'ribbon.resetSpacing': 'Reset spacing & indents',
+  'ribbon.watermarkActive': 'Watermark',
+  'ribbon.pageBorderActive': 'Border',
+
 };

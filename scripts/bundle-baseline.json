@@ -1,12 +1,15 @@
 {
   "budget": 10,
   "files": {
-    "docxCodec": 146676,
-    "exportPdf": 11640,
+    "CompareDocsModal": 1589,
+    "EquationModal": 2829,
+    "docxCodec": 149278,
+    "exportPdf": 12783,
     "importPageSetup": 2582,
-    "entry": 382373,
-    "nspell": 4475,
-    "jszip.min": 30392,
-    "odtCodec": 16211
+    "nspell": 4474,
+    "entry": 396844,
+    "jszip.min": 30390,
+    "katex": 77961,
+    "odtCodec": 17298
   }
 }

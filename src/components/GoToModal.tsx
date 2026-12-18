@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { normalizePageSetup } from '../core/pageSetup';
+import { paginateHtmlBlocks, splitTopLevelHtmlBlocks } from '../core/pagination';
 import { useI18n } from '../i18n/context';
+import type { PageSetup } from '../types/document';
 import { SuiteModal } from './SuiteModal';
 
 interface GoToModalProps {
   editor: any;
-  pageSetup: any;
+  pageSetup?: PageSetup;
   onClose: () => void;
 }
 
@@ -14,6 +17,7 @@ interface HeadingItem {
   text: string;
   page: number;
   index: number;
+  pos: number;
 }
 
 export const GoToModal: React.FC<GoToModalProps> = ({
@@ -23,48 +27,80 @@ export const GoToModal: React.FC<GoToModalProps> = ({
 }) => {
   const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<'page' | 'heading'>('page');
-  const [pageInput, setPageInput] = useState('');
+  const [pageInput, setPageInput] = useState('1');
   const [headings, setHeadings] = useState<HeadingItem[]>([]);
+  const [pagePositions, setPagePositions] = useState<number[]>([1]);
   const [selectedHeadingIndex, setSelectedHeadingIndex] = useState(-1);
   const [totalPages, setTotalPages] = useState(1);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Extract headings and compute page numbers
+  // Compute deterministic page slices + exact heading ProseMirror offsets
   useEffect(() => {
-    const extracted: HeadingItem[] = [];
-    let headingIndex = 0;
+    if (!editor?.state?.doc) return;
+    const setup = normalizePageSetup(pageSetup);
+    const html = typeof editor.getHTML === 'function' ? editor.getHTML() : '';
+    const blocks = splitTopLevelHtmlBlocks(html);
+    const pages = paginateHtmlBlocks(blocks, setup);
+    setTotalPages(Math.max(1, pages.length));
 
-    function walk(node: any, page: number = 1) {
-      if (node.type === 'heading' && node.attrs?.level >= 1 && node.attrs?.level <= 3) {
-        const text = getTextContent(node) ?? '';
-        if (text.trim()) {
-          extracted.push({
-            id: node.attrs?.id ?? `heading-${headingIndex}`,
-            level: node.attrs.level,
-            text: text.trim(),
-            page,
-            index: headingIndex,
-          });
-          headingIndex++;
+    // Record exact ProseMirror positions of top-level blocks and H1-H3 headings
+    const docHeadings: Array<{ level: 1 | 2 | 3; text: string; pos: number }> = [];
+    const topPositions: Array<{ text: string; pos: number }> = [];
+    editor.state.doc.forEach((node: any, offset: number) => {
+      const text = (node.textContent ?? '').trim();
+      topPositions.push({ text, pos: offset + 1 });
+    });
+    editor.state.doc.descendants((node: any, pos: number) => {
+      if (node.type.name === 'heading' && node.attrs?.level >= 1 && node.attrs?.level <= 3) {
+        const text = (node.textContent ?? '').trim();
+        if (text) {
+          docHeadings.push({ level: node.attrs.level, text, pos: pos + 1 });
         }
       }
-      if (node.content) {
-        for (const child of node.content) {
-          walk(child, page);
+      return true;
+    });
+
+    // Map each paginated HTML heading back to its page number in sequence
+    const headingPageMap = new Map<number, number>();
+    let hOrdinal = 0;
+    const computedPagePositions: number[] = [];
+    let topCursor = 0;
+    for (const p of pages) {
+      let pagePos = topPositions[Math.min(topCursor, Math.max(0, topPositions.length - 1))]?.pos ?? 1;
+      let matchedFirst = false;
+      for (const blockHtml of p.htmlBlocks) {
+        const plain = blockHtml.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        if (!matchedFirst && plain) {
+          const foundIdx = topPositions.findIndex(
+            (item, idx) => idx >= topCursor && item.text.replace(/\s+/g, ' ').trim() === plain,
+          );
+          if (foundIdx >= 0) {
+            pagePos = topPositions[foundIdx]!.pos;
+            topCursor = foundIdx + 1;
+            matchedFirst = true;
+          }
+        }
+        const headingMatches = blockHtml.match(/<h[1-3]\b/gi);
+        if (headingMatches) {
+          for (let k = 0; k < headingMatches.length; k += 1) {
+            headingPageMap.set(hOrdinal++, p.pageNumber);
+          }
         }
       }
+      computedPagePositions.push(pagePos);
     }
 
-    walk(editor.state.doc);
-    setHeadings(extracted);
-
-    // Estimate total pages from pagination
-    // This is a rough estimate - in reality we'd use the paginator
-    const pageSize = pageSetup?.pageSize === 'A4' ? 297 : 279.4;
-    const margins = pageSetup?.marginsMm ?? { top: 18, bottom: 18 };
-    const contentHeight = pageSize - margins.top - margins.bottom;
-    const estimatedPages = Math.max(1, Math.ceil(extracted.length * 1.5 / (contentHeight / 20)));
-    setTotalPages(estimatedPages);
+    setPagePositions(computedPagePositions.length > 0 ? computedPagePositions : [1]);
+    setHeadings(
+      docHeadings.map((h, idx) => ({
+        id: `heading-${idx}`,
+        level: h.level,
+        text: h.text,
+        page: headingPageMap.get(idx) ?? 1,
+        index: idx,
+        pos: h.pos,
+      })),
+    );
   }, [editor, pageSetup]);
 
   useEffect(() => {
@@ -77,10 +113,15 @@ export const GoToModal: React.FC<GoToModalProps> = ({
     const pageNum = parseInt(pageInput, 10);
     if (isNaN(pageNum) || pageNum < 1 || pageNum > totalPages) return;
 
-    // Navigate to page - scroll to the page in paged preview or find position in write mode
-    // For now, we'll use a simple approach
-    const targetPos = estimatePositionForPage(pageNum, editor.state.doc);
-    editor.chain().focus().setTextSelection(targetPos).scrollIntoView().run();
+    const previewCards = typeof document !== 'undefined' ? document.querySelectorAll('.ow-page-card') : null;
+    const card = previewCards?.[pageNum - 1] as HTMLElement | undefined;
+    if (card && typeof card.scrollIntoView === 'function') {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (editor?.chain) {
+      const targetPos = pagePositions[pageNum - 1] ?? 1;
+      editor.chain().focus().setTextSelection(targetPos).scrollIntoView().run();
+    }
     onClose();
   };
 
@@ -88,10 +129,8 @@ export const GoToModal: React.FC<GoToModalProps> = ({
     const heading = headings[index];
     if (!heading) return;
 
-    // Navigate to heading
-    const targetPos = findHeadingPosition(editor.state.doc, heading.id);
-    if (targetPos !== -1) {
-      editor.chain().focus().setTextSelection(targetPos).scrollIntoView().run();
+    if (editor?.chain) {
+      editor.chain().focus().setTextSelection(heading.pos).scrollIntoView().run();
     }
     onClose();
   };
@@ -208,57 +247,3 @@ export const GoToModal: React.FC<GoToModalProps> = ({
     </SuiteModal>
   );
 };
-
-/** Estimate document position for a given page number. */
-function estimatePositionForPage(pageNum: number, doc: any): number {
-  // Rough estimation: each page holds ~40 lines, each paragraph ~5 lines
-  // This is a placeholder - real implementation would use paginator
-  const paragraphs: any[] = [];
-  doc.descendants((node: any) => {
-    if (node.type.name === 'paragraph' || node.type.name === 'heading') {
-      paragraphs.push(node);
-    }
-    return true;
-  });
-
-  const parasPerPage = 8;
-  const targetIndex = (pageNum - 1) * parasPerPage;
-  if (targetIndex >= paragraphs.length) return doc.content.size - 1;
-
-  // Find position of that paragraph
-  let pos = 0;
-  let found = false;
-  doc.descendants((node: any, p: number) => {
-    if (!found && (node.type.name === 'paragraph' || node.type.name === 'heading')) {
-      if (paragraphs.indexOf(node) === targetIndex) {
-        pos = p;
-        found = true;
-        return false;
-      }
-    }
-    return true;
-  });
-  return pos;
-}
-
-/** Find position of a heading by ID. */
-function findHeadingPosition(doc: any, headingId: string): number {
-  let pos = -1;
-  doc.descendants((node: any, p: number) => {
-    if (node.type.name === 'heading' && node.attrs?.id === headingId) {
-      pos = p;
-      return false;
-    }
-    return true;
-  });
-  return pos;
-}
-
-/** Get text content from a TipTap node recursively. */
-function getTextContent(node: any): string {
-  if (node.text) return node.text;
-  if (node.content) {
-    return node.content.map(getTextContent).join('');
-  }
-  return '';
-}

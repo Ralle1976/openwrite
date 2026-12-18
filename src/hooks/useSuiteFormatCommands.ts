@@ -1,4 +1,5 @@
 import type { SuiteCommand } from '../core/commands';
+import { isFormattingMarksEnabled, setFormattingMarksEnabled } from '../extensions/formattingMarks';
 import type { I18nContextValue } from '../i18n/context';
 import type { SuiteCommandsContext } from './suiteCommandContext';
 
@@ -67,6 +68,30 @@ export function formatCommands(
       passiveShortcut: true,
       keywords: ['underline', 'u', 'format'],
       run: () => editor?.chain().focus().toggleUnderline().run(),
+    },
+    {
+      id: 'format.subscript',
+      label: t('cmd.subscript'),
+      group: t('cmd.group.editing'),
+      keywords: ['subscript', 'tiefgestellt', 'math'],
+      run: () => editor?.chain().focus().toggleSubscript().run(),
+    },
+    {
+      id: 'format.superscript',
+      label: t('cmd.superscript'),
+      group: t('cmd.group.editing'),
+      keywords: ['superscript', 'hochgestellt', 'math'],
+      run: () => editor?.chain().focus().toggleSuperscript().run(),
+    },
+    {
+      id: 'view.formattingMarks',
+      label: t('cmd.formattingMarks'),
+      group: t('cmd.group.navigation'),
+      keywords: ['formatting', 'marks', 'pilcrow', 'formatierungszeichen'],
+      run: () => {
+        if (!editor) return;
+        setFormattingMarksEnabled(editor, !isFormattingMarksEnabled(editor.state));
+      },
     },
     {
       id: 'format.undo',

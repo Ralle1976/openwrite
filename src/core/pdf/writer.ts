@@ -147,6 +147,36 @@ export class ContentStream {
     );
   }
 
+  /** Draw a centered, rotated watermark/callout text blended with white by `opacity`. */
+  drawRotatedText(
+    cx: number,
+    cy: number,
+    angleDeg: number,
+    text: string,
+    fontKey: string,
+    size: number,
+    color: PdfColor,
+    opacity = 1,
+    estimatedWidth = 0,
+  ): void {
+    if (!text) return;
+    const alpha = Math.max(0.03, Math.min(1, opacity));
+    const r = 1 - (1 - color.r) * alpha;
+    const g = 1 - (1 - color.g) * alpha;
+    const b = 1 - (1 - color.b) * alpha;
+    const rad = (-angleDeg * Math.PI) / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    const tx = cx - (estimatedWidth / 2) * cos + (size * 0.35) * sin;
+    const ty = this.toPdfY(cy) - (estimatedWidth / 2) * sin - (size * 0.35) * cos;
+    this.parts.push(
+      `BT ${formatNumber(r)} ${formatNumber(g)} ${formatNumber(b)} rg ` +
+        `/${fontKey} ${formatNumber(size)} Tf ` +
+        `${formatNumber(cos)} ${formatNumber(sin)} ${formatNumber(-sin)} ${formatNumber(cos)} ${formatNumber(tx)} ${formatNumber(ty)} Tm ` +
+        `(${pdfLiteralString(text)}) Tj ET\n`,
+    );
+  }
+
   /** Draw a filled rectangle; `y` is its top edge. */
   fillRect(x: number, y: number, width: number, height: number, color: PdfColor): void {
     this.parts.push(
@@ -163,11 +193,14 @@ export class ContentStream {
     height: number,
     color: PdfColor,
     lineWidth = 0.5,
+    dash?: number[],
   ): void {
-    this.parts.push(
+    const body =
       `${formatNumber(color.r)} ${formatNumber(color.g)} ${formatNumber(color.b)} RG ` +
-        `${formatNumber(lineWidth)} w ` +
-        `${formatNumber(x)} ${formatNumber(this.toPdfY(y + height))} ${formatNumber(width)} ${formatNumber(height)} re S\n`,
+      `${formatNumber(lineWidth)} w ` +
+      `${formatNumber(x)} ${formatNumber(this.toPdfY(y + height))} ${formatNumber(width)} ${formatNumber(height)} re S\n`;
+    this.parts.push(
+      dash && dash.length > 0 ? `q [${dash.map(formatNumber).join(' ')}] 0 d ${body}Q\n` : body,
     );
   }
 
@@ -179,11 +212,14 @@ export class ContentStream {
     y2: number,
     color: PdfColor,
     lineWidth = 0.5,
+    dash?: number[],
   ): void {
-    this.parts.push(
+    const body =
       `${formatNumber(color.r)} ${formatNumber(color.g)} ${formatNumber(color.b)} RG ` +
-        `${formatNumber(lineWidth)} w ` +
-        `${formatNumber(x1)} ${formatNumber(this.toPdfY(y1))} m ${formatNumber(x2)} ${formatNumber(this.toPdfY(y2))} l S\n`,
+      `${formatNumber(lineWidth)} w ` +
+      `${formatNumber(x1)} ${formatNumber(this.toPdfY(y1))} m ${formatNumber(x2)} ${formatNumber(this.toPdfY(y2))} l S\n`;
+    this.parts.push(
+      dash && dash.length > 0 ? `q [${dash.map(formatNumber).join(' ')}] 0 d ${body}Q\n` : body,
     );
   }
 

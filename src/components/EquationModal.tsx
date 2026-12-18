@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useI18n } from '../i18n/context';
 import { renderMath, MathRenderResult, preloadMathRenderer } from '../core/mathRender';
+import { renderEquationPngDataUrl } from '../core/equationImage';
+import type { TranslationKey } from '../i18n/types';
 import { SuiteModal } from './SuiteModal';
 
 interface EquationModalProps {
@@ -10,18 +12,18 @@ interface EquationModalProps {
 }
 
 interface LatexExample {
-  label: string;
+  labelKey: TranslationKey;
   latex: string;
 }
 
 const LATEX_EXAMPLES: LatexExample[] = [
-  { label: 'Fraction', latex: '\\frac{a}{b}' },
-  { label: 'Square root', latex: '\\sqrt{x}' },
-  { label: 'Sum', latex: '\\sum_{i=1}^{n} x_i' },
-  { label: 'Integral', latex: '\\int_{a}^{b} f(x) \\, dx' },
-  { label: 'Greek', latex: '\\alpha, \\beta, \\gamma, \\Delta, \\Sigma' },
-  { label: 'Matrix', latex: '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}' },
-  { label: 'Align', latex: '\\begin{aligned} x &= y + z \\\\ &= w \\end{aligned}' },
+  { labelKey: 'equation.exampleFraction', latex: '\\frac{a}{b}' },
+  { labelKey: 'equation.exampleSqrt', latex: '\\sqrt{x}' },
+  { labelKey: 'equation.exampleSum', latex: '\\sum_{i=1}^{n} x_i' },
+  { labelKey: 'equation.exampleIntegral', latex: '\\int_{a}^{b} f(x) \\, dx' },
+  { labelKey: 'equation.exampleGreek', latex: '\\alpha, \\beta, \\gamma, \\Delta, \\Sigma' },
+  { labelKey: 'equation.exampleMatrix', latex: '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}' },
+  { labelKey: 'equation.exampleAlign', latex: '\\begin{aligned} x &= y + z \\\\ &= w \\end{aligned}' },
 ];
 
 export const EquationModal: React.FC<EquationModalProps> = ({
@@ -82,48 +84,29 @@ export const EquationModal: React.FC<EquationModalProps> = ({
     }, 300);
   };
 
-  const handleInsert = () => {
+  const insertEquationImage = async (displayMode: boolean) => {
     if (!editor || !result) return;
-
-    // Insert as an image block with the SVG
-    const svgDataUrl = `data:image/svg+xml;base64,${btoa(result.svg)}`;
-
+    const pngDataUrl = await renderEquationPngDataUrl(result.svg, latex, displayMode);
     editor.chain()
       .focus()
-      .insertContent({
-        type: 'image',
-        attrs: {
-          src: svgDataUrl,
-          alt: latex,
-          title: `Equation: ${latex}`,
-          width: result.svg.includes('width="') ? undefined : 300,
-        },
+      .setImageBlock({
+        src: pngDataUrl,
+        alt: latex.trim() || 'equation',
+        width: displayMode ? 55 : 28,
+        align: displayMode ? 'center' : 'inline',
+        caption: displayMode ? latex.trim() : '',
       })
       .run();
 
     onClose();
   };
 
+  const handleInsert = () => {
+    void insertEquationImage(true);
+  };
+
   const handleInsertInline = () => {
-    if (!editor || !result) return;
-
-    // Insert as inline image
-    const svgDataUrl = `data:image/svg+xml;base64,${btoa(result.svg)}`;
-
-    editor.chain()
-      .focus()
-      .insertContent({
-        type: 'image',
-        attrs: {
-          src: svgDataUrl,
-          alt: latex,
-          title: `Equation: ${latex}`,
-          width: 120,
-        },
-      })
-      .run();
-
-    onClose();
+    void insertEquationImage(false);
   };
 
   const useExample = (ex: typeof LATEX_EXAMPLES[0]) => {
@@ -241,7 +224,7 @@ export const EquationModal: React.FC<EquationModalProps> = ({
                   className="ow-equation-example-card"
                   onClick={() => useExample(ex)}
                 >
-                  <span className="ow-equation-example-label">{ex.label}</span>
+                  <span className="ow-equation-example-label">{t(ex.labelKey)}</span>
                   <code className="ow-equation-example-code">{ex.latex}</code>
                 </button>
               ))}

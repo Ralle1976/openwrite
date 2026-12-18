@@ -26,6 +26,8 @@ import {
   convertListToParagraphs,
   docxAlignment,
   docxLineSpacingAttr,
+  docxParagraphIndentAttr,
+  docxParagraphSpacingAttr,
   mapHeadingLevel,
   pageBreakParagraph,
   type DocxNoteContext,
@@ -90,12 +92,14 @@ export function convertDocxBody(
         const runs = mark
           ? [paragraphMarkBookmark(markRevisions.length), ...buildTextRuns(node.content, noteContext, commentContext)]
           : buildTextRuns(node.content, noteContext, commentContext);
+        const indent = docxParagraphIndentAttr(node);
         children.push(
           new Paragraph({
             heading: mapHeadingLevel(level),
             children: runs,
             alignment: docxAlignment(node),
-            spacing: { before: 240, after: 120, ...docxLineSpacingAttr(node) },
+            spacing: { before: 240, after: 120, ...docxLineSpacingAttr(node), ...docxParagraphSpacingAttr(node) },
+            ...(indent ? { indent } : {}),
           }),
         );
         if (mark) markRevisions.push(mark);
@@ -112,12 +116,14 @@ export function convertDocxBody(
             : node.attrs?.styleRole === 'subtitle'
               ? 'Subtitle'
               : undefined;
+        const indent = docxParagraphIndentAttr(node);
         children.push(
           new Paragraph({
             ...(roleStyle ? { style: roleStyle } : {}),
             children: runs,
             alignment: docxAlignment(node),
-            spacing: { after: 140, ...docxLineSpacingAttr(node) },
+            spacing: { after: 140, ...docxLineSpacingAttr(node), ...docxParagraphSpacingAttr(node) },
+            ...(indent ? { indent } : {}),
           }),
         );
         if (mark) markRevisions.push(mark);

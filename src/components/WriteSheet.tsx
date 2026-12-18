@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { EditorContent, type Editor } from '@tiptap/react';
 import { HeaderFooterBand } from './HeaderFooterBand';
 import { HorizontalRuler } from './HorizontalRuler';
+import { PageWatermarkOverlay } from './PageWatermarkOverlay';
+import { pageBorderSurfaceStyle, pageColumnsBodyStyle } from '../core/pageLayoutCss';
 import type { BandSlot } from '../hooks/useBandEditing';
 import { isFirstPageBand, type EffectivePageDimensions } from '../core/pageSetup';
 import type { HeaderFooterContext } from '../core/headerFooterTemplate';
@@ -157,12 +159,15 @@ export const WriteSheet: React.FC<WriteSheetProps> = ({
         <div
           ref={sheetRef}
           className={`ow-sheet is-${pageSetup.pageSize.toLowerCase()} is-${pageSetup.orientation}`}
+          data-has-page-border={pageSetup.pageBorder ? 'true' : undefined}
           style={{
             width: `${pageDimensions.widthMm}mm`,
             minHeight: `${pageDimensions.heightMm}mm`,
             padding: sheetPaddingStyle,
+            ...pageBorderSurfaceStyle(pageSetup),
           }}
         >
+          <PageWatermarkOverlay pageSetup={pageSetup} />
           {liveHeader && (
             <HeaderFooterBand
               band="header"
@@ -173,7 +178,11 @@ export const WriteSheet: React.FC<WriteSheetProps> = ({
               slot={bandSlot}
             />
           )}
-          <div className="ow-sheet-body">
+          <div
+            className="ow-sheet-body"
+            data-columns={pageSetup.columns && pageSetup.columns.count > 1 ? String(pageSetup.columns.count) : undefined}
+            style={pageColumnsBodyStyle(pageSetup)}
+          >
             <EditorContent editor={editor} />
           </div>
           {liveFooter && (

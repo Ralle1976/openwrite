@@ -49,25 +49,25 @@ export const HELP_FEATURES_LAYOUT = [
       title: 'Spalten, Wasserzeichen und Seitenrand',
       where: 'Layout → Seite einrichten: Spalten, Wasserzeichen und Seitenrand',
       summary:
-        'Spalten, Wasserzeichen und Seitenrand gelten für jede Seite und wandern in den Word- und OpenDocument-Export.',
+        'Spalten, Wasserzeichen und Seitenrand gelten für jede Seite und erscheinen in Schreibansicht, Seitenansicht, Druck, PDF, Word und OpenDocument.',
       steps: [
         'Spalten: Wähle 1, 2 oder 3 Spalten, einen Abstand von 0 bis 20 mm und optional eine Trennlinie.',
         'Wasserzeichen: Schalte es ein und gib einen Text bis 200 Zeichen, Winkel, Deckkraft und Farbe an.',
         'Seitenrand: Wähle Linienart, Linienstärke, Linienfarbe und optional eine Hintergrundfarbe der Seite.',
       ],
-      tip: 'Seitenansicht, Druck und PDF zeigen Spalten, Wasserzeichen und Seitenrand nicht. Sie stehen in der exportierten `.docx`- und `.odt`-Datei.',
+      tip: 'Alle Ausgaben — Seitenansicht, Druck, PDF, `.docx` und `.odt` — zeigen Spalten, Wasserzeichen und Seitenrand konsistent an.',
     },
     en: {
       title: 'Columns, watermark and page border',
       where: 'Layout → Page Setup: Columns, Watermark and Page Border',
       summary:
-        'Columns, the watermark and the page border apply to every page and travel into the Word and OpenDocument export.',
+        'Columns, the watermark and the page border apply to every page and render across Write mode, Paged Preview, Print, PDF, Word and OpenDocument.',
       steps: [
         'Columns: choose 1, 2 or 3 columns, a gap of 0 to 20 mm and, optionally, a divider line.',
         'Watermark: switch it on and enter a text of up to 200 characters, an angle, an opacity and a colour.',
         'Page Border: choose the line style, the line width, the line colour and, optionally, a page tint.',
       ],
-      tip: 'The paged preview, print and PDF do not show columns, watermark and page border. They are in the exported `.docx` and `.odt` file.',
+      tip: 'Paged Preview, Print, PDF, `.docx` and `.odt` all render columns, watermarks and page borders consistently.',
     },
   },
   {

@@ -70,6 +70,10 @@ export function useEditorBarsViewModel({
       onOpenMerge: () => session.setActiveModal('merge'),
       onOpenLibrary: () => session.setActiveModal('library'),
       onOpenPageSetup: () => session.setActiveModal('pageSetup'),
+      onOpenCompare: () => session.setActiveModal('compare'),
+      onOpenEquation: () => session.setActiveModal('equation'),
+      onOpenGoTo: () => session.setActiveModal('goto'),
+      onOpenSymbols: () => session.setActiveModal('symbols'),
       onEditHeader: () =>
         bandEditing.openBandAt({
           band: 'header',

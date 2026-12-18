@@ -14,6 +14,7 @@ import { segmentWidth, type Line, type Segment } from './textLayout';
 import { ContentStream, hexToPdfColor } from './writer';
 import { BAND_COLOR, BAND_FONT_SIZE, drawBand, type Band } from './draw/bands';
 import { drawTocBlock } from './draw/tocBlock';
+import { drawPageDecorations } from './pageDecorations';
 
 export const BAND_HEIGHT = 18;
 export const TABLE_BORDER = '#D4CFC7';
@@ -76,6 +77,8 @@ function runKey(segment: Segment): string {
     style.color,
     style.underline,
     style.strike,
+    Boolean(style.sub),
+    Boolean(style.super),
     segment.link ?? '',
   ].join('|');
 }
@@ -87,14 +90,19 @@ function drawSegment(context: DrawContext, segment: Segment, x: number, baseline
   const { stream } = context;
   const width = measureText(segment.text, style.font, style.size);
   const color = hexToPdfColor(style.color);
+  const shiftedBaseline = style.sub
+    ? baseline + style.size * 0.34
+    : style.super
+      ? baseline - style.size * 0.45
+      : baseline;
 
-  stream.drawText(x, baseline, segment.text, fontResourceKey(style.font), style.size, color);
+  stream.drawText(x, shiftedBaseline, segment.text, fontResourceKey(style.font), style.size, color);
   if (style.underline) {
-    const y = baseline + style.size * 0.12;
+    const y = shiftedBaseline + style.size * 0.12;
     stream.strokeLine(x, y, x + width, y, color, 0.5);
   }
   if (style.strike) {
-    const y = baseline - style.size * 0.28;
+    const y = shiftedBaseline - style.size * 0.28;
     stream.strokeLine(x, y, x + width, y, color, 0.5);
   }
   if (segment.link) {
@@ -102,8 +110,8 @@ function drawSegment(context: DrawContext, segment: Segment, x: number, baseline
       href: segment.link,
       x1: x,
       x2: x + width,
-      top: baseline - style.size * 0.8,
-      bottom: baseline + style.size * 0.22,
+      top: shiftedBaseline - style.size * 0.8,
+      bottom: shiftedBaseline + style.size * 0.22,
     });
   }
   return width;
@@ -148,35 +156,38 @@ function drawTextBlock(
   context: DrawContext,
   block: Extract<LaidBlock, { kind: 'text' }>,
   top: number,
+  areaLeft: number,
+  areaWidth: number,
 ): void {
-  const { geometry } = context;
   let lineTop = top;
 
-  for (const line of block.lines) {
+  block.lines.forEach((line, lineIndex) => {
     const baseline = lineTop + line.height - largestSize(line.segments) * 0.24;
-    let x = geometry.marginLeft + block.indent;
+    const paraIndent =
+      block.indent + (lineIndex === 0 ? (block.firstLineIndent ?? 0) : (block.hangingIndent ?? 0));
+    let x = areaLeft + paraIndent;
     let extraPerSpace = 0;
 
     if (block.align === 'center') {
-      x = geometry.marginLeft + Math.max(0, (geometry.contentWidth - lineWidth(line)) / 2);
+      x = areaLeft + Math.max(0, (areaWidth - lineWidth(line)) / 2);
     } else if (block.align === 'right') {
-      x = geometry.marginLeft + Math.max(0, geometry.contentWidth - lineWidth(line));
+      x = areaLeft + Math.max(0, areaWidth - lineWidth(line));
     } else if (block.align === 'justify' && !line.last) {
       const spaces = line.segments.filter((segment) => segment.space).length;
-      const free = geometry.contentWidth - block.indent - lineWidth(line);
+      const free = areaWidth - paraIndent - lineWidth(line);
       if (spaces > 0 && free > 0) extraPerSpace = free / spaces;
     }
 
     drawLine(context, line, x, baseline, extraPerSpace);
     lineTop += line.height;
-  }
+  });
 }
 
 /** Draw a table; `top` is the distance from the top edge of the page. */
-function drawTableBlock(context: DrawContext, table: LaidTable, top: number): void {
-  const { geometry, stream } = context;
+function drawTableBlock(context: DrawContext, table: LaidTable, top: number, areaLeft: number): void {
+  const { stream } = context;
   const columnLefts: number[] = [];
-  let columnLeft = geometry.marginLeft;
+  let columnLeft = areaLeft;
   for (const width of table.columnWidths) {
     columnLefts.push(columnLeft);
     columnLeft += width;
@@ -185,7 +196,7 @@ function drawTableBlock(context: DrawContext, table: LaidTable, top: number): vo
   let rowTop = top;
   for (const [rowIndex, row] of table.rows.entries()) {
     for (const cell of row.cells) {
-      const x = columnLefts[cell.startCol] ?? geometry.marginLeft;
+      const x = columnLefts[cell.startCol] ?? areaLeft;
       // The frame of a merged cell covers the rows it spans on this page.
       const spanHeight =
         cell.rowSpan > 1
@@ -231,13 +242,19 @@ function drawTableBlock(context: DrawContext, table: LaidTable, top: number): vo
 }
 
 /** Draw an image with its caption; one that could not be embedded becomes an empty frame. */
-function drawImageBlock(context: DrawContext, image: LaidImage, top: number): void {
-  const { geometry, stream } = context;
-  let x = geometry.marginLeft;
+function drawImageBlock(
+  context: DrawContext,
+  image: LaidImage,
+  top: number,
+  areaLeft: number,
+  areaWidth: number,
+): void {
+  const { stream } = context;
+  let x = areaLeft;
   if (image.align === 'center') {
-    x += Math.max(0, (geometry.contentWidth - image.width) / 2);
+    x += Math.max(0, (areaWidth - image.width) / 2);
   } else if (image.align === 'right') {
-    x += Math.max(0, geometry.contentWidth - image.width);
+    x += Math.max(0, areaWidth - image.width);
   }
 
   const name = image.data ? context.images.get(image.src) : undefined;
@@ -262,6 +279,10 @@ export function drawPage(
   const left = geometry.marginLeft;
   const right = geometry.width - geometry.marginRight;
   const contentTop = geometry.marginTop + geometry.headerHeight;
+  const colWidth = geometry.columnWidth ?? geometry.contentWidth;
+  const colGap = geometry.columnGap ?? 0;
+
+  drawPageDecorations(stream, geometry);
 
   if (header) {
     const baseline = geometry.marginTop + BAND_HEIGHT - 6;
@@ -271,17 +292,19 @@ export function drawPage(
 
   for (const placed of page.blocks) {
     const top = contentTop + placed.offset;
+    const col = placed.column ?? 0;
+    const areaLeft = left + col * (colWidth + colGap);
     const { block } = placed;
     if (block.kind === 'text') {
-      drawTextBlock(context, block, top);
+      drawTextBlock(context, block, top, areaLeft, colWidth);
     } else if (block.kind === 'toc') {
-      drawTocBlock(context, block, top);
+      drawTocBlock(context, block, top, areaLeft, colWidth);
     } else if (block.kind === 'table') {
-      drawTableBlock(context, block.table, top);
+      drawTableBlock(context, block.table, top, areaLeft);
     } else if (block.kind === 'image') {
-      drawImageBlock(context, block.image, top);
+      drawImageBlock(context, block.image, top, areaLeft, colWidth);
     } else if (block.kind === 'rule') {
-      stream.strokeLine(left, top, right, top, hexToPdfColor(TABLE_BORDER), 0.5);
+      stream.strokeLine(areaLeft, top, areaLeft + colWidth, top, hexToPdfColor(TABLE_BORDER), 0.5);
     }
   }
 

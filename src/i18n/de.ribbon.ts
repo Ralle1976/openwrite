@@ -153,4 +153,26 @@ export const deRibbon = {
   'clearAll.confirm': 'Alles löschen',
   'clearAll.cancel': 'Weiterarbeiten',
 
+  // Wave 4 Ribbon controls (Equation, Symbol, Columns, Spacing, Compare, Go To)
+  'ribbon.equation': 'Formel',
+  'ribbon.equationTitle': 'Mathematische Formel einfügen (LaTeX)',
+  'ribbon.symbol': 'Symbol',
+  'ribbon.symbolTitle': 'Sonderzeichen einfügen',
+  'ribbon.columns': 'Spalten',
+  'ribbon.columnsAria': 'Spaltenanzahl der Seite',
+  'ribbon.compareDocs': 'Vergleichen…',
+  'ribbon.compareDocsTitle': 'Mit anderem lokalem Dokument vergleichen',
+  'ribbon.goTo': 'Gehe zu…',
+  'ribbon.goToTitle': 'Zu Seite oder Überschrift springen (Strg+G)',
+  'ribbon.group.compareNav': 'Vergleich & Sprung',
+  'ribbon.spacing': 'Abstand',
+  'ribbon.spacingTitle': 'Absatzabstand und Einzüge',
+  'ribbon.spaceBefore': 'Abstand vor (pt)',
+  'ribbon.spaceAfter': 'Abstand nach (pt)',
+  'ribbon.firstLineIndent': 'Erstzeileneinzug (mm)',
+  'ribbon.hangingIndent': 'Hängender Einzug (mm)',
+  'ribbon.resetSpacing': 'Abstände & Einzüge zurücksetzen',
+  'ribbon.watermarkActive': 'Wasserzeichen',
+  'ribbon.pageBorderActive': 'Seitenrahmen',
+
 };

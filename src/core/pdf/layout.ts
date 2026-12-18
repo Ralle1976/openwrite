@@ -52,6 +52,8 @@ export type LaidBlock =
       spaceBefore: number;
       spaceAfter: number;
       indent: number;
+      firstLineIndent?: number;
+      hangingIndent?: number;
       /** The level of the heading the block lays out, for the outline of the PDF. */
       headingLevel?: number;
       /** 0-based reading-order index across H1-H3 headings for TOC page resolution. */
@@ -72,6 +74,15 @@ export type LaidBlock =
 
 const DEFAULT_FONT_SIZE = 11;
 const DEFAULT_LINE_HEIGHT = 1.35;
+const MM_TO_PT = 72 / 25.4;
+
+function readParagraphMetrics(node: TipTapNode, defaultBefore: number, defaultAfter: number) {
+  const spaceBefore = typeof node.attrs?.spaceBefore === 'number' ? node.attrs.spaceBefore : defaultBefore;
+  const spaceAfter = typeof node.attrs?.spaceAfter === 'number' ? node.attrs.spaceAfter : defaultAfter;
+  const firstLineIndent = typeof node.attrs?.firstLineIndent === 'number' ? node.attrs.firstLineIndent * MM_TO_PT : 0;
+  const hangingIndent = typeof node.attrs?.hangingIndent === 'number' ? node.attrs.hangingIndent * MM_TO_PT : 0;
+  return { spaceBefore, spaceAfter, firstLineIndent, hangingIndent };
+}
 
 const HEADING_SIZES: Record<number, number> = { 1: 24, 2: 18, 3: 15, 4: 13, 5: 12, 6: 11 };
 
@@ -192,17 +203,22 @@ export function layoutBlocks(
         const level = Number(node.attrs?.level ?? 1);
         const size = HEADING_SIZES[level] ?? DEFAULT_FONT_SIZE;
         const headingIndex = level >= 1 && level <= 3 ? nextHeadingIndex++ : undefined;
+        const pm = readParagraphMetrics(node, 14, 6);
         blocks.push({
           kind: 'text',
           lines: breakIntoLines(
             inlineSegments(node.content, size, footnoteNumbers),
             contentWidth,
             lineHeightFactor(node),
+            pm.firstLineIndent,
+            pm.hangingIndent,
           ),
           align: normalizeTextAlign(node.attrs?.textAlign) ?? 'left',
-          spaceBefore: 14,
-          spaceAfter: 6,
+          spaceBefore: pm.spaceBefore,
+          spaceAfter: pm.spaceAfter,
           indent: 0,
+          ...(pm.firstLineIndent > 0 ? { firstLineIndent: pm.firstLineIndent } : {}),
+          ...(pm.hangingIndent > 0 ? { hangingIndent: pm.hangingIndent } : {}),
           headingLevel: level,
           headingIndex,
         });
@@ -215,13 +231,16 @@ export function layoutBlocks(
           inlineSegments(node.content, baseSize, footnoteNumbers),
           role,
         );
+        const pm = readParagraphMetrics(node, role === 'title' ? 10 : 0, role === 'title' ? 8 : role === 'subtitle' ? 10 : 6);
         blocks.push({
           kind: 'text',
-          lines: breakIntoLines(segments, contentWidth, lineHeightFactor(node)),
+          lines: breakIntoLines(segments, contentWidth, lineHeightFactor(node), pm.firstLineIndent, pm.hangingIndent),
           align: normalizeTextAlign(node.attrs?.textAlign) ?? 'left',
-          spaceBefore: role === 'title' ? 10 : 0,
-          spaceAfter: role === 'title' ? 8 : role === 'subtitle' ? 10 : 6,
+          spaceBefore: pm.spaceBefore,
+          spaceAfter: pm.spaceAfter,
           indent: 0,
+          ...(pm.firstLineIndent > 0 ? { firstLineIndent: pm.firstLineIndent } : {}),
+          ...(pm.hangingIndent > 0 ? { hangingIndent: pm.hangingIndent } : {}),
         });
         break;
       }

@@ -29,14 +29,20 @@ export function resolveTextStyle(marks: TipTapMark[] | undefined, baseSize: numb
   const strike = Boolean(marks?.some((mark) => mark.type === 'strike'));
   const isCode = Boolean(marks?.some((mark) => mark.type === 'code'));
   const hasLink = Boolean(marks?.some((mark) => mark.type === 'link'));
+  const sub = Boolean(marks?.some((mark) => mark.type === 'subscript'));
+  const isSuper = Boolean(marks?.some((mark) => mark.type === 'superscript'));
 
   const family = isCode ? 'mono' : resolveFontFamily(style.fontFamily);
+  const rawSize = style.fontSize ?? baseSize;
+  const size = sub || isSuper ? Math.max(6, Math.round(rawSize * 0.68 * 10) / 10) : rawSize;
   return {
     font: { family, bold, italic },
-    size: style.fontSize ?? baseSize,
+    size,
     color: style.color ?? (hasLink ? '#1F5E4B' : '#1C1917'),
     underline: hasLink || Boolean(marks?.some((mark) => mark.type === 'underline')),
     strike,
+    ...(sub ? { sub: true } : {}),
+    ...(isSuper ? { super: true } : {}),
   };
 }
 

@@ -15,6 +15,7 @@ import { buildDocxNotesExport, stampDocxNotes } from './docxNotes';
 import { buildDocxCommentsExport, stampDocxCommentResolutions } from './docxComments';
 import { stampParagraphMarkRevisions } from './docxExport/paragraphMarkStamp';
 import { convertDocxBody } from './docxExport/body';
+import { applyDocxColumns, applyDocxPageBorder } from './docxPageLayout';
 
 /** What an export takes besides the document. */
 export interface DocxExportOptions {
@@ -82,6 +83,34 @@ export async function exportDocxBytes(
       )
     : null;
 
+  const sectionProperties = normalizedSetup
+    ? (() => {
+        const props: Record<string, unknown> = {
+          page: {
+            size: {
+              width: isLandscape ? baseHeightTwips : baseWidthTwips,
+              height: isLandscape ? baseWidthTwips : baseHeightTwips,
+              orientation: isLandscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT,
+            },
+            margin: {
+              top: mmToTwips(normalizedSetup.marginsMm.top),
+              right: mmToTwips(normalizedSetup.marginsMm.right),
+              bottom: mmToTwips(normalizedSetup.marginsMm.bottom),
+              left: mmToTwips(normalizedSetup.marginsMm.left),
+            },
+          },
+          ...(bands?.titlePage ? { titlePage: true } : {}),
+        };
+        if (normalizedSetup.columns && normalizedSetup.columns.count > 1) {
+          applyDocxColumns(props, normalizedSetup.columns);
+        }
+        if (normalizedSetup.pageBorder) {
+          applyDocxPageBorder(props, normalizedSetup.pageBorder);
+        }
+        return props;
+      })()
+    : undefined;
+
   const docxDoc = new Document({
     title: title || 'Untitled Document',
     creator: namedAuthor === null ? 'OpenWrite' : namedAuthor,
@@ -138,24 +167,9 @@ export async function exportDocxBytes(
     ...(commentsExport ? { comments: { children: commentsExport.options } } : {}),
     sections: [
       {
-        ...(normalizedSetup
+        ...(sectionProperties
           ? {
-              properties: {
-                page: {
-                  size: {
-                    width: isLandscape ? baseHeightTwips : baseWidthTwips,
-                    height: isLandscape ? baseWidthTwips : baseHeightTwips,
-                    orientation: isLandscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT,
-                  },
-                  margin: {
-                    top: mmToTwips(normalizedSetup.marginsMm.top),
-                    right: mmToTwips(normalizedSetup.marginsMm.right),
-                    bottom: mmToTwips(normalizedSetup.marginsMm.bottom),
-                    left: mmToTwips(normalizedSetup.marginsMm.left),
-                  },
-                },
-                ...(bands?.titlePage ? { titlePage: true } : {}),
-              },
+              properties: sectionProperties,
               ...(bands && Object.keys(bands.headers).length > 0 ? { headers: bands.headers } : {}),
               ...(bands && Object.keys(bands.footers).length > 0 ? { footers: bands.footers } : {}),
             }

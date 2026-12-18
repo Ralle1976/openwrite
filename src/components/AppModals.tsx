@@ -1,22 +1,37 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import type { Editor } from '@tiptap/react';
 import type { SuiteCommand } from '../core/commands';
+import type { DiffOp } from '../core/docCompare';
 import type { ActiveModal } from '../core/modalGuards';
 import type { DocumentTemplate } from '../core/templates';
-import type { PageSetup } from '../types/document';
+import type { PageSetup, TipTapNode } from '../types/document';
 import type { MailMerge } from '../hooks/useMailMerge';
 import type { UseDocumentLibrary } from '../hooks/useDocumentLibrary';
 import { CommandPaletteModal } from './CommandPaletteModal';
 import { ClearAllModal } from './ClearAllModal';
+import { ErrorBoundary } from './ErrorBoundary';
+import { GoToModal } from './GoToModal';
 import { HelpModal } from './HelpModal';
 import { LibraryModal } from './LibraryModal';
 import { MergeModal } from './MergeModal';
 import { PageSetupModal } from './PageSetupModal';
 import { ShortcutsModal } from './ShortcutsModal';
+import { SymbolPickerModal } from './SymbolPickerModal';
 import { TemplatePickerModal } from './TemplatePickerModal';
 import { TourModal } from './TourModal';
 
+const CompareDocsModal = React.lazy(() =>
+  import('./CompareDocsModal').then((m) => ({ default: m.CompareDocsModal })),
+);
+const EquationModal = React.lazy(() =>
+  import('./EquationModal').then((m) => ({ default: m.EquationModal })),
+);
+
 export interface AppModalsProps {
   activeModal: ActiveModal | null;
+  editor?: Editor | null;
+  docSnapshot?: TipTapNode;
+  author?: string;
   pageSetup: PageSetup;
   onPageSetupChange: (next: PageSetup) => void;
   commands: SuiteCommand[];
@@ -25,6 +40,7 @@ export interface AppModalsProps {
   /** The local document library; its modal lists and stores the entries. */
   library: UseDocumentLibrary;
   onSelectTemplate: (template: DocumentTemplate) => void;
+  onInsertCompareTrackedChanges?: (diff: DiffOp[]) => void;
   onClose: () => void;
   onRestartTour: () => void;
   onOpenShortcuts: () => void;
@@ -41,12 +57,16 @@ export interface AppModalsProps {
  */
 export const AppModals: React.FC<AppModalsProps> = ({
   activeModal,
+  editor = null,
+  docSnapshot,
+  author,
   pageSetup,
   onPageSetupChange,
   commands,
   merge,
   library,
   onSelectTemplate,
+  onInsertCompareTrackedChanges,
   onClose,
   onRestartTour,
   onOpenShortcuts,
@@ -82,6 +102,31 @@ export const AppModals: React.FC<AppModalsProps> = ({
       return <MergeModal merge={merge} onClose={onClose} />;
     case 'library':
       return <LibraryModal library={library} onClose={onClose} />;
+    case 'compare':
+      return (
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <CompareDocsModal
+              currentDoc={docSnapshot ?? { type: 'doc', content: [] }}
+              onClose={onClose}
+              onInsertAsTrackedChanges={onInsertCompareTrackedChanges}
+              author={author}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      );
+    case 'equation':
+      return (
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <EquationModal editor={editor} onClose={onClose} />
+          </Suspense>
+        </ErrorBoundary>
+      );
+    case 'goto':
+      return <GoToModal editor={editor} pageSetup={pageSetup} onClose={onClose} />;
+    case 'symbols':
+      return <SymbolPickerModal editor={editor} onClose={onClose} />;
     default:
       return null;
   }

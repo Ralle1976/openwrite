@@ -27,6 +27,10 @@ export interface DocumentStyleParts {
   /** The bands of the even pages, when the document prints them differently. */
   evenHeaderXml: string;
   evenFooterXml: string;
+  /** Optional Page Layout Pro extensions (columns, border/tint, watermark). */
+  columnsXml?: string;
+  pageBorderAttrs?: string;
+  watermarkStylesXml?: string;
 }
 
 /**
@@ -38,8 +42,12 @@ export interface DocumentStyleParts {
  */
 export function buildDocumentStylesXml(parts: DocumentStyleParts): string {
   const { pageWidthMm, pageHeightMm, orientation, marginsMm, bandTabStop } = parts;
+  const borderAttr = parts.pageBorderAttrs ?? '';
+  const colsXml = parts.columnsXml ?? '';
+  const wmStyles = parts.watermarkStylesXml ?? '';
+  const pageLayoutProps = `<style:page-layout-properties fo:page-width="${pageWidthMm.toFixed(1)}mm" fo:page-height="${pageHeightMm.toFixed(1)}mm" style:print-orientation="${orientation}" fo:margin-top="${marginsMm.top}mm" fo:margin-right="${marginsMm.right}mm" fo:margin-bottom="${marginsMm.bottom}mm" fo:margin-left="${marginsMm.left}mm"${borderAttr}${colsXml ? `>${colsXml}</style:page-layout-properties>` : '/>'}`;
   return `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2">
+<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2">
   <office:styles>
     <style:default-style style:family="paragraph">
       <style:paragraph-properties fo:line-height="150%"/>
@@ -91,10 +99,11 @@ export function buildDocumentStylesXml(parts: DocumentStyleParts): string {
     <style:style style:name="${PAGE_BREAK_STYLE}" style:display-name="Page Break" style:family="paragraph">
       <style:paragraph-properties fo:break-before="page"/>
     </style:style>
+    ${wmStyles}
   </office:styles>
   <office:automatic-styles>
     <style:page-layout style:name="Mpm1">
-      <style:page-layout-properties fo:page-width="${pageWidthMm.toFixed(1)}mm" fo:page-height="${pageHeightMm.toFixed(1)}mm" style:print-orientation="${orientation}" fo:margin-top="${marginsMm.top}mm" fo:margin-right="${marginsMm.right}mm" fo:margin-bottom="${marginsMm.bottom}mm" fo:margin-left="${marginsMm.left}mm"/>
+      ${pageLayoutProps}
     </style:page-layout>
   </office:automatic-styles>
   <office:master-styles>

@@ -16,6 +16,7 @@ import { Bibliography } from '../extensions/bibliography';
 import { Citation } from '../extensions/citation';
 import { CommentMark } from '../extensions/commentMark';
 import { FootnoteExtension } from '../extensions/footnote';
+import { FormattingMarks } from '../extensions/formattingMarks';
 import { ImageBlock } from '../extensions/imageBlock';
 import { PageBreak } from '../extensions/pageBreak';
 import { ParagraphWithSpacing, HeadingWithSpacing } from '../extensions/paragraphSpacing';
@@ -141,6 +142,7 @@ export function useDocumentEditor({
         Proofing,
         Subscript,
         Superscript,
+        FormattingMarks,
         Placeholder.configure({
           placeholder: () => placeholderRef.current,
         }),

@@ -15,6 +15,8 @@ export function drawTocBlock(
   context: DrawContext,
   toc: Extract<LaidBlock, { kind: 'toc' }>,
   top: number,
+  areaLeft?: number,
+  areaWidth?: number,
 ): void {
   const { geometry, stream } = context;
   const accent = hexToPdfColor('#1F5E4B');
@@ -22,8 +24,9 @@ export function drawTocBlock(
   const rowColor = hexToPdfColor('#1E293B');
   const mutedColor = hexToPdfColor('#64748B');
 
-  const left = geometry.marginLeft;
-  const right = geometry.width - geometry.marginRight;
+  const left = areaLeft ?? geometry.marginLeft;
+  const blockWidth = areaWidth ?? geometry.contentWidth;
+  const right = left + blockWidth;
   const titleStyle: PdfFontStyle = { family: 'sans', bold: true, italic: false };
   stream.drawText(left, top + 14, toc.title, fontResourceKey(titleStyle), 13, titleColor);
   stream.strokeLine(left, top + 20, right, top + 20, accent, 1);
@@ -41,7 +44,7 @@ export function drawTocBlock(
     const pageWidth = pageLabel
       ? measureText(pageLabel, { family: 'sans', bold: true, italic: false }, size)
       : 0;
-    const maxTitleWidth = Math.max(40, geometry.contentWidth - indent - pageWidth - 18);
+    const maxTitleWidth = Math.max(40, blockWidth - indent - pageWidth - 18);
 
     let label = row.title;
     if (measureText(label, style, size) > maxTitleWidth) {

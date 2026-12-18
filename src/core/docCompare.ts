@@ -198,74 +198,112 @@ function paragraphsEqual(a: DocParagraph, b: DocParagraph): boolean {
   return a.text.trim() === b.text.trim() && a.nodeType === b.nodeType;
 }
 
-/** Convert diff ops to tracked changes in the editor. */
+/** Convert diff ops to tracked changes in the editor in one atomic transaction. */
 export function diffToTrackedChanges(
   diff: DiffOp[],
   editor: any,
-  _author: string,
-  _date: string = new Date().toISOString()
+  author: string,
+  date: string = new Date().toISOString(),
 ): void {
   const { state } = editor;
-  const { doc } = state;
-  let currentPos = 0;
+  const { schema } = state;
+  const insMarkType = schema.marks.insertion;
+  const delMarkType = schema.marks.deletion;
 
-  for (const op of diff) {
-    if (op.type === 'equal') {
-      // Skip to after this paragraph in the current document
-      const para = findParagraphAt(doc, currentPos);
-      if (para) {
-        currentPos = para.pos + para.node.nodeSize;
-      }
-    } else if (op.type === 'insert') {
-      // Insert new paragraph as tracked change
-      insertAsTrackedChange(editor, op.value, currentPos);
-      // Position advances by the inserted content
-      currentPos += estimateParagraphSize(op.value);
-    } else if (op.type === 'delete') {
-      // Mark existing paragraph as deleted
-      deleteAsTrackedChange(editor, op.value, currentPos);
-      // Position advances by the deleted content
-      currentPos += estimateParagraphSize(op.value);
-    }
-  }
-}
-
-/** Find paragraph at or after a position. */
-function findParagraphAt(doc: any, pos: number): { node: any; pos: number } | null {
-  let result: { node: any; pos: number } | null = null;
-  doc.descendants((node: any, p: number) => {
-    if (p >= pos && (node.type.name === 'paragraph' || node.type.name === 'heading')) {
-      if (!result || p < result.pos) {
-        result = { node, pos: p };
+  // Map existing top-level comparable blocks (matching extractParagraphs order)
+  const docBlocks: Array<{ node: any; pos: number }> = [];
+  state.doc.descendants((node: any, pos: number) => {
+    if (node.type.name === 'paragraph' || node.type.name === 'heading' || node.type.name === 'blockquote') {
+      const text = node.textContent ?? '';
+      if (text.trim() || node.type.name === 'heading') {
+        docBlocks.push({ node, pos });
       }
     }
     return true;
   });
-  return result;
+
+  type PlannedEdit =
+    | { kind: 'markDelete'; pos: number; node: any; changeId: string }
+    | { kind: 'insertBlock'; pos: number; para: DocParagraph; changeId: string };
+
+  const edits: PlannedEdit[] = [];
+  let blockCursor = 0;
+  const seed = Date.now();
+  let seq = 0;
+
+  for (const op of diff) {
+    if (op.type === 'equal') {
+      blockCursor += 1;
+    } else if (op.type === 'delete') {
+      const existing = docBlocks[blockCursor];
+      if (existing) {
+        edits.push({
+          kind: 'markDelete',
+          pos: existing.pos,
+          node: existing.node,
+          changeId: `cmp-${seed}-${++seq}`,
+        });
+        blockCursor += 1;
+      }
+    } else if (op.type === 'insert') {
+      const anchor = docBlocks[blockCursor];
+      const insertPos = anchor ? anchor.pos : state.doc.content.size;
+      edits.push({
+        kind: 'insertBlock',
+        pos: insertPos,
+        para: op.value,
+        changeId: `cmp-${seed}-${++seq}`,
+      });
+    }
+  }
+
+  if (edits.length === 0) return;
+
+  const tr = state.tr;
+  // Apply from highest document offset down so earlier positions remain stable.
+  for (let idx = edits.length - 1; idx >= 0; idx -= 1) {
+    const edit = edits[idx]!;
+    if (edit.kind === 'markDelete') {
+      const from = edit.pos + 1;
+      const to = edit.pos + edit.node.nodeSize - 1;
+      if (delMarkType && to > from) {
+        tr.addMark(
+          from,
+          to,
+          delMarkType.create({ changeId: edit.changeId, author, date }),
+        );
+      } else if (!delMarkType) {
+        tr.delete(edit.pos, edit.pos + edit.node.nodeSize);
+      }
+    } else {
+      const node = buildComparedBlockNode(schema, edit.para, insMarkType, edit.changeId, author, date);
+      if (node) tr.insert(edit.pos, node);
+    }
+  }
+  editor.view.dispatch(tr);
 }
 
-/** Estimate paragraph size for position tracking. */
-function estimateParagraphSize(para: DocParagraph): number {
-  return para.text.length + 10; // rough estimate
-}
-
-/** Insert a paragraph as a tracked change (insertion). */
-function insertAsTrackedChange(
-  editor: any,
+function buildComparedBlockNode(
+  schema: any,
   para: DocParagraph,
-  pos: number
-): void {
-  // This would need to integrate with trackChangesPlugin
-  // For now, just insert the content - tracking integration is complex
-  editor.chain().focus().insertContentAt(pos, para.html).run();
-}
+  insMarkType: any,
+  changeId: string,
+  author: string,
+  date: string,
+): any | null {
+  const mark = insMarkType ? [insMarkType.create({ changeId, author, date })] : [];
+  const textNode = para.text ? schema.text(para.text, mark) : null;
+  const content = textNode ? [textNode] : [];
 
-/** Mark a paragraph as a tracked change (deletion). */
-function deleteAsTrackedChange(
-  editor: any,
-  para: DocParagraph,
-  pos: number
-): void {
-  // This would need to integrate with trackChangesPlugin
-  editor.chain().focus().deleteRange({ from: pos, to: pos + estimateParagraphSize(para) }).run();
+  if (para.nodeType === 'heading' && schema.nodes.heading) {
+    const level = Math.min(6, Math.max(1, Number(para.attrs?.level ?? 1)));
+    return schema.nodes.heading.create({ level }, content);
+  }
+  if (para.nodeType === 'blockquote' && schema.nodes.blockquote && schema.nodes.paragraph) {
+    return schema.nodes.blockquote.create(null, [schema.nodes.paragraph.create(null, content)]);
+  }
+  if (schema.nodes.paragraph) {
+    return schema.nodes.paragraph.create(null, content);
+  }
+  return null;
 }

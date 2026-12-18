@@ -173,28 +173,29 @@ export interface PreparedPdfRecord {
 export async function preparePdfRecord(record: PdfMergeRecord): Promise<PreparedPdfRecord> {
   const setup = record.pageSetup ?? DEFAULT_PDF_PAGE_SETUP;
   const geometry = buildPageGeometry(setup);
+  const flowWidth = geometry.columnWidth ?? geometry.contentWidth;
   const sources = record.sources ?? [];
   const hasExplicitBib = docHasBibliographyNode(record.doc);
   const effectiveDoc = hasExplicitBib ? expandBibliographyNodes(record.doc, sources) : record.doc;
-  const images = await collectImages(effectiveDoc, geometry.contentWidth);
+  const images = await collectImages(effectiveDoc, flowWidth);
   const footnotes = buildFootnoteData(effectiveDoc);
   const trailingBib = !hasExplicitBib && sources.length > 0 ? bibliographyTipTapBlocks(sources) : [];
 
   const appendix = layoutBlocks(
     { type: 'doc', content: [...footnotes.blocks, ...trailingBib, ...marginNoteBlocks(record.comments ?? [])] },
-    geometry.contentWidth,
+    flowWidth,
     images,
     footnotes.numbers,
   ).map(withoutHeading);
 
-  const passOneBlocks = layoutBlocks(effectiveDoc, geometry.contentWidth, images, footnotes.numbers);
+  const passOneBlocks = layoutBlocks(effectiveDoc, flowWidth, images, footnotes.numbers);
   let pages = paginate([...passOneBlocks, ...appendix], geometry);
 
   if (documentHasToc(effectiveDoc)) {
     const tocTargets = collectTocTargets(pages, geometry);
     const passTwoBlocks = layoutBlocks(
       effectiveDoc,
-      geometry.contentWidth,
+      flowWidth,
       images,
       footnotes.numbers,
       tocTargets,
@@ -235,6 +236,10 @@ export function buildPageGeometry(pageSetup: PageSetup): PdfPageGeometry {
   const footerHeight = pageSetup.footer.enabled ? BAND_HEIGHT : 0;
   const contentTop = marginTop + headerHeight;
   const contentBottom = height - marginBottom - footerHeight;
+  const contentWidth = Math.max(40, width - marginLeft - marginRight);
+  const colCount = pageSetup.columns?.count && pageSetup.columns.count > 1 ? Math.min(3, pageSetup.columns.count) : 1;
+  const colGap = colCount > 1 ? Math.max(0, (pageSetup.columns?.gapMm ?? 8) * MM_TO_PT) : 0;
+  const columnWidth = colCount > 1 ? Math.max(40, (contentWidth - colGap * (colCount - 1)) / colCount) : contentWidth;
 
   return {
     width,
@@ -243,9 +248,19 @@ export function buildPageGeometry(pageSetup: PageSetup): PdfPageGeometry {
     marginRight,
     marginBottom,
     marginLeft,
-    contentWidth: Math.max(40, width - marginLeft - marginRight),
+    contentWidth,
     contentHeight: Math.max(40, contentBottom - contentTop),
     headerHeight,
     footerHeight,
+    ...(colCount > 1
+      ? {
+          columnCount: colCount,
+          columnGap: colGap,
+          columnDivider: Boolean(pageSetup.columns?.divider),
+          columnWidth,
+        }
+      : {}),
+    ...(pageSetup.watermark?.text?.trim() ? { watermark: pageSetup.watermark } : {}),
+    ...(pageSetup.pageBorder ? { pageBorder: pageSetup.pageBorder } : {}),
   };
 }

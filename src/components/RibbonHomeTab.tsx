@@ -29,6 +29,7 @@ export interface RibbonHomeTabProps {
   onClipboardCut: () => void;
   onClipboardCopy: () => void;
   onClipboardPaste: () => void;
+  onOpenSymbols?: () => void;
 }
 
 export const RibbonHomeTab: React.FC<RibbonHomeTabProps> = ({
@@ -39,6 +40,7 @@ export const RibbonHomeTab: React.FC<RibbonHomeTabProps> = ({
   onClipboardCut,
   onClipboardCopy,
   onClipboardPaste,
+  onOpenSymbols,
 }) => {
   const { t } = useI18n();
 
@@ -141,6 +143,7 @@ export const RibbonHomeTab: React.FC<RibbonHomeTabProps> = ({
         pickLineHeight={pickLineHeight}
         toggleAlign={toggleAlign}
         applyTextStyle={applyTextStyle}
+        onOpenSymbols={onOpenSymbols}
       />
 
       <RibbonStyleGallery editor={editor} disabled={disabled} />

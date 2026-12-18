@@ -82,6 +82,32 @@ export function docxLineSpacingAttr(node: TipTapNode): { line: number; lineRule:
   return { line: docxLineSpacing(lineHeight), lineRule: LineRuleType.AUTO };
 }
 
+/** Word paragraph before/after spacing in twips (1pt = 20 twips). */
+export function docxParagraphSpacingAttr(node: TipTapNode): { before?: number; after?: number } {
+  const before = typeof node.attrs?.spaceBefore === 'number' ? Math.round(node.attrs.spaceBefore * 20) : undefined;
+  const after = typeof node.attrs?.spaceAfter === 'number' ? Math.round(node.attrs.spaceAfter * 20) : undefined;
+  return {
+    ...(before !== undefined && before >= 0 ? { before } : {}),
+    ...(after !== undefined && after >= 0 ? { after } : {}),
+  };
+}
+
+/** Word paragraph first-line / hanging indent in twips from millimetres. */
+export function docxParagraphIndentAttr(
+  node: TipTapNode,
+): { firstLine?: number; hanging?: number; left?: number } | undefined {
+  const first = typeof node.attrs?.firstLineIndent === 'number' ? node.attrs.firstLineIndent : null;
+  const hanging = typeof node.attrs?.hangingIndent === 'number' ? node.attrs.hangingIndent : null;
+  if (hanging !== null && hanging > 0) {
+    const tw = mmToTwips(hanging);
+    return { left: tw, hanging: tw };
+  }
+  if (first !== null && first !== 0) {
+    return first > 0 ? { firstLine: mmToTwips(first) } : { hanging: mmToTwips(-first) };
+  }
+  return undefined;
+}
+
 /**
  * The numbers the references carry, per kind. The body runs name their
  * references through it: a footnote reference becomes a real
@@ -119,6 +145,8 @@ export function buildTextRuns(
         bold: hasMark(marks, 'bold'),
         italics: hasMark(marks, 'italic'),
         strike: hasMark(marks, 'strike'),
+        subScript: hasMark(marks, 'subscript') || undefined,
+        superScript: hasMark(marks, 'superscript') || undefined,
         underline:
           hasMark(marks, 'underline') || safeHref ? { type: UnderlineType.SINGLE } : undefined,
         color: style.color

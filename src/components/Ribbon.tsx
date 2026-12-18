@@ -32,6 +32,10 @@ export interface RibbonProps {
   onOpenMerge: () => void;
   onOpenLibrary: () => void;
   onOpenPageSetup: () => void;
+  onOpenCompare?: () => void;
+  onOpenEquation?: () => void;
+  onOpenGoTo?: () => void;
+  onOpenSymbols?: () => void;
   onEditHeader: () => void;
   onEditFooter: () => void;
   pageSetup: PageSetup;
@@ -103,6 +107,10 @@ export const Ribbon: React.FC<RibbonProps> = ({
   onOpenMerge,
   onOpenLibrary,
   onOpenPageSetup,
+  onOpenCompare,
+  onOpenEquation,
+  onOpenGoTo,
+  onOpenSymbols,
   onEditHeader,
   onEditFooter,
   pageSetup,
@@ -257,82 +265,51 @@ export const Ribbon: React.FC<RibbonProps> = ({
         >
           {effectiveTab === 'home' && (
             <RibbonHomeTab
-              editor={editor}
-              disabled={writeDisabled}
-              onNewDocument={onNewDocument}
-              onToggleFind={onToggleFind}
-              onClipboardCut={handleCut}
-              onClipboardCopy={handleCopy}
-              onClipboardPaste={handlePaste}
+              editor={editor} disabled={writeDisabled} onNewDocument={onNewDocument}
+              onToggleFind={onToggleFind} onClipboardCut={handleCut} onClipboardCopy={handleCopy}
+              onClipboardPaste={handlePaste} onOpenSymbols={onOpenSymbols}
             />
           )}
 
           {effectiveTab === 'insert' && (
             <RibbonInsertTab
-              editor={editor}
-              disabled={writeDisabled}
-              onNewDocument={onNewDocument}
-              onInvalidLink={onInvalidLink}
-              onOpenPageSetup={onOpenPageSetup}
-              onEditHeader={onEditHeader}
-              onEditFooter={onEditFooter}
-              onOpenMerge={onOpenMerge}
-              onOpenLibrary={onOpenLibrary}
-              showReferencesRail={showReferencesRail}
-              onToggleReferencesRail={onToggleReferencesRail}
+              editor={editor} disabled={writeDisabled} onNewDocument={onNewDocument}
+              onInvalidLink={onInvalidLink} onOpenPageSetup={onOpenPageSetup} onEditHeader={onEditHeader}
+              onEditFooter={onEditFooter} onOpenMerge={onOpenMerge} onOpenLibrary={onOpenLibrary}
+              onOpenEquation={onOpenEquation} onOpenSymbols={onOpenSymbols}
+              showReferencesRail={showReferencesRail} onToggleReferencesRail={onToggleReferencesRail}
             />
           )}
 
           {effectiveTab === 'layout' && (
             <RibbonLayoutTab
-              disabled={disabled}
-              pageSetup={pageSetup}
-              onPageSetupChange={onPageSetupChange}
-              onOpenPageSetup={onOpenPageSetup}
+              disabled={disabled} pageSetup={pageSetup}
+              onPageSetupChange={onPageSetupChange} onOpenPageSetup={onOpenPageSetup}
             />
           )}
 
           {effectiveTab === 'review' && (
             <RibbonReviewTab
-              editor={editor}
-              disabled={disabled}
-              proofing={proofing}
-              canAddComment={canAddComment}
-              onAddComment={onAddComment}
-              showComments={showComments}
-              openCommentCount={openCommentCount}
-              onToggleComments={onToggleComments}
-              showChangesRail={showChangesRail}
-              openChangeCount={openChangeCount}
-              onToggleChangesRail={onToggleChangesRail}
-              trackingChanges={trackingChanges}
-              onTrackingChangesChange={onTrackingChangesChange}
-              author={author}
-              onAuthorChange={onAuthorChange}
-              docSnapshot={docSnapshot}
-              bandChanges={bandChanges}
-              onResolveBandChange={onResolveBandChange}
-              onResolveAllBandChanges={onResolveAllBandChanges}
+              editor={editor} disabled={disabled} proofing={proofing}
+              canAddComment={canAddComment} onAddComment={onAddComment}
+              showComments={showComments} openCommentCount={openCommentCount} onToggleComments={onToggleComments}
+              showChangesRail={showChangesRail} openChangeCount={openChangeCount} onToggleChangesRail={onToggleChangesRail}
+              onOpenCompare={onOpenCompare} onOpenGoTo={onOpenGoTo}
+              trackingChanges={trackingChanges} onTrackingChangesChange={onTrackingChangesChange}
+              author={author} onAuthorChange={onAuthorChange} docSnapshot={docSnapshot}
+              bandChanges={bandChanges} onResolveBandChange={onResolveBandChange} onResolveAllBandChanges={onResolveAllBandChanges}
             />
           )}
 
           {effectiveTab === 'view' && (
             <RibbonViewTab
-              disabled={disabled}
-              mode={mode}
-              onModeChange={onModeChange}
-              showOutline={showOutline}
-              onToggleOutline={onToggleOutline}
-              showComments={showComments}
-              onToggleComments={onToggleComments}
-              showReferencesRail={showReferencesRail}
-              onToggleReferencesRail={onToggleReferencesRail}
-              showStatsDrawer={showStatsDrawer}
-              onToggleStatsDrawer={onToggleStatsDrawer}
-              showRuler={showRuler}
-              onToggleRuler={onToggleRuler}
-              zoom={zoom}
-              onZoomChange={onZoomChange}
+              disabled={disabled} mode={mode} onModeChange={onModeChange}
+              showOutline={showOutline} onToggleOutline={onToggleOutline}
+              showComments={showComments} onToggleComments={onToggleComments}
+              showReferencesRail={showReferencesRail} onToggleReferencesRail={onToggleReferencesRail}
+              showStatsDrawer={showStatsDrawer} onToggleStatsDrawer={onToggleStatsDrawer}
+              showRuler={showRuler} onToggleRuler={onToggleRuler}
+              zoom={zoom} onZoomChange={onZoomChange}
             />
           )}
 

@@ -41,4 +41,4 @@
 
 ## Planned
 
-- (open) — no next milestone scoped yet; v0.9 (Wave 16) landed 2026-12-13, Wave 17 housekeeping (≤350 lines per file) followed on the same day.
+- **v0.10 / Wave W4 — Word Pro Parity**: multi-column layout (`1`–`3` columns, gap, divider), watermark, and page border/tint rendered across Write mode, Paged Preview, Print, PDF, `.docx`, and `.odt`; Subscript/Superscript, Change Case, reactive Formatting Marks (`¶`), Format Painter with double-click lock, Paragraph Spacing & First-Line/Hanging Indents; Compare Documents with atomic tracked-change diff insertion, Regex/Whole-Word Find & Replace, `Ctrl+G` Go To page/heading navigation, Symbol Picker, Table Sort & `ABOVE` formulas, and offline LaTeX Equation PNG insertion in lazy chunks.

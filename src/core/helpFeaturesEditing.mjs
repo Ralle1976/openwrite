@@ -242,4 +242,42 @@ export const HELP_FEATURES_EDITING = [
       ],
     },
   },
+  {
+    id: 'equations-symbols',
+    page: 'editing',
+    commands: [
+      'insert.equation',
+      'insert.symbol',
+      'format.subscript',
+      'format.superscript',
+      'view.formattingMarks',
+    ],
+    modals: ['equation', 'symbols'],
+    proofs: [],
+    shortcuts: [],
+    de: {
+      title: 'Formeln, Symbole, Formatpinsel und Absatzmarken',
+      where: 'Einfügen → Formel / Sonderzeichen · Start → Schriftart & Absatz',
+      summary:
+        'Tief-/Hochstellung, Groß-/Kleinschreibung, Formatpinsel, Formatierungszeichen (`¶`), Abstände & Einzüge sowie lokale LaTeX-Formeln und Sonderzeichen.',
+      steps: [
+        'Wähle unter `Start` Tiefgestellt (`x₂`), Hochgestellt (`x²`), Groß-/Kleinschreibung, den Formatpinsel (einfacher Klick oder Doppelklick-Sperre) oder `¶` für Formatierungszeichen.',
+        'Stelle unter `Absatzabstände & Einzüge` Abstand davor/danach (`pt`) sowie Erstzeilen-/Hängeeinzug (`mm`) ein.',
+        'Wähle `Einfügen → Formel…` für lokale LaTeX-Formeln als hochaufgelöstes Rasterbild oder `Einfügen → Sonderzeichen…` für typografische und mathematische Zeichen.',
+      ],
+      tip: 'Alle Formeln und Sonderzeichen werden 100 % lokal ohne CDN erzeugt und in `.docx`, `.odt`, HTML und PDF exportiert.',
+    },
+    en: {
+      title: 'Equations, symbols, format painter and marks',
+      where: 'Insert → Equation / Symbol · Home → Font & Paragraph',
+      summary:
+        'Subscript, superscript, change case, format painter, non-printing formatting marks (`¶`), spacing & indents, plus offline LaTeX equations and special symbols.',
+      steps: [
+        'In `Home`, use Subscript (`x₂`), Superscript (`x²`), Change Case, Format Painter (single click or double-click lock), or `¶` for Formatting Marks.',
+        'Open `Paragraph Spacing & Indents` to set before/after spacing (`pt`) and first-line or hanging indents (`mm`).',
+        'Choose `Insert → Equation…` to render offline LaTeX formulas into the document or `Insert → Symbol…` to pick currency, math, or typographic symbols.',
+      ],
+      tip: 'All equations and symbols work 100% locally with zero CDN calls and export to `.docx`, `.odt`, HTML and PDF.',
+    },
+  },
 ];

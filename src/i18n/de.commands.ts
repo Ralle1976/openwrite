@@ -62,4 +62,11 @@ export const deCommands = {
   'cmd.insertFootnote': 'Fußnote einfügen',
   'cmd.insertBibliography': 'Literaturverzeichnis einfügen',
   'cmd.insertToc': 'Inhaltsverzeichnis einfügen',
+  'cmd.goTo': 'Gehe zu Seite oder Überschrift…',
+  'cmd.compareDocs': 'Dokument vergleichen…',
+  'cmd.insertEquation': 'Formel einfügen…',
+  'cmd.insertSymbol': 'Sonderzeichen einfügen…',
+  'cmd.subscript': 'Tiefgestellt',
+  'cmd.superscript': 'Hochgestellt',
+  'cmd.formattingMarks': 'Formatierungszeichen umschalten',
 };

@@ -7,6 +7,7 @@ import {
   type DiffOp,
   type DocParagraph,
 } from '../core/docCompare';
+import { sanitizeImportedHtml } from '../core/htmlSanitizer';
 import { SuiteModal } from './SuiteModal';
 
 interface CompareDocsModalProps {
@@ -20,7 +21,7 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
   currentDoc,
   onClose,
   onInsertAsTrackedChanges,
-  author,
+  author: _author,
 }) => {
   const { t } = useI18n();
   const [secondFile, setSecondFile] = useState<File | null>(null);
@@ -65,7 +66,7 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
   };
 
   const handleInsertAsTracked = () => {
-    if (onInsertAsTrackedChanges && author) {
+    if (onInsertAsTrackedChanges) {
       onInsertAsTrackedChanges(diff);
     }
     onClose();
@@ -85,7 +86,7 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
         </div>
         <div
           className="ow-diff-content"
-          dangerouslySetInnerHTML={{ __html: op.value.html }}
+          dangerouslySetInnerHTML={{ __html: sanitizeImportedHtml(op.value.html) }}
         />
       </div>
     );
@@ -104,6 +105,7 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
           <div className="ow-compare-dropzone">
             <input
               ref={fileInputRef}
+              id="compare-file-input"
               type="file"
               accept=".docx,.odt,.md,.markdown,.openwrite.json,.json"
               onChange={handleFileSelect}

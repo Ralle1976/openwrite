@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Editor } from '@tiptap/react';
-import { CheckCheck, FileDiff, MessageSquare, MessageSquarePlus, XCircle } from 'lucide-react';
+import { CheckCheck, FileDiff, GitCompareArrows, MessageSquare, MessageSquarePlus, Navigation, XCircle } from 'lucide-react';
 import type { BandChange } from '../../core/bandChangeReview';
 import type { ProofingController } from '../../hooks/useProofing';
 import { useI18n } from '../../i18n/context';
@@ -20,6 +20,8 @@ export interface RibbonReviewTabProps {
   showChangesRail?: boolean;
   openChangeCount?: number;
   onToggleChangesRail?: () => void;
+  onOpenCompare?: () => void;
+  onOpenGoTo?: () => void;
   trackingChanges: boolean;
   onTrackingChangesChange: (tracking: boolean) => void;
   author: string;
@@ -42,6 +44,8 @@ export const RibbonReviewTab: React.FC<RibbonReviewTabProps> = ({
   showChangesRail = false,
   openChangeCount = 0,
   onToggleChangesRail,
+  onOpenCompare,
+  onOpenGoTo,
   trackingChanges,
   onTrackingChangesChange,
   author,
@@ -148,6 +152,38 @@ export const RibbonReviewTab: React.FC<RibbonReviewTabProps> = ({
         </div>
         <span className="ow-ribbon-group-label">{t('ribbon.group.trackChanges')}</span>
       </div>
+
+      {(onOpenCompare || onOpenGoTo) && (
+        <div className="ow-ribbon-group">
+          <div className="ow-ribbon-group-body">
+            {onOpenCompare && (
+              <button
+                type="button"
+                className="ow-tool-btn ow-ribbon-text-btn"
+                disabled={disabled}
+                onClick={onOpenCompare}
+                title={t('ribbon.compareDocsTitle')}
+              >
+                <GitCompareArrows size={14} />
+                <span>{t('ribbon.compareDocs')}</span>
+              </button>
+            )}
+            {onOpenGoTo && (
+              <button
+                type="button"
+                className="ow-tool-btn ow-ribbon-text-btn"
+                disabled={disabled}
+                onClick={onOpenGoTo}
+                title={t('ribbon.goToTitle')}
+              >
+                <Navigation size={14} />
+                <span>{t('ribbon.goTo')}</span>
+              </button>
+            )}
+          </div>
+          <span className="ow-ribbon-group-label">{t('ribbon.group.compareNav')}</span>
+        </div>
+      )}
     </>
   );
 };

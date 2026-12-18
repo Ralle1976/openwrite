@@ -22,6 +22,10 @@ const SELF_CLOSING: Record<ActiveModal, string | null> = {
   merge: null,
   // The library keeps no shortcut of its own: Escape and the backdrop close it.
   library: null,
+  compare: null,
+  equation: null,
+  goto: null,
+  symbols: null,
 };
 
 const ALL_MODALS = Object.keys(SELF_CLOSING) as ActiveModal[];

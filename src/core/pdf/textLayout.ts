@@ -16,6 +16,8 @@ export interface TextStyleSpec {
   color: string;
   underline: boolean;
   strike: boolean;
+  sub?: boolean;
+  super?: boolean;
 }
 
 export interface Segment {
@@ -83,6 +85,8 @@ export function breakIntoLines(
   segments: Segment[],
   maxWidth: number,
   lineHeightFactor: number,
+  firstLineOffset = 0,
+  restLineOffset = 0,
 ): Line[] {
   const tokens = toTokens(segments);
   const lines: Line[] = [];
@@ -112,8 +116,9 @@ export function breakIntoLines(
 
     const wordWidth = segmentWidth({ text: token.text, style: token.style });
     const spaceWidth = pendingSpace ? segmentWidth(pendingSpace) : 0;
+    const lineLimit = Math.max(40, maxWidth - (lines.length === 0 ? firstLineOffset : restLineOffset));
 
-    if (current.length > 0 && currentWidth + spaceWidth + wordWidth > maxWidth) {
+    if (current.length > 0 && currentWidth + spaceWidth + wordWidth > lineLimit) {
       flush(true);
       pendingSpace = null;
     }

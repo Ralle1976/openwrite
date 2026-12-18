@@ -106,11 +106,13 @@
     gap: 0 !important;
   }
   .ow-page-card {
-    border: none !important;
     box-shadow: none !important;
     margin: 0 !important;
     break-after: page;
     page-break-after: always;
+  }
+  .ow-page-card:not([data-has-page-border="true"]) {
+    border: none !important;
   }
   .ow-page-card:last-child {
     break-after: auto;

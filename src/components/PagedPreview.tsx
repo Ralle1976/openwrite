@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { HeaderFooterBand } from './HeaderFooterBand';
+import { PageWatermarkOverlay } from './PageWatermarkOverlay';
+import { pageBorderSurfaceStyle, pageColumnsBodyStyle } from '../core/pageLayoutCss';
 import type { BandSlot } from '../hooks/useBandEditing';
 import { resolveHeaderFooter } from '../core/headerFooterTemplate';
 import { bandsForPage, getEffectivePageDimensions, isFirstPageBand, isEvenPageBand } from '../core/pageSetup';
@@ -129,12 +131,15 @@ export const PagedPreview: React.FC<PagedPreviewProps> = ({
           <article
             key={page.pageNumber}
             className={`ow-page-card is-${pageSetup.pageSize.toLowerCase()} is-${pageSetup.orientation}`}
+            data-has-page-border={pageSetup.pageBorder ? 'true' : undefined}
             style={{
               width: `${dimensions.widthMm}mm`,
               minHeight: `${dimensions.heightMm}mm`,
               padding: paddingStyle,
+              ...pageBorderSurfaceStyle(pageSetup),
             }}
           >
+            <PageWatermarkOverlay pageSetup={pageSetup} />
             {header && (
               <HeaderFooterBand
                 band="header"
@@ -151,6 +156,8 @@ export const PagedPreview: React.FC<PagedPreviewProps> = ({
             )}
             <div
               className="ow-page-body ow-prose ProseMirror"
+              data-columns={pageSetup.columns && pageSetup.columns.count > 1 ? String(pageSetup.columns.count) : undefined}
+              style={pageColumnsBodyStyle(pageSetup)}
               dangerouslySetInnerHTML={{
                 __html: page.htmlBlocks.join('') + renderFootnotesAreaHtml(page.notes),
               }}

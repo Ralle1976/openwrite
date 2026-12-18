@@ -7,7 +7,11 @@ export type ActiveModal =
   | 'help'
   | 'clearAll'
   | 'merge'
-  | 'library';
+  | 'library'
+  | 'compare'
+  | 'equation'
+  | 'goto'
+  | 'symbols';
 
 /**
  * Commands that may still run while their own modal is open, so the same shortcut
@@ -19,6 +23,10 @@ const SELF_CLOSING_COMMANDS: Partial<Record<ActiveModal, string>> = {
   shortcuts: 'help.shortcuts',
   tour: 'tour.open',
   help: 'help.open',
+  goto: 'nav.goTo',
+  compare: 'review.compareDocs',
+  equation: 'insert.equation',
+  symbols: 'insert.symbol',
 };
 
 /** Whether a global command may run while `activeModal` is mounted. */

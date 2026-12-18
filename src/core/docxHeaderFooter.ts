@@ -21,6 +21,7 @@ import {
   TextRun,
 } from 'docx';
 import type { HeaderFooterConfig, PageSetup } from '../types/document';
+import { watermarkParagraph } from './docxPageLayout';
 import {
   findHeaderFooterTokens,
   headerFooterTokenText,
@@ -114,12 +115,19 @@ export function buildBandParts(
   const firstFooter = ownParagraph('first', 'footer');
   const evenHeader = ownParagraph('even', 'header');
   const evenFooter = ownParagraph('even', 'footer');
+  const watermarkOf = () => (setup.watermark ? watermarkParagraph(setup.watermark) : null);
+  const defaultHeaderChildren = [runningHeader, watermarkOf()].filter((p): p is Paragraph => Boolean(p));
+  const titlePage = Boolean(firstHeader || firstFooter);
+  const firstWatermark = titlePage ? watermarkOf() : null;
+  const firstHeaderChildren = [firstHeader, firstWatermark].filter((p): p is Paragraph => Boolean(p));
+  const evenWatermark = setup.evenPage ? watermarkOf() : null;
+  const evenHeaderChildren = [evenHeader, evenWatermark].filter((p): p is Paragraph => Boolean(p));
 
   return {
     headers: {
-      ...(runningHeader ? { default: new Header({ children: [runningHeader] }) } : {}),
-      ...(firstHeader ? { first: new Header({ children: [firstHeader] }) } : {}),
-      ...(evenHeader ? { even: new Header({ children: [evenHeader] }) } : {}),
+      ...(defaultHeaderChildren.length > 0 ? { default: new Header({ children: defaultHeaderChildren }) } : {}),
+      ...(firstHeaderChildren.length > 0 ? { first: new Header({ children: firstHeaderChildren }) } : {}),
+      ...(evenHeaderChildren.length > 0 ? { even: new Header({ children: evenHeaderChildren }) } : {}),
     },
     footers: {
       ...(runningFooter ? { default: new Footer({ children: [runningFooter] }) } : {}),

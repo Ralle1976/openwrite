@@ -1,5 +1,6 @@
 import React from 'react';
-import { PanelBottom, PanelTop, SlidersHorizontal } from 'lucide-react';
+import { Columns2, PanelBottom, PanelTop, SlidersHorizontal } from 'lucide-react';
+import { normalizePageColumns } from '../../core/pageLayout';
 import { MARGIN_PRESETS } from '../../core/pageSetup';
 import { useI18n } from '../../i18n/context';
 import type { PageSetup, PageSize } from '../../types/document';
@@ -150,6 +151,50 @@ export const RibbonLayoutTab: React.FC<RibbonLayoutTabProps> = ({
           <span className="ow-ribbon-metric-pill" aria-hidden="true">
             {pageSetup.marginsMm.left}/{pageSetup.marginsMm.top} mm
           </span>
+
+          <label className="ow-ribbon-inline-select" title={t('pageSetup.columns')}>
+            <Columns2 size={13} aria-hidden="true" />
+            <select
+              className="ow-select ow-ribbon-select"
+              value={pageSetup.columns?.count ?? 1}
+              disabled={disabled}
+              onChange={(e) => {
+                const nextCount = Number(e.target.value) as 1 | 2 | 3;
+                onPageSetupChange((prev) => ({
+                  ...prev,
+                  columns: normalizePageColumns({ ...prev.columns, count: nextCount }),
+                }));
+              }}
+              aria-label={t('ribbon.columnsAria')}
+            >
+              <option value={1}>{t('pageSetup.columns1')}</option>
+              <option value={2}>{t('pageSetup.columns2')}</option>
+              <option value={3}>{t('pageSetup.columns3')}</option>
+            </select>
+          </label>
+
+          {pageSetup.watermark?.text && (
+            <button
+              type="button"
+              className="ow-tool-btn ow-ribbon-text-btn is-active"
+              disabled={disabled}
+              onClick={onOpenPageSetup}
+              title={t('pageSetup.watermark')}
+            >
+              <span>{t('ribbon.watermarkActive')}</span>
+            </button>
+          )}
+          {pageSetup.pageBorder && (
+            <button
+              type="button"
+              className="ow-tool-btn ow-ribbon-text-btn is-active"
+              disabled={disabled}
+              onClick={onOpenPageSetup}
+              title={t('pageSetup.pageBorder')}
+            >
+              <span>{t('ribbon.pageBorderActive')}</span>
+            </button>
+          )}
         </div>
         <span className="ow-ribbon-group-label">{t('ribbon.group.marginsSize')}</span>
       </div>

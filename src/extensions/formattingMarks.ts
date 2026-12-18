@@ -9,7 +9,8 @@
  * Uses ProseMirror Decoration API for visual indicators.
  */
 
-import { Plugin, PluginKey } from '@tiptap/pm/state';
+import { Extension } from '@tiptap/core';
+import { Plugin, PluginKey, type EditorState } from '@tiptap/pm/state';
 import { Decoration, DecorationSet } from '@tiptap/pm/view';
 
 export const formattingMarksKey = new PluginKey('formattingMarks');
@@ -82,29 +83,75 @@ function createDecorations(doc: any, config: FormattingMarksConfig): DecorationS
   return DecorationSet.create(doc, decorations);
 }
 
-export function createFormattingMarksPlugin(config: Partial<FormattingMarksConfig> = {}): Plugin {
+export interface FormattingMarksState {
+  config: FormattingMarksConfig;
+  decorations: DecorationSet;
+}
+
+export function createFormattingMarksPlugin(config: Partial<FormattingMarksConfig> = {}): Plugin<FormattingMarksState> {
   const fullConfig = { ...DEFAULT_CONFIG, ...config };
 
-  return new Plugin({
+  return new Plugin<FormattingMarksState>({
     key: formattingMarksKey,
     state: {
-      init: (_, { doc }) => createDecorations(doc, fullConfig),
-      apply: (tr, decorations) => {
-        if (tr.docChanged || tr.selectionSet) {
-          return createDecorations(tr.doc, fullConfig);
+      init: (_, { doc }) => ({
+        config: fullConfig,
+        decorations: fullConfig.enabled ? createDecorations(doc, fullConfig) : DecorationSet.empty,
+      }),
+      apply: (tr, prev) => {
+        const meta = tr.getMeta(formattingMarksKey) as Partial<FormattingMarksConfig> | boolean | undefined;
+        let nextConfig = prev.config;
+        if (meta !== undefined) {
+          nextConfig = typeof meta === 'boolean'
+            ? { ...prev.config, enabled: meta }
+            : { ...prev.config, ...meta };
+          return {
+            config: nextConfig,
+            decorations: nextConfig.enabled ? createDecorations(tr.doc, nextConfig) : DecorationSet.empty,
+          };
         }
-        return decorations.map(tr.mapping, tr.doc);
+        if (tr.docChanged || tr.selectionSet) {
+          return {
+            config: nextConfig,
+            decorations: nextConfig.enabled ? createDecorations(tr.doc, nextConfig) : DecorationSet.empty,
+          };
+        }
+        return {
+          config: nextConfig,
+          decorations: prev.decorations.map(tr.mapping, tr.doc),
+        };
       },
     },
     props: {
       decorations(state) {
-        return formattingMarksKey.getState(state);
+        return formattingMarksKey.getState(state)?.decorations ?? DecorationSet.empty;
       },
     },
   });
 }
 
+/** Whether formatting marks are currently visible in the editor. */
+export function isFormattingMarksEnabled(state: EditorState): boolean {
+  return Boolean(formattingMarksKey.getState(state)?.config.enabled);
+}
+
+/** Toggle formatting marks visibility via a ProseMirror transaction. */
+export function setFormattingMarksEnabled(editor: any, enabled: boolean): boolean {
+  if (!editor?.view || !editor?.state) return false;
+  const tr = editor.state.tr.setMeta(formattingMarksKey, { enabled });
+  editor.view.dispatch(tr);
+  return true;
+}
+
+/** TipTap extension registering the formatting marks plugin (off by default). */
+export const FormattingMarks = Extension.create({
+  name: 'formattingMarks',
+  addProseMirrorPlugins() {
+    return [createFormattingMarksPlugin({ enabled: false, showSpaces: true })];
+  },
+});
+
 /** The decorations the plugin currently holds. */
 export function getFormattingMarksState(state: any): DecorationSet | undefined {
-  return formattingMarksKey.getState(state);
+  return formattingMarksKey.getState(state)?.decorations;
 }

@@ -12,6 +12,7 @@
  */
 import { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT, WALKTHROUGH_LANGUAGE } from './helpWalkthroughs.mjs';
 import { HELP_FEATURES_REVIEW } from './helpFeaturesReview.mjs';
+import { HELP_FEATURES_PRO } from './helpFeaturesPro.mjs';
 import { HELP_FEATURES_START } from './helpFeaturesStart.mjs';
 import { HELP_FEATURES_EDITING } from './helpFeaturesEditing.mjs';
 import { HELP_FEATURES_LAYOUT } from './helpFeaturesLayout.mjs';
@@ -135,6 +136,7 @@ export const HELP_FEATURES = [
   ...HELP_FEATURES_EDITING,
   ...HELP_FEATURES_LAYOUT,
   ...HELP_FEATURES_REVIEW,
+  ...HELP_FEATURES_PRO,
 ];
 
 export { HELP_WALKTHROUGHS, WALKTHROUGH_FORMAT, WALKTHROUGH_LANGUAGE };

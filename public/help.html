@@ -286,6 +286,7 @@
         <li><a href="#f-images">Images</a></li>
         <li><a href="#f-markdown-shortcuts">Markdown characters while you write</a></li>
         <li><a href="#f-clipboard">Cut, copy and paste</a></li>
+        <li><a href="#f-equations-symbols">Equations, symbols, format painter and marks</a></li>
         </ul>
       </nav>
     <article id="f-typography" aria-labelledby="f-typography-title">
@@ -393,6 +394,17 @@
         <li>With <kbd>Ctrl + X</kbd>, <kbd>Ctrl + C</kbd> and <kbd>Ctrl + V</kbd>, formatting, lists and tables survive, also from other programs.</li>
       </ol>
     </article>
+    <article id="f-equations-symbols" aria-labelledby="f-equations-symbols-title">
+      <h3 id="f-equations-symbols-title">Equations, symbols, format painter and marks</h3>
+      <p class="where"><span class="where-label">Where:</span> Insert → Equation / Symbol · Home → Font &amp; Paragraph</p>
+      <p class="summary">Subscript, superscript, change case, format painter, non-printing formatting marks (<code>¶</code>), spacing &amp; indents, plus offline LaTeX equations and special symbols.</p>
+      <ol class="steps">
+        <li>In <code>Home</code>, use Subscript (<code>x₂</code>), Superscript (<code>x²</code>), Change Case, Format Painter (single click or double-click lock), or <code>¶</code> for Formatting Marks.</li>
+        <li>Open <code>Paragraph Spacing &amp; Indents</code> to set before/after spacing (<code>pt</code>) and first-line or hanging indents (<code>mm</code>).</li>
+        <li>Choose <code>Insert → Equation…</code> to render offline LaTeX formulas into the document or <code>Insert → Symbol…</code> to pick currency, math, or typographic symbols.</li>
+      </ol>
+    <p class="tip"><strong>Tip:</strong> All equations and symbols work 100% locally with zero CDN calls and export to <code>.docx</code>, <code>.odt</code>, HTML and PDF.</p>
+    </article>
     </section>,
     <section id="p-layout" aria-labelledby="p-layout-title">
       <h2 id="layout-title">Page setup &amp; layout</h2>
@@ -422,13 +434,13 @@
     <article id="f-page-setup-pro" aria-labelledby="f-page-setup-pro-title">
       <h3 id="f-page-setup-pro-title">Columns, watermark and page border</h3>
       <p class="where"><span class="where-label">Where:</span> Layout → Page Setup: Columns, Watermark and Page Border</p>
-      <p class="summary">Columns, the watermark and the page border apply to every page and travel into the Word and OpenDocument export.</p>
+      <p class="summary">Columns, the watermark and the page border apply to every page and render across Write mode, Paged Preview, Print, PDF, Word and OpenDocument.</p>
       <ol class="steps">
         <li>Columns: choose 1, 2 or 3 columns, a gap of 0 to 20 mm and, optionally, a divider line.</li>
         <li>Watermark: switch it on and enter a text of up to 200 characters, an angle, an opacity and a colour.</li>
         <li>Page Border: choose the line style, the line width, the line colour and, optionally, a page tint.</li>
       </ol>
-    <p class="tip"><strong>Tip:</strong> The paged preview, print and PDF do not show columns, watermark and page border. They are in the exported <code>.docx</code> and <code>.odt</code> file.</p>
+    <p class="tip"><strong>Tip:</strong> Paged Preview, Print, PDF, <code>.docx</code> and <code>.odt</code> all render columns, watermarks and page borders consistently.</p>
     </article>
     <article id="f-header-footer" aria-labelledby="f-header-footer-title">
       <h3 id="f-header-footer-title">Headers and footers</h3>
@@ -514,6 +526,7 @@
         <li><a href="#f-track-changes">Track changes</a></li>
         <li><a href="#f-margin-notes">Margin notes</a></li>
         <li><a href="#f-proofing">Proofing</a></li>
+        <li><a href="#f-compare-goto">Compare documents and Go To</a></li>
         </ul>
       </nav>
     <article id="f-track-changes" aria-labelledby="f-track-changes-title">
@@ -571,6 +584,23 @@
       <thead><tr><th scope="col">Key(s)</th><th scope="col">Action</th></tr></thead>
       <tbody>
         <tr><td><kbd>F7</kbd></td><td>Open the proofing panel</td></tr>
+      </tbody>
+    </table>
+    </article>
+    <article id="f-compare-goto" aria-labelledby="f-compare-goto-title">
+      <h3 id="f-compare-goto-title">Compare documents and Go To</h3>
+      <p class="where"><span class="where-label">Where:</span> Review → Compare… / Go To… (<kbd>Ctrl + G</kbd>)</p>
+      <p class="summary">Compare the active document locally against a <code>.docx</code>, <code>.odt</code>, <code>.md</code>, or <code>.openwrite.json</code> file, insert differences as tracked changes, or jump straight to pages and headings.</p>
+      <ol class="steps">
+        <li>Open <code>Review → Compare…</code> and choose a second local document.</li>
+        <li>Inspect differences side by side or unified, and optionally apply <code>Insert as Tracked Changes</code>.</li>
+        <li>Press <kbd>Ctrl + G</kbd> or choose <code>Go To…</code> to jump directly to a rendered page number or <code>H1</code>–<code>H3</code> heading.</li>
+      </ol>
+    <table>
+      <caption class="vh">Compare documents and Go To: Shortcuts</caption>
+      <thead><tr><th scope="col">Key(s)</th><th scope="col">Action</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + G</kbd></td><td>Go to page or heading</td></tr>
       </tbody>
     </table>
     </article>
@@ -735,6 +765,7 @@
         <tr><td><kbd>Ctrl + Alt + M</kbd></td><td>Add margin note from selection</td></tr>
         <tr><td><kbd>Ctrl + Alt + C</kbd></td><td>Toggle Margin Notes</td></tr>
         <tr><td><kbd>F7</kbd></td><td>Open the proofing panel</td></tr>
+        <tr><td><kbd>Ctrl + G</kbd></td><td>Go to page or heading</td></tr>
         <tr class="group"><th scope="rowgroup" colspan="2">Footnotes &amp; sources</th></tr>
         <tr><td><kbd>Ctrl + Alt + F</kbd></td><td>Insert Footnote</td></tr>
         <tr class="group"><th scope="rowgroup" colspan="2">Files &amp; keeping</th></tr>

@@ -31,11 +31,24 @@ export const SymbolPickerModal: React.FC<SymbolPickerModalProps> = ({
     searchInputRef.current?.focus();
   }, []);
 
+  const trimmedSearch = searchQuery.trim().toLowerCase();
   const filteredSymbols = SYMBOLS.filter((symbol) => {
-    if (symbol.category !== activeCategory) return false;
-    if (!searchQuery) return true;
-    return symbol.name.toLowerCase().includes(searchQuery.toLowerCase());
+    if (trimmedSearch) {
+      return (
+        symbol.name.toLowerCase().includes(trimmedSearch) ||
+        symbol.char.toLowerCase().includes(trimmedSearch)
+      );
+    }
+    return symbol.category === activeCategory;
   });
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const delta = e.key === 'ArrowRight' ? 1 : -1;
+    const next = SYMBOL_CATEGORIES[(idx + delta + SYMBOL_CATEGORIES.length) % SYMBOL_CATEGORIES.length];
+    if (next) setActiveCategory(next.id);
+  };
 
   const insertSymbol = (char: string) => {
     if (!editor) return;
@@ -64,7 +77,7 @@ export const SymbolPickerModal: React.FC<SymbolPickerModalProps> = ({
         </div>
 
         <div className="ow-symbol-categories" role="tablist" aria-label={t('symbols.categoriesLabel')}>
-          {SYMBOL_CATEGORIES.map((cat) => (
+          {SYMBOL_CATEGORIES.map((cat, idx) => (
             <button
               key={cat.id}
               role="tab"
@@ -73,6 +86,7 @@ export const SymbolPickerModal: React.FC<SymbolPickerModalProps> = ({
               id={`ow-symbol-tab-${cat.id}`}
               className={`ow-symbol-category-tab ${activeCategory === cat.id ? 'is-active' : ''}`}
               onClick={() => setActiveCategory(cat.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
             >
               {t(CATEGORY_LABEL_KEYS[cat.id])}
             </button>

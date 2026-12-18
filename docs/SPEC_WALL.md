@@ -184,20 +184,20 @@ Before any visibility change is considered, and rerun on every release candidate
 
 Every feature in this wave preserves 100% client-side privacy (0 external requests, opt-in storage invariant `AT-P0`), DE/EN localization, `<= 350 LOC` per `src/` module, and responsive rendering across Desktop (`1440×900`), Mobile (`390×844`), and Landscape (`852×393`) with `>= 44×44 px` touch targets.
 
-1. **Page Layout Pro (`src/core/pageLayoutPro.ts`, `src/components/PageSetupModal.tsx`):**
-   - Multi-column layout (`1`, `2`, or `3` columns with configurable gap and optional divider line) across Write mode, Paged Preview, Print, `.docx` (`w:cols`), `.odt` (`style:columns`), HTML, and PDF.
-   - Page Watermark (custom text, angle, opacity, color) and Page Border/Tint across Paged Preview, Print, PDF, `.docx`, and `.odt`.
-2. **Typography & Editing Pro (`src/core/formattingMarks.ts`, `src/core/formatPainter.ts`, `src/components/SymbolPickerModal.tsx`):**
+1. **Page Layout Pro (`src/core/pageLayout.ts`, `src/core/pageLayoutCss.ts`, `src/components/PageSetupModal.tsx`, `src/core/pdf/pageDecorations.ts`):**
+   - Multi-column layout (`1`, `2`, or `3` columns with configurable gap and optional divider line) rendered live across Write mode, Paged Preview, Print, `.docx` (`w:cols`), `.odt` (`style:columns`), and multi-column PDF flow.
+   - Page Watermark (custom text, angle, opacity, color) and Page Border/Tint across Write mode, Paged Preview, Print, PDF, `.docx`, and `.odt`.
+2. **Typography & Editing Pro (`src/extensions/formattingMarks.ts`, `src/core/formatPainter.ts`, `src/components/TypographyExtras.tsx`, `src/components/ribbon/ParagraphSpacingPopover.tsx`, `src/components/SymbolPickerModal.tsx`):**
    - Subscript (`x₂`), Superscript (`x²`), and Change Case (`UPPER`, `lower`, `Title Case`).
-   - Paragraph Spacing Before/After (`pt`) and First-Line / Hanging Indent synced with interactive Margin Ruler handles and `.docx`/`.odt`/HTML/PDF round-trip.
-   - Format Painter (single-apply click & persistent double-click lock).
-   - Non-printing Formatting Marks (`¶`) visibility toggle and local Special Characters / Symbols Picker (`§`, `€`, `©`, `®`, `™`, `±`, `×`, `÷`, `–`, `—`, `→`, `✓`, Greek/Math).
+   - Paragraph Spacing Before/After (`pt`) and First-Line / Hanging Indent (`mm`) with live ribbon popover and `.docx`/`.odt`/HTML/PDF round-trip.
+   - Format Painter (single-apply click & persistent double-click lock copying character marks and paragraph spacing/indents).
+   - Reactive non-printing Formatting Marks (`¶`) ProseMirror plugin toggle and local Special Characters / Symbols Picker (`§`, `€`, `©`, `®`, `™`, `±`, `×`, `÷`, `–`, `—`, `→`, `✓`, Greek/Math) with cross-category search and arrow navigation.
 3. **Review & Navigation Pro (`src/core/docCompare.ts`, `src/components/CompareDocsModal.tsx`, `src/components/GoToModal.tsx`):**
-   - Compare Documents: load a second local `.docx`/`.odt`/`.md`/`.openwrite.json`, compute paragraph/word diff locally, display side-by-side comparison, or insert differences as Tracked Changes.
+   - Compare Documents: load a second local `.docx`/`.odt`/`.md`/`.openwrite.json`, compute paragraph/word diff locally, display side-by-side comparison, or insert differences atomically as Tracked Changes (`insertion` / `deletion` marks).
    - Regex (`.*`) and Whole-Word (`\b`) toggles in Find & Replace with invalid-regex error handling.
-   - Go To (`Ctrl+G`) modal jumping directly to page number or heading.
-4. **Tables & Offline Math Pro (`src/core/tableCalc.ts`, `src/core/mathRender.ts`, `src/components/EquationModal.tsx`):**
+   - Go To (`Ctrl+G`) modal using real deterministic pagination (`paginateHtmlBlocks`) jumping directly to rendered page numbers or `H1`–`H3` headings.
+4. **Tables & Offline Math Pro (`src/core/tableCalc.ts`, `src/core/mathRender.ts`, `src/core/equationImage.ts`, `src/components/EquationModal.tsx`):**
    - Table Sort (`A→Z` / `Z→A` by active column, preserving header row + undo).
    - Local Table Formulas (`=SUM(ABOVE)`, `=AVERAGE(ABOVE)`, `=COUNT(ABOVE)`, `=MIN(ABOVE)`, `=MAX(ABOVE)`).
-   - Offline Equation block / inline formula rendered locally (zero CDN) via lightweight LaTeX-subset to MathML/SVG in a lazy-loaded chunk keeping initial bundle within baseline.
-5. **Traceability:** New tests and `AT-*` rows are added atomically in `docs/ACCEPTANCE_TESTS.md` (with `tests/acceptanceCoverage.test.ts` green).
+   - Offline Equation block / inline raster PNG insertion rendered locally (zero CDN) via SVG/Canvas rasterization and KaTeX inside lazy-loaded modal chunks keeping initial bundle within baseline.
+5. **Traceability:** New tests and `AT-*` rows are added atomically in `docs/ACCEPTANCE_TESTS.md` (with `tests/acceptanceCoverage.test.ts` and `npm run docs:check-drift` green).

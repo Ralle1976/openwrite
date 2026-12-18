@@ -1,3 +1,4 @@
+import { diffToTrackedChanges } from '../core/docCompare';
 import type { AppModalsProps } from '../components/AppModals';
 import type { AppNoticesProps } from '../components/AppNotices';
 import type { StatusBarProps } from '../components/StatusBar';
@@ -90,12 +91,19 @@ export function useShellViewModel({
     },
     modals: {
       activeModal: session.activeModal,
+      editor: session.editor,
+      docSnapshot: session.docSnapshot,
+      author: session.author,
       pageSetup: session.pageSetup,
       onPageSetupChange: session.setPageSetup,
       commands: suiteCommands,
       merge,
       library,
       onSelectTemplate: io.handleApplyTemplate,
+      onInsertCompareTrackedChanges: (diff) => {
+        if (!session.editor) return;
+        diffToTrackedChanges(diff, session.editor, session.author || 'Reviewer');
+      },
       onClose: () => session.setActiveModal(null),
       onRestartTour: session.restartTour,
       onOpenShortcuts: () => session.setActiveModal('shortcuts'),
