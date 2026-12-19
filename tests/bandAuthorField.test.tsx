@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 /**
  * The `{author}` placeholder of a running header or footer: the author of the
  * change-tracking session, written as a live field in Word and OpenDocument,

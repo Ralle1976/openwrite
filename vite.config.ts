@@ -14,7 +14,6 @@ function readPackageVersion(): string {
   return pkg.version || 'dev';
 }
 
-/** Short commit sha of the tree being built; 'dev' when git is unavailable. */
 function readBuildSha(): string {
   try {
     const sha = execSync('git rev-parse --short=7 HEAD', {
@@ -30,12 +29,6 @@ function readBuildSha(): string {
   }
 }
 
-/**
- * The build carries the content-security policy of the app: everything is
- * served from the app origin, nothing runs inline (styles keep their
- * attribute exception for React), and the dictionaries of the proofing are
- * fetched from the same origin only.
- */
 const contentSecurityPolicy = () => ({
   name: 'content-security-policy',
   apply: 'build' as const,
@@ -55,7 +48,7 @@ const buildMetaPlugin = () => ({
     this.emitFile({
       type: 'asset',
       fileName: 'build-meta.json',
-      source: `${JSON.stringify(
+      source: JSON.stringify(
         {
           version: readPackageVersion(),
           sha: readBuildSha(),
@@ -63,15 +56,13 @@ const buildMetaPlugin = () => ({
         },
         null,
         2,
-      )}\n`,
+      ) + '\n',
     });
   },
 });
 
 export default defineConfig({
   plugins: [react(), contentSecurityPolicy(), buildMetaPlugin()],
-  // Relative asset URLs so the build runs from any sub-path (GitHub Pages
-  // project sites, a preview folder, file://) without a rebuild.
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(readPackageVersion()),
@@ -86,5 +77,6 @@ export default defineConfig({
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx', 'src/**/*.test.ts'],
     testTimeout: 20000,
     hookTimeout: 20000,
+    setupFiles: ['vitest.setup.ts'],
   },
 });

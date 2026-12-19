@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 /**
  * The surfaces of the mail merge in the chrome (`AT-U28`): the one entry in
  * the import menu, the source modal as a dialog of the suite, and the record
