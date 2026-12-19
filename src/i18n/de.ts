@@ -11,6 +11,7 @@ import { dePageSetup } from './de.pageSetup';
 import { deProofing } from './de.proofing';
 import { deReferences } from './de.references';
 import { deRibbon } from './de.ribbon';
+import { deSignature } from './de.signature';
 import { deSuite } from './de.suite';
 import { deSymbols } from './de.symbols';
 import { deTable } from './de.table';
@@ -43,4 +44,5 @@ export const de: Dictionary = {
   ...deRibbon,
   ...deCommands,
   ...deSymbols,
+  ...deSignature,
 };

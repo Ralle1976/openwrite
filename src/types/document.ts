@@ -31,6 +31,7 @@ export interface DocumentMetrics {
   tables?: number;
   images?: number;
   footnotes?: number;
+  signatures?: number;
   readabilityScore?: number | null;
 }
 
@@ -191,3 +192,28 @@ export interface UnreadableDocument {
 }
 
 export type EditorMode = 'write' | 'preview';
+
+export type SignatureMode = 'draw' | 'upload' | 'typed';
+
+export type SignatureStatus = 'signed' | 'approved' | 'pending';
+
+export interface SignatureBlockAttributes {
+  /** Sanitized transparent PNG data URI (`data:image/png;base64,...`). */
+  src: string;
+  signerName: string;
+  signerRole: string;
+  signedDate: string;
+  signedPlace: string;
+  status: SignatureStatus;
+  captureMode: SignatureMode;
+  /** Display width as percentage of content column (15..100). */
+  width: number;
+  /** Optional ink hex color (`#rrggbb`) used for drawn/typed capture. */
+  inkColor?: string;
+  /** Optional font style key used for typed capture. */
+  fontStyle?: string;
+  /** Optional sanitized SVG path data for vector stroke rendering. */
+  svgPath?: string;
+  /** Deterministic verification digest preview over the signature payload. */
+  verificationDigestPreview?: string;
+}

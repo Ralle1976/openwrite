@@ -21,6 +21,7 @@ import {
   type TextAlignment,
 } from './typography';
 import { readChangeMark, type ChangeMark } from './trackChanges';
+import { buildSignatureBlockHtml } from './signatureRoundTrip';
 
 /** Inline style attribute with the alignment and line spacing of a block, empty when it has neither. */
 function blockStyleAttr(node: TipTapNode | undefined): string {
@@ -258,6 +259,8 @@ export function serializeBlockHtml(node: TipTapNode): string {
       const bibTitle = String(node.attrs?.title ?? '').trim() || 'Bibliography';
       return `<div data-ow-bibliography="" data-bibliography-title="${escapeHtml(bibTitle)}" class="ow-bibliography-block"><p class="ow-bibliography-heading">${escapeHtml(bibTitle)}</p></div>`;
     }
+    case 'signatureBlock':
+      return buildSignatureBlockHtml(node.attrs);
     default: {
       const text = extractPlainText(node).trim();
       return text ? `<p>${escapeHtml(text)}</p>` : '';

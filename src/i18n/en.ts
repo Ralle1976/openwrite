@@ -11,6 +11,7 @@ import { enPageSetup } from './en.pageSetup';
 import { enProofing } from './en.proofing';
 import { enReferences } from './en.references';
 import { enRibbon } from './en.ribbon';
+import { enSignature } from './en.signature';
 import { enSuite } from './en.suite';
 import { enSymbols } from './en.symbols';
 import { enTable } from './en.table';
@@ -41,4 +42,5 @@ export const en = {
   ...enRibbon,
   ...enCommands,
   ...enSymbols,
+  ...enSignature,
 };

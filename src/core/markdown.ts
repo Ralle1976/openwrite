@@ -4,6 +4,7 @@ import { sanitizeHtmlUrl, sanitizeImportedHtml } from './htmlCodec';
 import { extractPlainText, isTrackedDeletion } from './metrics';
 import { docHasBibliographyNode, formatBibliographyEntry, formatInlineCitationText } from './sources';
 import { extractTocHeadings } from './toc';
+import { serializeSignatureMarkdown } from './signatureRoundTrip';
 
 export { normalizeTaskListsForTipTap } from './taskLists';
 
@@ -215,6 +216,10 @@ export function jsonToMarkdown(
           const target = formatMarkdownUrl(src);
           out.push(caption ? `![${alt}](${target})\n*${caption}*` : `![${alt}](${target})`);
         }
+        break;
+      }
+      case 'signatureBlock': {
+        out.push(serializeSignatureMarkdown(node.attrs));
         break;
       }
       default: {

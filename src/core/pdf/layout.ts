@@ -11,6 +11,7 @@ import { normalizeLineHeight, normalizeTextAlign } from '../typography';
 import type { PdfFontFamily } from './fonts';
 import { inlineSegments } from './inline';
 import { layoutTable, type LaidTable } from './tableLayout';
+import { layoutSignatureBlock, type LaidSignature } from './draw/signatureBlock';
 import {
   breakIntoLines,
   type Line,
@@ -69,6 +70,7 @@ export type LaidBlock =
     }
   | { kind: 'table'; table: LaidTable; spaceBefore: number; spaceAfter: number }
   | { kind: 'image'; image: LaidImage; spaceBefore: number; spaceAfter: number }
+  | { kind: 'signature'; signature: LaidSignature; spaceBefore: number; spaceAfter: number }
   | { kind: 'rule'; spaceBefore: number; spaceAfter: number }
   | { kind: 'pageBreak' };
 
@@ -292,6 +294,7 @@ export function layoutBlocks(
         if (image) blocks.push({ kind: 'image', image, spaceBefore: 8, spaceAfter: 8 });
         break;
       }
+      case 'signatureBlock': blocks.push(layoutSignatureBlock(node, contentWidth, images)); break;
       case 'table':
         blocks.push({
           kind: 'table',

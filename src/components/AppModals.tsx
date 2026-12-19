@@ -26,6 +26,9 @@ const CompareDocsModal = React.lazy(() =>
 const EquationModal = React.lazy(() =>
   import('./EquationModal').then((m) => ({ default: m.EquationModal })),
 );
+const SignatureModal = React.lazy(() =>
+  import('./SignatureModal').then((m) => ({ default: m.SignatureModal })),
+);
 
 export interface AppModalsProps {
   activeModal: ActiveModal | null;
@@ -127,6 +130,14 @@ export const AppModals: React.FC<AppModalsProps> = ({
       return <GoToModal editor={editor} pageSetup={pageSetup} onClose={onClose} />;
     case 'symbols':
       return <SymbolPickerModal editor={editor} onClose={onClose} />;
+    case 'signature':
+      return (
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <SignatureModal editor={editor} author={author} onClose={onClose} />
+          </Suspense>
+        </ErrorBoundary>
+      );
     default:
       return null;
   }

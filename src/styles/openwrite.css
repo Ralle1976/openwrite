@@ -19,6 +19,7 @@
 @import './responsive.css';
 @import './phone.css';
 @import './modals.css';
+@import './shortcutsTour.css';
 @import './templatePicker.css';
 @import './commandPalette.css';
 @import './mediaPrint.css';
@@ -35,3 +36,4 @@
 @import './touchTargets.css';
 @import './wave4.css';
 @import './wave4Modals.css';
+@import './signatureBlock.css';

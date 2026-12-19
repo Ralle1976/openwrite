@@ -26,6 +26,7 @@ const SELF_CLOSING: Record<ActiveModal, string | null> = {
   equation: null,
   goto: null,
   symbols: null,
+  signature: null,
 };
 
 const ALL_MODALS = Object.keys(SELF_CLOSING) as ActiveModal[];

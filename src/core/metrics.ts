@@ -1,4 +1,5 @@
 import { collectFootnoteEntries } from './footnotes';
+import { formatSignaturePlainText } from './signatureBlock';
 import type { DocumentMetrics, OutlineItem, TipTapNode } from '../types/document';
 
 const PARAGRAPH_BLOCK_TYPES = new Set(['paragraph', 'heading', 'codeBlock']);
@@ -38,6 +39,9 @@ export function extractPlainText(
   if (node.type === 'citation') {
     const key = String(node.attrs?.citationKey ?? node.attrs?.label ?? 'ref').trim();
     return key ? `[${key}]` : '[ref]';
+  }
+  if (node.type === 'signatureBlock') {
+    return formatSignaturePlainText(node.attrs);
   }
   if (!Array.isArray(node.content)) return '';
 
@@ -108,23 +112,26 @@ function countStructure(doc: TipTapNode | undefined | null): {
   tables: number;
   images: number;
   footnotes: number;
+  signatures: number;
 } {
   let headings = 0;
   let tables = 0;
   let images = 0;
   let footnotes = 0;
+  let signatures = 0;
   const walk = (node: TipTapNode | undefined | null) => {
     if (!node) return;
     if (node.type === 'heading') headings += 1;
     else if (node.type === 'table') tables += 1;
     else if (node.type === 'image') images += 1;
     else if (node.type === 'footnoteReference') footnotes += 1;
+    else if (node.type === 'signatureBlock') signatures += 1;
     if (Array.isArray(node.content)) {
       for (const child of node.content) walk(child);
     }
   };
   walk(doc);
-  return { headings, tables, images, footnotes };
+  return { headings, tables, images, footnotes, signatures };
 }
 
 function estimateSyllables(word: string): number {

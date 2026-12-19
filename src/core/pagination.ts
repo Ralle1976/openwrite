@@ -96,6 +96,9 @@ export function estimateBlockWeight(html: string): number {
     const itemCount = (html.match(/class="ow-bibliography-item/gi) ?? []).length;
     return 3.5 + Math.max(1, itemCount) * 1.3;
   }
+  if (/^<div\b[^>]*\bdata-ow-signature\b/i.test(html)) {
+    return /<img\b/i.test(html) ? 9 : 6.5;
+  }
 
   return Math.max(1.4, 0.8 + Math.ceil(chars / 82) * 1.15) * factor;
 }

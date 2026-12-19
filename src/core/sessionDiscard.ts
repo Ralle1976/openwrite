@@ -4,6 +4,7 @@ import {
   DOCUMENT_RECOVERY_KEY,
   PAGE_SETUP_KEY,
   PROOFING_KEY,
+  SIGNATURE_VAULT_KEY,
   SOURCES_KEY,
   TITLE_KEY,
   TRACK_CHANGES_KEY,
@@ -29,6 +30,7 @@ export const SESSION_CONTENT_KEYS = [
   PROOFING_KEY,
   TRACK_CHANGES_KEY,
   SOURCES_KEY,
+  SIGNATURE_VAULT_KEY,
 ];
 
 /** The IndexedDB database every session store writes into. */

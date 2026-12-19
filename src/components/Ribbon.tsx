@@ -36,6 +36,7 @@ export interface RibbonProps {
   onOpenEquation?: () => void;
   onOpenGoTo?: () => void;
   onOpenSymbols?: () => void;
+  onOpenSignature?: () => void;
   onEditHeader: () => void;
   onEditFooter: () => void;
   pageSetup: PageSetup;
@@ -111,6 +112,7 @@ export const Ribbon: React.FC<RibbonProps> = ({
   onOpenEquation,
   onOpenGoTo,
   onOpenSymbols,
+  onOpenSignature,
   onEditHeader,
   onEditFooter,
   pageSetup,
@@ -277,6 +279,7 @@ export const Ribbon: React.FC<RibbonProps> = ({
               onInvalidLink={onInvalidLink} onOpenPageSetup={onOpenPageSetup} onEditHeader={onEditHeader}
               onEditFooter={onEditFooter} onOpenMerge={onOpenMerge} onOpenLibrary={onOpenLibrary}
               onOpenEquation={onOpenEquation} onOpenSymbols={onOpenSymbols}
+              onOpenSignature={onOpenSignature}
               showReferencesRail={showReferencesRail} onToggleReferencesRail={onToggleReferencesRail}
             />
           )}

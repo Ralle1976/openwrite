@@ -160,6 +160,7 @@ export function useDocumentSession(workbenchState: WorkbenchState): DocumentSess
     pageSetup,
     getSources: () => sourcesRef.current,
     onOpenSourcesPanel: () => workbenchState.setShowReferencesRail(true),
+    onEditSignature: () => setActiveModal('signature'),
     hydratedRef: sessionHydratedRef,
     docStore,
     setDocSnapshot,

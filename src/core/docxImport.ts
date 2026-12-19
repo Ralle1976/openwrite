@@ -10,6 +10,7 @@ import { applyDocxTypography } from './typographyOverlay';
 import { sanitizeImportedHtml } from './htmlSanitizer';
 import { applyDocxFootnoteMarkers, applyDocxNotes } from './docxNotesImport';
 import { applyDocxCommentMarkers, applyDocxComments } from './docxCommentsImport';
+import { restoreDocxSignatureHtml } from './signatureRoundTrip';
 import type { PageSetupLoss } from './importPageSetup';
 import type { PageSetup, DocumentComment } from '../types/document';
 
@@ -155,6 +156,8 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
   } catch {
     // A document whose page setup cannot be read still imports as structure.
   }
+
+  html = restoreDocxSignatureHtml(html);
 
   return {
     html: sanitizeImportedHtml(html),

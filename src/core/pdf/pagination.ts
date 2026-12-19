@@ -232,6 +232,14 @@ export function paginate(blocks: LaidBlock[], geometry: PdfPageGeometry): PdfPag
       continue;
     }
 
+    if (block.kind === 'signature') {
+      const height = block.signature.height;
+      if (used + block.spaceBefore + height > limit && hasBlocksInColumn()) advanceFlow();
+      page.blocks.push({ block, offset: used + block.spaceBefore, height, start: 0, ...(column > 0 ? { column } : {}) });
+      used += block.spaceBefore + height + block.spaceAfter;
+      continue;
+    }
+
     // A horizontal rule.
     if (used + block.spaceBefore + 1 > limit) advanceFlow();
     page.blocks.push({ block, offset: used + block.spaceBefore, height: 1, start: 0, ...(column > 0 ? { column } : {}) });

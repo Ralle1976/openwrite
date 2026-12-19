@@ -235,6 +235,19 @@ export function useSuiteCommands(ctx: SuiteCommandsContext): SuiteCommand[] {
         run: toggleModal('symbols'),
       },
       {
+        id: 'insert.signature',
+        label: t('signature.commandInsert'),
+        group: t('cmd.group.editing'),
+        keywords: ['signature', 'sign', 'approval', 'unterschrift', 'signatur', 'freigabe'],
+        when: () => activeModal === null || activeModal === 'signature',
+        run: () => {
+          const sbStorage = (editor?.storage as { signatureBlock?: { editingTarget?: unknown } } | undefined)
+            ?.signatureBlock;
+          if (sbStorage) sbStorage.editingTarget = null;
+          setActiveModal((current) => toggleActiveModal(current, 'signature'));
+        },
+      },
+      {
         id: 'help.shortcuts',
         label: t('cmd.toggleShortcuts'),
         group: t('cmd.group.navigation'),

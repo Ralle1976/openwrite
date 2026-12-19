@@ -11,6 +11,7 @@ import type { OdtCommentRenderer } from '../odtComments';
 import { serializeTableOdt } from '../odtTables';
 import { encodeOdfText, escapeXml } from '../odtXml';
 import { openBoundaryPair } from '../odtTrackedChanges';
+import { serializeSignatureOdt } from '../signatureRoundTrip';
 import {
   createCellStyleRegistry,
   createColumnStyleRegistry,
@@ -214,6 +215,10 @@ export function serializeBodyBlocks(ctx: BodySerializationContext): {
             `<text:p text:style-name="${paragraphRegistry.getStyleName('P_caption', { textAlign: align })}">${escapeXml(caption)}</text:p>`,
           );
         }
+        break;
+      }
+      case 'signatureBlock': {
+        bodyChunks.push(...serializeSignatureOdt(node, paragraphRegistry, contentWidthMm, pictures));
         break;
       }
       default: {

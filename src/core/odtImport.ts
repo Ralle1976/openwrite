@@ -17,6 +17,7 @@ import {
 import { markAttributesHtml, splitParagraphAtDeletionMarkers, takeBoundaryPair } from './odtTrackedChanges';
 import { applyOdtComments } from './odtCommentsImport';
 import { createOdtInlineRenderer } from './odtImport/inlineRenderer';
+import { restoreOdtSignatureSection } from './signatureRoundTrip';
 
 export interface OdtImportResult {
   html: string;
@@ -247,11 +248,16 @@ export async function importOdtBuffer(
     } else if (child.tag === 'table:table') {
       htmlBlocks.push(await renderOdtTable(child, ctx));
     } else if (child.tag === 'text:section') {
-      // Unwrap sections by extracting inner paragraphs/headings
-      for (const secChild of child.children) {
-        if (typeof secChild !== 'string' && (secChild.tag === 'text:p' || secChild.tag === 'text:h')) {
-          const inner = await renderInline(secChild.children);
-          htmlBlocks.push(secChild.tag === 'text:h' ? `<h2>${inner}</h2>` : `<p>${inner}</p>`);
+      const signatureHtml = await restoreOdtSignatureSection(child, resolveImageDataUri);
+      if (signatureHtml) {
+        htmlBlocks.push(signatureHtml);
+      } else {
+        // Unwrap sections by extracting inner paragraphs/headings
+        for (const secChild of child.children) {
+          if (typeof secChild !== 'string' && (secChild.tag === 'text:p' || secChild.tag === 'text:h')) {
+            const inner = await renderInline(secChild.children);
+            htmlBlocks.push(secChild.tag === 'text:h' ? `<h2>${inner}</h2>` : `<p>${inner}</p>`);
+          }
         }
       }
     }

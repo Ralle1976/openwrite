@@ -12,6 +12,7 @@ import {
   Minus,
   PanelBottom,
   PanelTop,
+  PenTool,
   Quote,
   SeparatorHorizontal,
   Sigma,
@@ -35,6 +36,7 @@ export interface RibbonInsertTabProps {
   onOpenLibrary: () => void;
   onOpenEquation?: () => void;
   onOpenSymbols?: () => void;
+  onOpenSignature?: () => void;
   showReferencesRail?: boolean;
   onToggleReferencesRail?: () => void;
 }
@@ -51,6 +53,7 @@ export const RibbonInsertTab: React.FC<RibbonInsertTabProps> = ({
   onOpenLibrary,
   onOpenEquation,
   onOpenSymbols,
+  onOpenSignature,
   showReferencesRail = false,
   onToggleReferencesRail,
 }) => {
@@ -204,6 +207,18 @@ export const RibbonInsertTab: React.FC<RibbonInsertTabProps> = ({
             >
               <Smile size={14} />
               <span>{t('ribbon.symbol')}</span>
+            </button>
+          )}
+          {onOpenSignature && (
+            <button
+              type="button"
+              className="ow-tool-btn ow-ribbon-text-btn"
+              disabled={disabled}
+              onClick={onOpenSignature}
+              title={t('signature.ribbonTitle')}
+            >
+              <PenTool size={14} />
+              <span>{t('signature.ribbonButton')}</span>
             </button>
           )}
         </div>

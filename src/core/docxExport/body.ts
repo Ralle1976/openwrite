@@ -17,6 +17,7 @@ import { extractPlainText } from '../metrics';
 import { docHasBibliographyNode, formatBibliographyEntry } from '../sources';
 import { extractTocHeadings } from '../toc';
 import { convertImageNode } from '../docxImages';
+import { convertSignatureDocxBlocks } from './signatureBlocks';
 import {
   readParagraphMark,
   type ParagraphMarkChange,
@@ -233,6 +234,10 @@ export function convertDocxBody(
       }
       case 'image': {
         children.push(...convertImageNode(node, textWidthTwips));
+        break;
+      }
+      case 'signatureBlock': {
+        children.push(...convertSignatureDocxBlocks(node, textWidthTwips));
         break;
       }
       default: {

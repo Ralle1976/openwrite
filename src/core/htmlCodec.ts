@@ -89,6 +89,17 @@ figcaption { margin-top: 6px; font-size: 12.5px; color: #6B655E; }
 .ow-bibliography-block, .ow-bibliography-section { margin-top: 2em; padding: 14px 16px; border: 1px solid #D8DEE6; border-radius: 6px; background: #FAFBFD; }
 .ow-bibliography-list { margin: 8px 0 0; padding-left: 20px; }
 .ow-bibliography-list li { margin-bottom: 6px; font-size: 13.5px; line-height: 1.5; }
+.ow-signature-block { margin: 14px 0; }
+.ow-signature-card { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #D5DBE4; border-radius: 6px; background: #FAFBFD; }
+.ow-signature-media, .ow-signature-visual { padding-bottom: 6px; border-bottom: 1px solid #BCC5D3; }
+.ow-signature-img { display: block; max-width: 100%; max-height: 88px; height: auto; }
+.ow-signature-placeholder, .ow-signature-empty { min-height: 40px; padding-bottom: 6px; border-bottom: 1px dashed #BCC5D3; color: #525866; font-size: 12px; font-style: italic; }
+.ow-signature-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12.5px; }
+.ow-signature-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #EAF3EF; color: #1F5E4B; }
+.ow-signature-badge--approved { background: #EEF2FF; color: #1D4ED8; }
+.ow-signature-badge--pending { background: #FEF3C7; color: #A14908; }
+.ow-signature-name, .ow-signature-signer { font-weight: 600; color: #1C1917; }
+.ow-signature-role, .ow-signature-place-date, .ow-signature-place, .ow-signature-date { color: #525866; font-size: 12px; }
 @media print {
   body { background: #FFFFFF; padding: 0; }
   main.ow-document { border: none; box-shadow: none; padding: 18mm 20mm; max-width: none; }

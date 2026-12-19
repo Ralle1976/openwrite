@@ -24,6 +24,7 @@ import { Proofing } from '../extensions/proofing';
 import { ResizableTable } from '../extensions/resizableTable';
 import { TableColumnShares } from '../extensions/tableColumnWidths';
 import { SearchHighlight } from '../extensions/searchHighlight';
+import { SignatureBlock } from '../extensions/signatureBlock';
 import { TableCell, TableHeader } from '../extensions/tableCell';
 import { TableOfContents } from '../extensions/tableOfContents';
 import { TextStyle } from '../extensions/textStyle';
@@ -42,6 +43,7 @@ interface DocumentEditorArgs {
   pageSetup?: PageSetup;
   getSources?: () => DocumentSource[];
   onOpenSourcesPanel?: () => void;
+  onEditSignature?: () => void;
   /** Gates the autosave until the stored session is loaded. */
   hydratedRef: RefObject<boolean>;
   docStore: LocalSessionStore<unknown>;
@@ -62,6 +64,7 @@ export function useDocumentEditor({
   pageSetup = DEFAULT_PAGE_SETUP,
   getSources,
   onOpenSourcesPanel,
+  onEditSignature,
   hydratedRef,
   docStore,
   setDocSnapshot,
@@ -78,6 +81,8 @@ export function useDocumentEditor({
   sourcesGetterRef.current = getSources;
   const openSourcesPanelRef = useRef(onOpenSourcesPanel);
   openSourcesPanelRef.current = onOpenSourcesPanel;
+  const editSignatureRef = useRef(onEditSignature);
+  editSignatureRef.current = onEditSignature;
 
   // The placeholder text is read through a ref so a language switch updates
   // the decoration without recreating the editor (the W1 i18n seam).
@@ -124,6 +129,9 @@ export function useDocumentEditor({
         Link.configure({ openOnClick: false }),
         CommentMark,
         ImageBlock,
+        SignatureBlock.configure({
+          onEditSignature: () => editSignatureRef.current?.(),
+        }),
         PageBreak,
         FootnoteExtension,
         Citation,

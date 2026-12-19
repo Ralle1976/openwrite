@@ -74,6 +74,12 @@ export function useEditorBarsViewModel({
       onOpenEquation: () => session.setActiveModal('equation'),
       onOpenGoTo: () => session.setActiveModal('goto'),
       onOpenSymbols: () => session.setActiveModal('symbols'),
+      onOpenSignature: () => {
+        const sbStorage = (session.editor?.storage as { signatureBlock?: { editingTarget?: unknown } } | undefined)
+          ?.signatureBlock;
+        if (sbStorage) sbStorage.editingTarget = null;
+        session.setActiveModal('signature');
+      },
       onEditHeader: () =>
         bandEditing.openBandAt({
           band: 'header',

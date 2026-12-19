@@ -14,6 +14,7 @@ import { segmentWidth, type Line, type Segment } from './textLayout';
 import { ContentStream, hexToPdfColor } from './writer';
 import { BAND_COLOR, BAND_FONT_SIZE, drawBand, type Band } from './draw/bands';
 import { drawTocBlock } from './draw/tocBlock';
+import { drawSignatureBlock } from './draw/signatureBlock';
 import { drawPageDecorations } from './pageDecorations';
 
 export const BAND_HEIGHT = 18;
@@ -303,6 +304,8 @@ export function drawPage(
       drawTableBlock(context, block.table, top, areaLeft);
     } else if (block.kind === 'image') {
       drawImageBlock(context, block.image, top, areaLeft, colWidth);
+    } else if (block.kind === 'signature') {
+      drawSignatureBlock(context, block.signature, top, areaLeft, colWidth);
     } else if (block.kind === 'rule') {
       stream.strokeLine(areaLeft, top, areaLeft + colWidth, top, hexToPdfColor(TABLE_BORDER), 0.5);
     }

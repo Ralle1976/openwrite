@@ -105,7 +105,7 @@ export async function collectImages(
   const sources = new Set<string>();
 
   const walk = (node: TipTapNode) => {
-    if (node.type === 'image') {
+    if (node.type === 'image' || node.type === 'signatureBlock') {
       const src = String(node.attrs?.src ?? '');
       if (src) sources.add(src);
     }
@@ -147,7 +147,9 @@ export async function collectImages(
 
 function findImageNode(doc: TipTapNode, src: string): TipTapNode | undefined {
   for (const node of doc.content ?? []) {
-    if (node.type === 'image' && String(node.attrs?.src ?? '') === src) return node;
+    if ((node.type === 'image' || node.type === 'signatureBlock') && String(node.attrs?.src ?? '') === src) {
+      return node;
+    }
     const found = findImageNode(node, src);
     if (found) return found;
   }

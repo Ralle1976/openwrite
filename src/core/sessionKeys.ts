@@ -13,3 +13,5 @@ export const PROOFING_KEY = 'openwrite.proofing.v1';
  */
 export const TRACK_CHANGES_KEY = 'openwrite.trackChanges.v1';
 export const SOURCES_KEY = 'openwrite.sources.v1';
+/** Reusable local signatures stored in the opt-in Signature Vault. */
+export const SIGNATURE_VAULT_KEY = 'openwrite.signatures.v1';
