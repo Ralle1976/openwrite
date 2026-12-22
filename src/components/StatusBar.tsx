@@ -202,6 +202,30 @@ export const StatusBar: React.FC<StatusBarProps> = ({
             {t('statusBar.hub')}
           </a>
         )}
+        <a
+          className="ow-status-link"
+          href="https://github.com/Ralle1976/openwrite"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('statusBar.githubRepo')}
+        </a>
+        <a
+          className="ow-status-link"
+          href="https://github.com/Ralle1976"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('statusBar.githubProfile')}
+        </a>
+        <a
+          className="ow-status-link"
+          href="https://github.com/Ralle1976"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('statusBar.suiteShowcase')}
+        </a>
       </div>
 
       <div className="ow-status-right">

@@ -67,5 +67,8 @@ export const deSuite = {
   'statusBar.imprint': 'Impressum',
   'statusBar.privacy': 'Datenschutz',
   'statusBar.hub': 'OpenWrite Suite',
+  'statusBar.githubRepo': 'GitHub Repository',
+  'statusBar.githubProfile': 'GitHub Profil',
+  'statusBar.suiteShowcase': 'Open-Suite Showcase',
 
 };

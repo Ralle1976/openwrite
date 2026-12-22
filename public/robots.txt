@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openwrite.ralle1976.cloud/sitemap.xml

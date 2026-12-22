@@ -66,5 +66,8 @@ export const enSuite = {
   'statusBar.imprint': 'Imprint',
   'statusBar.privacy': 'Privacy Policy',
   'statusBar.hub': 'OpenWrite Suite',
+  'statusBar.githubRepo': 'GitHub Repository',
+  'statusBar.githubProfile': 'GitHub Profile',
+  'statusBar.suiteShowcase': 'Open-Suite Showcase',
 
 };
