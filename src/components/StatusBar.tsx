@@ -220,7 +220,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
         </a>
         <a
           className="ow-status-link"
-          href="https://github.com/Ralle1976"
+          href="https://showcase.ralle1976.cloud/"
           target="_blank"
           rel="noopener noreferrer"
         >
