@@ -64,7 +64,7 @@
   padding: 0 3px;
   border-radius: 8px;
   background: var(--ow-accent);
-  color: #ffffff;
+  color: var(--ow-on-accent);
   font-size: 10px;
   line-height: 15px;
   text-align: center;

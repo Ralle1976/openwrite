@@ -16,7 +16,7 @@
 }
 
 .ow-topbar-track-btn.is-active {
-  background: #e6f2ed;
+  background: var(--ow-accent-soft);
   border-color: var(--ow-accent);
   color: var(--ow-accent);
 }
@@ -30,7 +30,7 @@
   padding: 0 4px;
   border-radius: 999px;
   background: var(--ow-accent);
-  color: #ffffff;
+  color: var(--ow-on-accent);
   font-size: 10.5px;
   font-weight: 700;
 }

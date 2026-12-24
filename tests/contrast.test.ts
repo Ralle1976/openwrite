@@ -117,10 +117,12 @@ describe('Warm-Stone --os-* tokens & WCAG 2.1 contrast', () => {
     const chrome = resolveTokenColor(vars, '--os-chrome');
     const chromeHover = resolveTokenColor(vars, '--os-chrome-hover');
     const accent = resolveTokenColor(vars, '--os-accent');
+    const onAccent = resolveTokenColor(vars, '--os-on-accent');
     const accentHover = resolveTokenColor(vars, '--os-accent-hover');
     const accentSoft = resolveTokenColor(vars, '--os-accent-soft');
     const warning = resolveTokenColor(vars, '--os-warning');
     const danger = resolveTokenColor(vars, '--os-danger');
+    const onDanger = resolveTokenColor(vars, '--os-on-danger');
     const info = resolveTokenColor(vars, '--os-info');
 
     const normalTextPairs: Array<{ label: string; fg: string; bg: string }> = [
@@ -133,11 +135,14 @@ describe('Warm-Stone --os-* tokens & WCAG 2.1 contrast', () => {
       { label: 'Primary text on Chrome', fg: text, bg: chrome },
       { label: 'Muted text on Chrome', fg: textMuted, bg: chrome },
       { label: 'Primary text on Chrome Hover', fg: text, bg: chromeHover },
-      // Accent Buttons & Active States (Outline, Command Palette active item)
+      // Accent / On-Accent buttons (TopBar primary, brand mark, badge, drag tip)
+      { label: 'On-accent text on Accent', fg: onAccent, bg: accent },
       { label: 'White text on Accent Button', fg: '#ffffff', bg: accent },
       { label: 'White text on Accent Hover Button', fg: '#ffffff', bg: accentHover },
       { label: 'Accent text on Accent Soft (Outline & Palette active)', fg: accent, bg: accentSoft },
       { label: 'Primary text on Accent Soft', fg: text, bg: accentSoft },
+      // On-danger buttons
+      { label: 'On-danger text on Danger', fg: onDanger, bg: danger },
       // Semantic Status (Warning / Danger on Paper, Chrome, Danger subtle hover)
       { label: 'Danger text on Paper', fg: danger, bg: paper },
       { label: 'Danger text on Chrome', fg: danger, bg: chrome },
@@ -146,6 +151,8 @@ describe('Warm-Stone --os-* tokens & WCAG 2.1 contrast', () => {
       { label: 'Warning text on Chrome', fg: warning, bg: chrome },
       { label: 'Confusable text on Paper', fg: info, bg: paper },
       { label: 'Confusable text on Chrome', fg: info, bg: chrome },
+      // Blockquote surface (dark mode): muted text on chrome surface
+      { label: 'Muted text on Chrome (blockquote surface)', fg: textMuted, bg: chrome },
     ];
 
     for (const pair of normalTextPairs) {
@@ -221,9 +228,11 @@ describe('Dark-mode --os-* tokens & WCAG 2.1 contrast', () => {
     const chrome = resolveTokenColor(vars, '--os-chrome');
     const chromeHover = resolveTokenColor(vars, '--os-chrome-hover');
     const accent = resolveTokenColor(vars, '--os-accent');
+    const onAccent = resolveTokenColor(vars, '--os-on-accent');
     const accentSoft = resolveTokenColor(vars, '--os-accent-soft');
     const warning = resolveTokenColor(vars, '--os-warning');
     const danger = resolveTokenColor(vars, '--os-danger');
+    const onDanger = resolveTokenColor(vars, '--os-on-danger');
     const info = resolveTokenColor(vars, '--os-info');
 
     const normalTextPairs: Array<{ label: string; fg: string; bg: string }> = [
@@ -236,14 +245,19 @@ describe('Dark-mode --os-* tokens & WCAG 2.1 contrast', () => {
       { label: 'Primary text on Chrome', fg: text, bg: chrome },
       { label: 'Muted text on Chrome', fg: textMuted, bg: chrome },
       { label: 'Primary text on Chrome Hover', fg: text, bg: chromeHover },
-      // Accent / Active States
+      // Accent / On-Accent buttons (TopBar primary, brand mark, badge, drag tip)
+      { label: 'On-accent text on Accent', fg: onAccent, bg: accent },
       { label: 'Accent text on Accent Soft', fg: accent, bg: accentSoft },
       { label: 'Primary text on Accent Soft', fg: text, bg: accentSoft },
+      // On-danger buttons
+      { label: 'On-danger text on Danger', fg: onDanger, bg: danger },
       // Semantic Status
       { label: 'Danger text on Paper', fg: danger, bg: paper },
       { label: 'Warning text on Paper', fg: warning, bg: paper },
       { label: 'Confusable text on Paper', fg: info, bg: paper },
       { label: 'Confusable text on Chrome', fg: info, bg: chrome },
+      // Blockquote surface: muted text on chrome surface
+      { label: 'Muted text on Chrome (blockquote surface)', fg: textMuted, bg: chrome },
     ];
 
     for (const pair of normalTextPairs) {
