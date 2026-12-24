@@ -39,6 +39,28 @@
   --ow-font-mono: var(--os-font-mono);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark-mode counterparts of the light Canvas / Paper / Chrome / Text pairs.
+       Chosen so every text pairing meets WCAG 2.1 AA (>= 4.5:1) and every
+       non-text UI element meets >= 3.0:1. */
+    --os-canvas: #121216;
+    --os-paper: #1c1c22;
+    --os-chrome: #26262e;
+    --os-chrome-hover: #32323c;
+    --os-border: #444450;
+    --os-border-strong: #666672;
+    --os-text: #eaeaee;
+    --os-text-muted: #c8c8d0;
+    --os-accent: #4cc9a0;
+    --os-accent-hover: #6ee2b7;
+    --os-accent-soft: #102b22;
+    --os-warning: #d9a242;
+    --os-danger: #ef7a7a;
+    --os-info: #6fa3ef;
+  }
+}
+
 *,
 *::before,
 *::after {

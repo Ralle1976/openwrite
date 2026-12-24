@@ -11,6 +11,14 @@
 - **Single Domain Accent**: `#1F5E4B` (Deep Forest Ink; hover `#174839`; soft active tint `#EAF3EF`) — used ONLY for primary CTA, active mode/tab toggle, and focus rings.
 - **Signals (Status Only)**: Success `#1F5E4B` | Warning `#A14908` | Danger `#B91C1C` | Info `#1D4ED8`
 
+### Dark Mode (`prefers-color-scheme: dark`)
+- **Canvas / Paper / Chrome**: `#121216` / `#1C1C22` / `#26262E`
+- **Border (Hairline 1px)**: `#444450` (strong `#666672`)
+- **Text Primary / Muted**: `#EAEAEE` / `#C8C8D0`
+- **Single Domain Accent**: `#4CC9A0` (hover `#6EE2B7`; soft active tint `#102B22`)
+- **Signals (Status Only)**: Success `#4CC9A0` | Warning `#D9A242` | Danger `#EF7A7A` | Info `#6FA3EF`
+- Dark tokens live in `@media (prefers-color-scheme: dark) { :root { … } }` in `src/styles/tokens.css` and override the same `--os-*` / `--ow-*` names, so no component changes are required.
+
 ## Typography
 - **Document Headings**: `'Georgia', 'Cambria', serif`, weight `600–700`, tracking `-0.02em`
 - **UI Chrome**: `'Segoe UI', system-ui, -apple-system, sans-serif`, `12px–13px`, crisp weights `400/500/600`

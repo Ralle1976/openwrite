@@ -17,6 +17,23 @@ function parseCssCustomProperties(css: string): Record<string, string> {
   return vars;
 }
 
+function parseDarkModeVars(css: string): Record<string, string> {
+  const darkMatch = css.match(
+    /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([\s\S]*?)\}\s*\}/,
+  );
+  if (!darkMatch) {
+    throw new Error(
+      'Could not find :root block inside @media (prefers-color-scheme: dark) in src/styles/tokens.css',
+    );
+  }
+  const vars: Record<string, string> = {};
+  const re = /(--[a-z0-9-]+)\s*:\s*([^;]+);/gi;
+  for (const match of darkMatch[1].matchAll(re)) {
+    vars[match[1].trim()] = match[2].trim();
+  }
+  return vars;
+}
+
 function resolveTokenColor(vars: Record<string, string>, name: string, depth = 0): string {
   if (depth > 8) {
     throw new Error(`Circular CSS variable reference for ${name}`);
@@ -152,6 +169,103 @@ describe('Warm-Stone --os-* tokens & WCAG 2.1 contrast', () => {
       { label: 'Accent focus ring on Paper', fg: accent, bg: paper },
       { label: 'Accent focus ring on Chrome', fg: accent, bg: chrome },
       { label: 'Image selection outline (#ea580c) on Paper', fg: '#ea580c', bg: paper },
+      { label: 'Danger indicator on Paper', fg: danger, bg: paper },
+      { label: 'Warning indicator on Chrome', fg: warning, bg: chrome },
+      { label: 'Confusable underline on Paper', fg: info, bg: paper },
+    ];
+
+    for (const pair of uiPairs) {
+      const ratio = contrastRatio(pair.fg, pair.bg);
+      expect(
+        ratio,
+        `${pair.label} (${pair.fg} on ${pair.bg}) contrast ${ratio.toFixed(2)}:1 < 3.0:1`,
+      ).toBeGreaterThanOrEqual(3.0);
+    }
+  });
+});
+
+describe('Dark-mode --os-* tokens & WCAG 2.1 contrast', () => {
+  const css = fs.readFileSync(CSS_PATH, 'utf8');
+  const vars = parseDarkModeVars(css);
+
+  it('defines dark semantic --os-* suite tokens', () => {
+    /* Farb-Tokens wechseln zwischen Light und Dark; Font-Tokens bleiben identisch
+       und werden im :root Light-Block bereits abgedeckt. */
+    const requiredOsTokens = [
+      '--os-canvas',
+      '--os-paper',
+      '--os-chrome',
+      '--os-chrome-hover',
+      '--os-border',
+      '--os-border-strong',
+      '--os-text',
+      '--os-text-muted',
+      '--os-accent',
+      '--os-accent-hover',
+      '--os-accent-soft',
+      '--os-warning',
+      '--os-danger',
+      '--os-info',
+    ];
+
+    for (const token of requiredOsTokens) {
+      expect(vars[token], `Missing dark ${token}`).toBeTruthy();
+    }
+  });
+
+  it('meets WCAG 2.1 AA (>= 4.5:1) for all normal text pairings in dark mode', () => {
+    const text = resolveTokenColor(vars, '--os-text');
+    const textMuted = resolveTokenColor(vars, '--os-text-muted');
+    const paper = resolveTokenColor(vars, '--os-paper');
+    const canvas = resolveTokenColor(vars, '--os-canvas');
+    const chrome = resolveTokenColor(vars, '--os-chrome');
+    const chromeHover = resolveTokenColor(vars, '--os-chrome-hover');
+    const accent = resolveTokenColor(vars, '--os-accent');
+    const accentSoft = resolveTokenColor(vars, '--os-accent-soft');
+    const warning = resolveTokenColor(vars, '--os-warning');
+    const danger = resolveTokenColor(vars, '--os-danger');
+    const info = resolveTokenColor(vars, '--os-info');
+
+    const normalTextPairs: Array<{ label: string; fg: string; bg: string }> = [
+      // Paper & Canvas
+      { label: 'Primary text on Paper', fg: text, bg: paper },
+      { label: 'Muted text on Paper', fg: textMuted, bg: paper },
+      { label: 'Primary text on Canvas', fg: text, bg: canvas },
+      { label: 'Muted text on Canvas', fg: textMuted, bg: canvas },
+      // Chrome (TopBar, StatusBar, Outline Rail, Comments Rail, Modal Header/Footer)
+      { label: 'Primary text on Chrome', fg: text, bg: chrome },
+      { label: 'Muted text on Chrome', fg: textMuted, bg: chrome },
+      { label: 'Primary text on Chrome Hover', fg: text, bg: chromeHover },
+      // Accent / Active States
+      { label: 'Accent text on Accent Soft', fg: accent, bg: accentSoft },
+      { label: 'Primary text on Accent Soft', fg: text, bg: accentSoft },
+      // Semantic Status
+      { label: 'Danger text on Paper', fg: danger, bg: paper },
+      { label: 'Warning text on Paper', fg: warning, bg: paper },
+      { label: 'Confusable text on Paper', fg: info, bg: paper },
+      { label: 'Confusable text on Chrome', fg: info, bg: chrome },
+    ];
+
+    for (const pair of normalTextPairs) {
+      const ratio = contrastRatio(pair.fg, pair.bg);
+      expect(
+        ratio,
+        `${pair.label} (${pair.fg} on ${pair.bg}) contrast ${ratio.toFixed(2)}:1 < 4.5:1`,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('meets WCAG 2.1 AA (>= 3.0:1) for non-text UI elements and focus outlines in dark mode', () => {
+    const paper = resolveTokenColor(vars, '--os-paper');
+    const chrome = resolveTokenColor(vars, '--os-chrome');
+    const accent = resolveTokenColor(vars, '--os-accent');
+    const danger = resolveTokenColor(vars, '--os-danger');
+    const warning = resolveTokenColor(vars, '--os-warning');
+    const info = resolveTokenColor(vars, '--os-info');
+
+    const uiPairs: Array<{ label: string; fg: string; bg: string }> = [
+      { label: 'Accent focus ring on Paper', fg: accent, bg: paper },
+      { label: 'Accent focus ring on Chrome', fg: accent, bg: chrome },
       { label: 'Danger indicator on Paper', fg: danger, bg: paper },
       { label: 'Warning indicator on Chrome', fg: warning, bg: chrome },
       { label: 'Confusable underline on Paper', fg: info, bg: paper },
