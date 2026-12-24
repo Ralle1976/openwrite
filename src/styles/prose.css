@@ -78,7 +78,7 @@
   margin: 1.1em 0;
   padding: 8px 16px;
   border-left: 3px solid var(--ow-accent);
-  background: rgba(243, 241, 236, 0.45);
+  background: var(--ow-chrome);
   color: var(--ow-text-muted);
   font-style: italic;
 }

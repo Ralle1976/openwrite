@@ -12,10 +12,12 @@
   --os-accent: #1f5e4b;
   --os-accent-hover: #174839;
   --os-accent-soft: #eaf3ef;
-  --os-warning: #a14908;
-  --os-danger: #b91c1c;
-  --os-info: #1d4ed8;
-  --os-font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+--os-warning: #a14908;
+--os-danger: #b91c1c;
+--os-info: #1d4ed8;
+--os-on-accent: #ffffff;
+--os-on-danger: #ffffff;
+--os-font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
   --os-font-serif: 'Georgia', 'Cambria', serif;
   --os-font-mono: 'Cascadia Code', 'Consolas', monospace;
 
@@ -31,12 +33,38 @@
   --ow-accent: var(--os-accent);
   --ow-accent-hover: var(--os-accent-hover);
   --ow-accent-soft: var(--os-accent-soft);
-  --ow-warning: var(--os-warning);
-  --ow-danger: var(--os-danger);
-  --ow-info: var(--os-info);
-  --ow-font-ui: var(--os-font-ui);
+--ow-warning: var(--os-warning);
+--ow-danger: var(--os-danger);
+--ow-info: var(--os-info);
+--ow-on-accent: var(--os-on-accent);
+--ow-on-danger: var(--os-on-danger);
+--ow-font-ui: var(--os-font-ui);
   --ow-font-serif: var(--os-font-serif);
   --ow-font-mono: var(--os-font-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark-mode counterparts of the light Canvas / Paper / Chrome / Text pairs.
+       Chosen so every text pairing meets WCAG 2.1 AA (>= 4.5:1) and every
+       non-text UI element meets >= 3.0:1. */
+    --os-canvas: #121216;
+    --os-paper: #1c1c22;
+    --os-chrome: #26262e;
+    --os-chrome-hover: #32323c;
+    --os-border: #444450;
+    --os-border-strong: #666672;
+    --os-text: #eaeaee;
+    --os-text-muted: #c8c8d0;
+    --os-accent: #4cc9a0;
+    --os-accent-hover: #6ee2b7;
+    --os-accent-soft: #102b22;
+--os-warning: #d9a242;
+--os-danger: #ef7a7a;
+--os-info: #6fa3ef;
+--os-on-accent: #121216;
+--os-on-danger: #121216;
+  }
 }
 
 *,

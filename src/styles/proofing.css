@@ -50,7 +50,7 @@
   padding: 0 3px;
   border-radius: 8px;
   background: var(--ow-danger);
-  color: #ffffff;
+  color: var(--ow-on-danger);
   font-size: 10px;
   line-height: 15px;
   text-align: center;
