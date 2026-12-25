@@ -129,7 +129,7 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
     noteWarnings.push(...notes.warnings);
   } catch {
     // A file whose notes cannot be read loses its markers, not its text.
-    html = html.replace(/\[\[OW-(?:FN|EN):\d+\]\]/g, '');
+    html = html.replace(/\[\[OW-(?:FN|EN):-?\d+\]\]/g, '');
   }
 
   // The comments join with their marks in the body; a file whose comment

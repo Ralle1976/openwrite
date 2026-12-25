@@ -24,12 +24,13 @@ import {
   type FootnoteKind,
 } from './footnotes';
 import { buildTextRuns, type DocxNoteContext } from './docxContent';
+import { stripInvalidXmlChars } from './odtXml';
 import { extractPlainText } from './metrics';
 import type { TipTapNode } from '../types/document';
 
 /** Escape text for the body of an XML element of the Word file. */
 function xmlText(value: string): string {
-  return value
+  return stripInvalidXmlChars(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
@@ -181,19 +182,23 @@ export async function stampDocxNotes(
     const relsFile = zip.file('word/_rels/document.xml.rels');
     if (relsFile) {
       const relsXml = await relsFile.async('string');
-      zip.file(
-        'word/_rels/document.xml.rels',
-        relsXml.replace('</Relationships>', '<Relationship Id="rIdOwEndnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes" Target="endnotes.xml"/></Relationships>'),
-      );
+      if (!relsXml.includes('relationships/endnotes')) {
+        zip.file(
+          'word/_rels/document.xml.rels',
+          relsXml.replace('</Relationships>', '<Relationship Id="rIdOwEndnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes" Target="endnotes.xml"/></Relationships>'),
+        );
+      }
     }
 
     const typesFile = zip.file('[Content_Types].xml');
     if (typesFile) {
       const typesXml = await typesFile.async('string');
-      zip.file(
-        '[Content_Types].xml',
-        typesXml.replace('</Types>', '<Override PartName="/word/endnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.endnotes+xml"/></Types>'),
-      );
+      if (!typesXml.includes('PartName="/word/endnotes.xml"')) {
+        zip.file(
+          '[Content_Types].xml',
+          typesXml.replace('</Types>', '<Override PartName="/word/endnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.endnotes+xml"/></Types>'),
+        );
+      }
     }
   }
 

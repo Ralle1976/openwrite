@@ -29,8 +29,17 @@ export function clampTextRepeat(raw: string | undefined): number {
   return Math.min(parsed, MAX_TEXT_S_REPEAT);
 }
 
+/** Strip characters disallowed by XML 1.0 (control chars except tab/LF/CR, lone surrogates, U+FFFE/U+FFFF). */
+export function stripInvalidXmlChars(value: string): string {
+  // eslint-disable-next-line no-control-regex
+  return value.replace(
+    /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g,
+    '',
+  );
+}
+
 export function escapeXml(value: string): string {
-  return value
+  return stripInvalidXmlChars(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

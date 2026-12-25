@@ -13,13 +13,32 @@ export type ExportExtension = 'docx' | 'odt' | 'html' | 'md' | 'pdf' | 'openwrit
 /** The name of each paper size in a CSS `@page` rule. */
 const PRINT_SIZE_TOKENS: Record<PageSize, string> = { A4: 'A4', Letter: 'letter', A5: 'A5' };
 
+const RESERVED_WINDOWS_NAMES = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+const MAX_FILENAME_STEM_LENGTH = 120;
+
 /** Convert a document title into a safe lowercase filename stem. */
 export function sanitizeFilename(title: string): string {
-  const cleaned = (title.trim() || 'untitled-document')
+  const transliterated = title
+    .trim()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/Ä/g, 'Ae')
+    .replace(/Ö/g, 'Oe')
+    .replace(/Ü/g, 'Ue')
+    .replace(/ß/g, 'ss');
+  let cleaned = (transliterated || 'untitled-document')
     .toLowerCase()
-    .replace(/[^a-z0-9-_]+/g, '-')
+    .replace(/[^\p{L}\p{N}_-]+/gu, '-')
     .replace(/^-+|-+$/g, '');
-  return cleaned || 'untitled-document';
+  if (cleaned.length > MAX_FILENAME_STEM_LENGTH) {
+    cleaned = cleaned.slice(0, MAX_FILENAME_STEM_LENGTH).replace(/-+$/g, '');
+  }
+  if (!cleaned) return 'untitled-document';
+  if (RESERVED_WINDOWS_NAMES.test(cleaned)) {
+    return `${cleaned}-file`;
+  }
+  return cleaned;
 }
 
 /** Build a complete export filename from a document title and extension. */

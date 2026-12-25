@@ -163,9 +163,14 @@ export function jsonToMarkdown(
         break;
       }
       case 'codeBlock': {
-        const lang = String(node.attrs?.language ?? '');
+        const lang = String(node.attrs?.language ?? '').replace(/`/g, '');
         const code = extractPlainText(node, { finalText: true });
-        out.push(`\`\`\`${lang}\n${code}\n\`\`\``);
+        let maxRun = 0;
+        for (const match of code.matchAll(/`+/g)) {
+          if (match[0].length > maxRun) maxRun = match[0].length;
+        }
+        const fence = '`'.repeat(Math.max(3, maxRun + 1));
+        out.push(`${fence}${lang}\n${code}\n${fence}`);
         break;
       }
       case 'bulletList': {

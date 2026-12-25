@@ -178,6 +178,7 @@ export function serializeBodyBlocks(ctx: BodySerializationContext): {
             changes,
             contentWidthMm,
             noteXml,
+            commentXml,
           ),
         );
         break;

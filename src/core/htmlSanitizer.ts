@@ -25,6 +25,35 @@ const NAMED_ENTITIES: Record<string, string> = {
   newline: '\n',
   colon: ':',
   sol: '/',
+  mdash: '\u2014',
+  ndash: '\u2013',
+  hellip: '\u2026',
+  lsquo: '\u2018',
+  rsquo: '\u2019',
+  ldquo: '\u201C',
+  rdquo: '\u201D',
+  laquo: '\u00AB',
+  raquo: '\u00BB',
+  bull: '\u2022',
+  middot: '\u00B7',
+  copy: '\u00A9',
+  reg: '\u00AE',
+  trade: '\u2122',
+  euro: '\u20AC',
+  pound: '\u00A3',
+  yen: '\u00A5',
+  sect: '\u00A7',
+  deg: '\u00B0',
+  plusmn: '\u00B1',
+  times: '\u00D7',
+  divide: '\u00F7',
+  Auml: '\u00C4',
+  Ouml: '\u00D6',
+  Uuml: '\u00DC',
+  auml: '\u00E4',
+  ouml: '\u00F6',
+  uuml: '\u00FC',
+  szlig: '\u00DF',
 };
 
 const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpeg|jpg|gif|webp|bmp);base64,[a-z0-9+/=]+$/i;
@@ -49,7 +78,7 @@ export function decodeHtmlEntities(value: string): string {
       if (code >= 0xd800 && code <= 0xdfff) return match;
       return String.fromCodePoint(code);
     }
-    return NAMED_ENTITIES[ent.toLowerCase()] ?? match;
+    return NAMED_ENTITIES[ent] ?? NAMED_ENTITIES[ent.toLowerCase()] ?? match;
   });
 }
 

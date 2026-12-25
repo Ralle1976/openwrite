@@ -12,7 +12,7 @@ import { decodeHtmlEntities } from './htmlSanitizer';
 import type { FootnoteKind } from './footnotes';
 
 /** The text markers the import rides on, stripped when the notes are gone. */
-const IMPORT_MARKER = /\[\[OW-(?:FN|EN):\d+\]\]/g;
+const IMPORT_MARKER = /\[\[OW-(?:FN|EN):-?\d+\]\]/g;
 
 /**
  * The footnote references become text markers before the converter reads the
@@ -86,7 +86,7 @@ export async function applyDocxNotes(
   const ids: { id: string; kind: FootnoteKind }[] = [];
   const seen = new Set<string>();
   let out = html
-    .replace(/\[\[OW-FN:(\d+)\]\]/g, (_full, num: string) => {
+    .replace(/\[\[OW-FN:(-?\d+)\]\]/g, (_full, num: string) => {
       const id = `fn-${num}`;
       if (!seen.has(id)) {
         seen.add(id);
@@ -94,7 +94,7 @@ export async function applyDocxNotes(
       }
       return `<sup class="ow-footnote-ref" data-footnote-id="${id}" data-footnote-kind="footnote"></sup>`;
     })
-    .replace(/\[\[OW-EN:(\d+)\]\]/g, (_full, num: string) => {
+    .replace(/\[\[OW-EN:(-?\d+)\]\]/g, (_full, num: string) => {
       const id = `en-${num}`;
       if (!seen.has(id)) {
         seen.add(id);
@@ -137,7 +137,7 @@ async function readNotePart(
   const entryRe = /<w:(footnote|endnote)\b([^>]*)>([\s\S]*?)<\/w:\1>/g;
   for (const entry of xml.matchAll(entryRe)) {
     const id = /w:id="(-?\d+)"/.exec(entry[2])?.[1];
-    if (!id || Number(id) <= 0) continue;
+    if (!id || /w:type="(?:separator|continuationSeparator)"/.test(entry[2])) continue;
     notes.set(id, noteParagraphHtml(entry[3]));
   }
   return notes;

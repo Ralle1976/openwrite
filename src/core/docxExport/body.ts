@@ -229,7 +229,7 @@ export function convertDocxBody(
         break;
       }
       case 'table': {
-        children.push(convertTable(node, textWidthTwips));
+        children.push(convertTable(node, textWidthTwips, noteContext, commentContext));
         break;
       }
       case 'image': {
