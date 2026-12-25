@@ -2,9 +2,19 @@
  * The lists and tables of an OpenDocument body, rendered as HTML blocks.
  *
  * They read the style maps that the import collected and render through the
- * same inline renderer as the body loop, so a list item or a table cell
- * carries the same markup as a paragraph beside them.
+ * same inline and picture helpers as the body loop, so a list item or a table
+ * cell preserves paragraphs, lists, nested tables and images alike.
  */
+import { escapeHtml } from './htmlCodec';
+import {
+  captionAfter,
+  hasNonFrameText,
+  pictureAlign,
+  pictureFrame,
+  pictureHtml,
+  pictureWidthPercent,
+  resolveOdtFrameImage,
+} from './odtImages';
 import { PAGE_BREAK_HTML } from './pageBreakMarker';
 import { cellStyleAttributes, parseSpanAttribute } from './tableCellStyle';
 import { findChild, findChildren, type XmlNode } from './odtXml';
@@ -17,6 +27,91 @@ export interface OdtBlockContext {
   cellStyles: Map<string, OdtCellStyle>;
   renderInline(children: Array<XmlNode | string>): Promise<string>;
   paragraphStyleAttr(node: XmlNode): string;
+  resolveImageDataUri?: (href: string) => Promise<string>;
+  contentWidthMm?: number;
+}
+
+/**
+ * Render an ODF `draw:frame` as a block picture (`<figure data-ow-image>`), or
+ * unwrap a `draw:text-box` frame into its inner blocks.
+ */
+async function renderOdtFrameBlocks(
+  frame: XmlNode,
+  ctx: OdtBlockContext,
+  textAlign?: string | null,
+  captionText = '',
+): Promise<string[] | null> {
+  const resolved = await resolveOdtFrameImage(frame, ctx.resolveImageDataUri);
+  if (resolved?.dataUri) {
+    const align = pictureAlign(textAlign);
+    const widthPct = pictureWidthPercent(frame, ctx.contentWidthMm ?? 0);
+    return [pictureHtml(resolved.dataUri, resolved.alt, widthPct, align, captionText)];
+  }
+  const textBox = findChild(frame, 'draw:text-box');
+  if (textBox) {
+    return renderOdtContainerBlocks(textBox.children, ctx);
+  }
+  if (resolved?.href) {
+    return [`<p>${escapeHtml(resolved.alt || resolved.href)}</p>`];
+  }
+  return null;
+}
+
+/** Render the block children of a table cell, text-box frame, or nested section. */
+async function renderOdtContainerBlocks(
+  children: Array<XmlNode | string>,
+  ctx: OdtBlockContext,
+): Promise<string[]> {
+  const out: string[] = [];
+  let skippedCaption = -1;
+
+  for (const [index, child] of children.entries()) {
+    if (typeof child === 'string') continue;
+    if (index === skippedCaption) continue;
+
+    if (child.tag === 'text:p' || child.tag === 'text:h') {
+      const cellStyle = ctx.styleMap.get(child.attrs['text:style-name'] ?? '');
+      const startsOnNewPage = Boolean(cellStyle?.pageBreakBefore);
+
+      if (child.tag === 'text:p') {
+        const frame = pictureFrame(child);
+        if (frame && !hasNonFrameText(child)) {
+          const caption = captionAfter(children, index);
+          const frameBlocks = await renderOdtFrameBlocks(
+            frame,
+            ctx,
+            cellStyle?.textAlign,
+            caption.text,
+          );
+          if (frameBlocks) {
+            if (startsOnNewPage) out.push(PAGE_BREAK_HTML);
+            out.push(...frameBlocks);
+            if (caption.text) skippedCaption = caption.index;
+            continue;
+          }
+        }
+      }
+
+      const inner = await ctx.renderInline(child.children);
+      if (startsOnNewPage && !inner.trim()) {
+        out.push(PAGE_BREAK_HTML);
+        continue;
+      }
+      if (startsOnNewPage) out.push(PAGE_BREAK_HTML);
+      out.push(`<p${ctx.paragraphStyleAttr(child)}>${inner}</p>`);
+    } else if (child.tag === 'text:list') {
+      out.push(await renderOdtList(child, ctx));
+    } else if (child.tag === 'table:table') {
+      out.push(await renderOdtTable(child, ctx));
+    } else if (child.tag === 'draw:frame') {
+      const frameBlocks = await renderOdtFrameBlocks(child, ctx);
+      if (frameBlocks) out.push(...frameBlocks);
+    } else if (child.tag === 'text:section') {
+      out.push(...(await renderOdtContainerBlocks(child.children, ctx)));
+    }
+  }
+
+  return out;
 }
 
 /** Render a `text:list` of an OpenDocument body as an HTML list block. */
@@ -50,6 +145,11 @@ export async function renderOdtList(listNode: XmlNode, ctx: OdtBlockContext): Pr
         itemParts.push(`<p${ctx.paragraphStyleAttr(child)}>${inner}</p>`);
       } else if (child.tag === 'text:list') {
         itemParts.push(await renderOdtList(child, ctx));
+      } else if (child.tag === 'table:table') {
+        itemParts.push(await renderOdtTable(child, ctx));
+      } else if (child.tag === 'draw:frame') {
+        const frameBlocks = await renderOdtFrameBlocks(child, ctx);
+        if (frameBlocks) itemParts.push(...frameBlocks);
       }
     }
     if (isTaskList) {
@@ -99,23 +199,7 @@ export async function renderOdtTable(tableNode: XmlNode, ctx: OdtBlockContext): 
         const styleText = Object.entries(styleAttr)
           .map(([name, value]) => ` ${name}="${String(value).replace(/"/g, '&quot;')}"`)
           .join('');
-        const innerParts: string[] = [];
-        for (const child of cell.children) {
-          if (typeof child === 'string') continue;
-          if (child.tag === 'text:p' || child.tag === 'text:h') {
-            const cellStyle = ctx.styleMap.get(child.attrs['text:style-name'] ?? '');
-            const startsOnNewPage = Boolean(cellStyle?.pageBreakBefore);
-            const inner = await ctx.renderInline(child.children);
-            if (startsOnNewPage && !inner.trim()) {
-              innerParts.push(PAGE_BREAK_HTML);
-              continue;
-            }
-            if (startsOnNewPage) innerParts.push(PAGE_BREAK_HTML);
-            innerParts.push(`<p${ctx.paragraphStyleAttr(child)}>${inner}</p>`);
-          } else if (child.tag === 'text:list') {
-            innerParts.push(await renderOdtList(child, ctx));
-          }
-        }
+        const innerParts = await renderOdtContainerBlocks(cell.children, ctx);
         cellHtmls.push(`<${tag}${colAttr}${rowAttr}${styleText}>${innerParts.join('') || '<p></p>'}</${tag}>`);
       }
       out.push(`<tr>${cellHtmls.join('')}</tr>`);

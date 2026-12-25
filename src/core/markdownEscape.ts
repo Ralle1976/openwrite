@@ -60,11 +60,41 @@ export function frontMatterOf(title: string | undefined): string | null {
   return `---\ntitle: ${value}\n---`;
 }
 
+const YAML_KEY_LINE_RE =
+  /^(?:[A-Za-z_][A-Za-z0-9_.-]*|"(?:[^"\\]|\\.)+"|'[^']+')\s*:(?:\s.*|$)/;
+
+/**
+ * Whether the lines between two `---` delimiters form a YAML front matter
+ * mapping rather than Markdown content after a leading thematic break (`---`).
+ *
+ * A thematic break followed by a blank line (`---\n\n...`) or by Markdown
+ * paragraphs/headings (`---\nIntro paragraph\n---`) is never YAML front matter.
+ */
+function isYamlFrontMatter(block: string): boolean {
+  const lines = block.split(/\r?\n/);
+  if (lines.length === 0 || /^\s*$/.test(lines[0] ?? '')) return false;
+
+  let sawKey = false;
+  for (const line of lines) {
+    if (/^\s*$/.test(line) || /^\s*#/.test(line)) continue;
+    if (YAML_KEY_LINE_RE.test(line)) {
+      sawKey = true;
+      continue;
+    }
+    if (sawKey && /^[ \t]+\S/.test(line)) {
+      continue;
+    }
+    return false;
+  }
+  return sawKey;
+}
+
 /** The front matter of a Markdown text, with the title it carries. */
 export function readFrontMatter(markdown: string): { body: string; frontmatterTitle?: string } {
   const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!match) return { body: markdown };
   const fm = match[1] ?? '';
+  if (!isYamlFrontMatter(fm)) return { body: markdown };
   const titleMatch = fm.match(/^title:\s*(?:"((?:[^"\\]|\\.)*)"|'([^']*)'|(.+?))\s*$/m);
   const quoted = titleMatch?.[1] ?? titleMatch?.[2];
   const title = quoted !== undefined ? quoted.replace(/\\(["\\])/g, '$1') : titleMatch?.[3];

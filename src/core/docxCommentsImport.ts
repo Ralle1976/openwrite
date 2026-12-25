@@ -7,9 +7,9 @@
  * and the threading and the resolved state from `commentsExtended.xml` the
  * way Word writes them.
  */
-import JSZip from 'jszip';
 import { decodeHtmlEntities } from './htmlSanitizer';
 import { dropOrphanReplies } from './commentThreads';
+import { loadDocumentArchive } from './zipGuards';
 import type { DocumentComment } from '../types/document';
 
 export interface AppliedDocxComments {
@@ -29,7 +29,7 @@ function markAttributeValue(value: string): string {
 export async function applyDocxCommentMarkers(
   arrayBuffer: ArrayBuffer,
 ): Promise<ArrayBuffer | null> {
-  const zip = await JSZip.loadAsync(arrayBuffer);
+  const zip = await loadDocumentArchive(arrayBuffer);
   const documentFile = zip.file('word/document.xml');
   if (!documentFile) return null;
   const documentXml = await documentFile.async('string');
@@ -72,7 +72,7 @@ export async function applyDocxComments(
   html: string,
   arrayBuffer: ArrayBuffer,
 ): Promise<AppliedDocxComments> {
-  const zip = await JSZip.loadAsync(arrayBuffer);
+  const zip = await loadDocumentArchive(arrayBuffer);
   const commentsFile = zip.file('word/comments.xml');
 
   if (!commentsFile) {

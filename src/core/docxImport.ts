@@ -11,8 +11,17 @@ import { sanitizeImportedHtml } from './htmlSanitizer';
 import { applyDocxFootnoteMarkers, applyDocxNotes } from './docxNotesImport';
 import { applyDocxCommentMarkers, applyDocxComments } from './docxCommentsImport';
 import { restoreDocxSignatureHtml } from './signatureRoundTrip';
+import { ArchiveLimitError, loadDocumentArchive } from './zipGuards';
 import type { PageSetupLoss } from './importPageSetup';
 import type { PageSetup, DocumentComment } from '../types/document';
+
+function toSourceArrayBuffer(
+  source: { buffer: Buffer } | { arrayBuffer: ArrayBuffer },
+): ArrayBuffer {
+  if ('arrayBuffer' in source) return source.arrayBuffer;
+  const buf = source.buffer;
+  return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+}
 
 /**
  * Import an OOXML (.docx) ArrayBuffer into sanitized TipTap-ready HTML.
@@ -34,12 +43,17 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
   losses: PageSetupLoss[];
   comments: DocumentComment[];
 }> {
+  // Enforce zip-bomb limits (entry count, honest & real inflated part/total sizes)
+  // before any pre-pass or mammoth unpacks the archive.
+  await loadDocumentArchive(arrayBuffer);
+
   const isNode = typeof Buffer !== 'undefined' && !(arrayBuffer instanceof Uint8Array);
   const input = isNode ? { buffer: Buffer.from(arrayBuffer) } : { arrayBuffer };
 
   // The tracked changes are prepared before the file is read: mammoth drops
   // the deleted text, so the file gets a character style for every change.
   let source: { buffer: Buffer } | { arrayBuffer: ArrayBuffer } = input;
+  let sourceModified = false;
   let changeStyleMap: string[] = [];
   try {
     const prepared = await prepareDocxChanges(arrayBuffer);
@@ -48,33 +62,44 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
       source = isNode
         ? { buffer: Buffer.from(prepared.buffer) }
         : { arrayBuffer: prepared.buffer };
+      sourceModified = true;
       changeStyleMap = prepared.styleMap;
     }
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A file whose changes cannot be read still imports as structure.
   }
 
   // The footnote references become text markers before the file is read: the
   // converter drops the empty runs the references live in, but it keeps text.
   try {
-    const marked = await applyDocxFootnoteMarkers(arrayBuffer);
+    const current = toSourceArrayBuffer(source);
+    const marked = await applyDocxFootnoteMarkers(current);
     if (marked) {
       source = isNode ? { buffer: Buffer.from(marked) } : { arrayBuffer: marked };
+      sourceModified = true;
     }
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A file whose notes cannot be marked still imports as structure.
   }
 
   // The comment ranges become text markers on top of the marks the notes
   // already carry: both ride through the converter as text.
   try {
-    const current = 'buffer' in source ? source.buffer : source.arrayBuffer;
-    const marked = await applyDocxCommentMarkers(current as ArrayBuffer);
+    const current = toSourceArrayBuffer(source);
+    const marked = await applyDocxCommentMarkers(current);
     if (marked) {
       source = isNode ? { buffer: Buffer.from(marked) } : { arrayBuffer: marked };
+      sourceModified = true;
     }
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A file whose comments cannot be marked still imports as structure.
+  }
+
+  if (sourceModified) {
+    await loadDocumentArchive(toSourceArrayBuffer(source));
   }
 
   // The named styles carry the typography mammoth drops, and a heading of a
@@ -83,7 +108,8 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
   let styles: DocxStyleTable | null = null;
   try {
     styles = await readDocxStyles(arrayBuffer);
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A document whose styles cannot be read still imports as structure.
   }
 
@@ -109,14 +135,16 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
     html = applyDocxOutlineHeadings(html, typography);
     html = applyDocxTypography(html, foldParagraphStyles(typography, styles));
     html = applyDocxPageBreaks(html, typography);
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A document whose typography cannot be read still imports as structure.
   }
 
   try {
     const tables = await readDocxTableStyles(arrayBuffer);
     html = applyDocxTableStyles(html, tables);
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A document whose tables cannot be read still imports as structure.
   }
 
@@ -127,7 +155,8 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
     const notes = await applyDocxNotes(html, arrayBuffer);
     html = notes.html;
     noteWarnings.push(...notes.warnings);
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A file whose notes cannot be read loses its markers, not its text.
     html = html.replace(/\[\[OW-(?:FN|EN):-?\d+\]\]/g, '');
   }
@@ -139,7 +168,8 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
     const applied = await applyDocxComments(html, arrayBuffer);
     html = applied.html;
     comments = applied.comments;
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     html = html.replace(/\[\[OW-C[SE]:[^\]]+\]\]/g, '');
   }
 
@@ -153,7 +183,8 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
     pageSetup = setup.pageSetup;
     title = setup.title;
     losses = setup.losses;
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     // A document whose page setup cannot be read still imports as structure.
   }
 

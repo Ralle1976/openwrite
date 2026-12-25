@@ -134,60 +134,76 @@ export function useDocumentIO({
     async (file: File) => {
       if (!editor) return;
 
-      // The test the next session start makes. `nodeFromJSON` alone lets a
-      // paragraph inside a paragraph through, and that document would then be
-      // autosaved and reported as unreadable at the next start.
-      const outcome = await readImportedFile(file, (doc) => parseSessionDocument(editor.schema, doc) !== null);
+      try {
+        // The test the next session start makes. `nodeFromJSON` alone lets a
+        // paragraph inside a paragraph through, and that document would then be
+        // autosaved and reported as unreadable at the next start.
+        const outcome = await readImportedFile(
+          file,
+          (doc) => parseSessionDocument(editor.schema, doc) !== null,
+        );
 
-      if (!outcome.ok) {
-        const errorKey =
-          outcome.error === 'Invalid OpenWrite JSON'
-            ? 'status.importInvalidJson'
-            : outcome.error === 'File too large'
-              ? 'status.importFileTooLarge'
-              : outcome.error === 'Import failed'
-                ? 'status.importFailed'
-                : null;
-        setStatusMessage(errorKey ? t(errorKey) : outcome.error);
-        return;
+        if (!outcome.ok) {
+          const unsupportedExtMatch = /^File type (\.[^ ]+) is not supported$/.exec(outcome.error);
+          if (unsupportedExtMatch) {
+            setStatusMessage(
+              tWith('status.importUnsupportedExtension', { ext: unsupportedExtMatch[1] }),
+            );
+            return;
+          }
+          const errorKey =
+            outcome.error === 'Invalid OpenWrite JSON'
+              ? 'status.importInvalidJson'
+              : outcome.error === 'File too large'
+                ? 'status.importFileTooLarge'
+                : outcome.error === 'Unsupported file type'
+                  ? 'status.importUnsupportedFile'
+                  : outcome.error === 'Import failed'
+                    ? 'status.importFailed'
+                    : null;
+          setStatusMessage(errorKey ? t(errorKey) : outcome.error);
+          return;
+        }
+
+        const imported = outcome.file;
+        if (imported.content.kind === 'html') {
+          // A tracked change whose text is whitespace only — a deleted space —
+          // survives only when the parser keeps the whitespace.
+          const parseOptions = hasWhitespaceOnlyChange(imported.content.html)
+            ? { preserveWhitespace: 'full' as const }
+            : {};
+          editor.commands.setContent(imported.content.html, false, parseOptions);
+        } else {
+          editor.commands.setContent(imported.content.doc);
+        }
+        if (imported.title) setTitle(imported.title);
+        setComments(imported.comments);
+        setSources?.(imported.sources ?? []);
+        if (imported.pageSetup) setPageSetup(imported.pageSetup);
+        if (imported.trackChanges) {
+          setTracking(imported.trackChanges.tracking);
+          setAuthor(imported.trackChanges.author);
+        }
+
+        // The import takes over what fits and names the rest, so a page that
+        // looks different from the original is a known difference.
+        const losses = imported.losses;
+        setImportNotice(losses.length > 0 ? { fileName: file.name, losses } : null);
+
+        if (imported.pageSetup && losses.length > 0) {
+          setStatusMessage(tWith('status.importedPageSetupPartial', { name: file.name }));
+        } else if (imported.pageSetup) {
+          setStatusMessage(tWith('status.importedWithPageSetup', { name: file.name }));
+        } else {
+          setStatusMessage(tWith('status.imported', { name: file.name }));
+        }
+
+        setPendingDraft(null);
+        setActiveCommentId(null);
+        setDocSnapshot(editor.getJSON() as TipTapNode);
+      } catch {
+        setStatusMessage(t('status.importFailed'));
       }
-
-      const imported = outcome.file;
-      if (imported.content.kind === 'html') {
-        // A tracked change whose text is whitespace only — a deleted space —
-        // survives only when the parser keeps the whitespace.
-        const parseOptions = hasWhitespaceOnlyChange(imported.content.html)
-          ? { preserveWhitespace: 'full' as const }
-          : {};
-        editor.commands.setContent(imported.content.html, false, parseOptions);
-      } else {
-        editor.commands.setContent(imported.content.doc);
-      }
-      if (imported.title) setTitle(imported.title);
-      setComments(imported.comments);
-      setSources?.(imported.sources ?? []);
-      if (imported.pageSetup) setPageSetup(imported.pageSetup);
-      if (imported.trackChanges) {
-        setTracking(imported.trackChanges.tracking);
-        setAuthor(imported.trackChanges.author);
-      }
-
-      // The import takes over what fits and names the rest, so a page that
-      // looks different from the original is a known difference.
-      const losses = imported.losses;
-      setImportNotice(losses.length > 0 ? { fileName: file.name, losses } : null);
-
-      if (imported.pageSetup && losses.length > 0) {
-        setStatusMessage(tWith('status.importedPageSetupPartial', { name: file.name }));
-      } else if (imported.pageSetup) {
-        setStatusMessage(tWith('status.importedWithPageSetup', { name: file.name }));
-      } else {
-        setStatusMessage(tWith('status.imported', { name: file.name }));
-      }
-
-      setPendingDraft(null);
-      setActiveCommentId(null);
-      setDocSnapshot(editor.getJSON() as TipTapNode);
     },
     [
       editor,
@@ -201,6 +217,7 @@ export function useDocumentIO({
       setStatusMessage,
       setTitle,
       setTracking,
+      t,
       tWith,
     ],
   );

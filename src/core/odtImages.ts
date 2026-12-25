@@ -10,7 +10,7 @@ import type { PageSetup } from '../types/document';
 import { escapeHtml } from './htmlCodec';
 import { clampImageWidthPercent } from './imageAttrs';
 import { BASE_PAGE_DIMENSIONS } from './pageSetup';
-import { findChild, extractXmlText, type XmlNode } from './odtXml';
+import { findChild, findChildren, extractXmlText, type XmlNode } from './odtXml';
 
 /** The width of the text area of the page, in millimetres. */
 export function textWidthMm(setup: PageSetup | undefined): number {
@@ -72,6 +72,80 @@ export function pictureHtml(
 /** The frame of a picture, empty when the paragraph holds none. */
 export function pictureFrame(paragraph: XmlNode): XmlNode | null {
   return findChild(paragraph, 'draw:frame') ?? null;
+}
+
+const RASTER_HREF_RE = /\.(png|jpe?g|gif|webp|bmp)$/i;
+const RASTER_MIME_RE = /^image\/(png|jpeg|jpg|gif|webp|bmp)$/i;
+
+/** Pick the best raster `draw:image` inside a `draw:frame` (preferring supported raster formats over vector fallbacks). */
+export function pickOdtImageElement(frame: XmlNode): XmlNode | undefined {
+  const images = findChildren(frame, 'draw:image');
+  if (images.length === 0) return undefined;
+  return (
+    images.find((img) => {
+      const mime = (img.attrs['draw:mime-type'] ?? img.attrs['loext:mime-type'] ?? '').trim();
+      const href = (img.attrs['xlink:href'] ?? '').trim();
+      return RASTER_MIME_RE.test(mime) || RASTER_HREF_RE.test(href);
+    }) ?? images[0]
+  );
+}
+
+/** Whether a paragraph carries visible text outside any `draw:frame` children. */
+export function hasNonFrameText(node: XmlNode): boolean {
+  for (const child of node.children) {
+    if (typeof child === 'string') {
+      if (child.trim() !== '') return true;
+      continue;
+    }
+    if (child.tag === 'draw:frame') continue;
+    if (child.tag === 'text:s' || child.tag === 'text:tab' || child.tag === 'text:line-break') {
+      continue;
+    }
+    if (extractXmlText(child).trim() !== '') return true;
+  }
+  return false;
+}
+
+export interface ResolvedOdtFrameImage {
+  dataUri: string;
+  href: string;
+  alt: string;
+}
+
+/**
+ * Resolve the image inside an ODF `draw:frame` (supporting both archive
+ * `xlink:href` references and inline `office:binary-data` base64 payloads).
+ */
+export async function resolveOdtFrameImage(
+  frame: XmlNode,
+  resolveImageDataUri?: (href: string) => Promise<string>,
+): Promise<ResolvedOdtFrameImage | null> {
+  const imgEl = pickOdtImageElement(frame);
+  if (!imgEl) return null;
+
+  const svgTitle = findChild(frame, 'svg:title');
+  const alt = frame.attrs['draw:name'] || (svgTitle ? extractXmlText(svgTitle).trim() : '') || '';
+  const href = (imgEl.attrs['xlink:href'] ?? '').trim();
+  if (href) {
+    const dataUri = resolveImageDataUri ? await resolveImageDataUri(href) : '';
+    return { dataUri, href, alt };
+  }
+
+  const binaryNode = findChild(imgEl, 'office:binary-data');
+  if (binaryNode) {
+    const b64 = extractXmlText(binaryNode).replace(/\s+/g, '');
+    if (b64 && /^[A-Za-z0-9+/=]+$/.test(b64)) {
+      const rawMime = (imgEl.attrs['draw:mime-type'] ?? imgEl.attrs['loext:mime-type'] ?? '').trim().toLowerCase();
+      const mime = RASTER_MIME_RE.test(rawMime)
+        ? rawMime === 'image/jpg'
+          ? 'image/jpeg'
+          : rawMime
+        : 'image/png';
+      return { dataUri: `data:${mime};base64,${b64}`, href: '', alt };
+    }
+  }
+
+  return null;
 }
 
 /** The caption that follows a picture and the paragraph that carries it. */

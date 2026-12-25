@@ -7,9 +7,13 @@
  * colour or a border of its own gets a derived cell style.
  */
 import type { TipTapNode } from '../types/document';
+import { clampImageWidthPercent } from './imageAttrs';
+import { pictureAlignment, pictureRatio } from './imageGeometry';
 import type { ChangeRegistry } from './odtChanges';
+import { decodeDataUriImage, serializeListOdt, type EmbeddedPicture } from './odtExport/serializeHelpers';
 import { serializeInlineOdt, type OdtNoteRenderer } from './odtInline';
 import type { OdtCommentRenderer } from './odtComments';
+import { escapeXml } from './odtXml';
 import { buildTableGrid, columnWidthsFor, tableColumnWidthsMm, tableGridWidth, type TableGridCell } from './tableGrid';
 import { hasHeaderRow } from './tableHeader';
 import { readCellPaddingMm } from './tableCellStyle';
@@ -57,7 +61,9 @@ export function serializeTableOdt(
   contentWidthMm = 0,
   notes?: OdtNoteRenderer,
   comments?: OdtCommentRenderer,
+  pictures?: EmbeddedPicture[],
 ): string {
+  let nestedTableSeq = 0;
   const rows = node.content ?? [];
   if (rows.length === 0) return '';
   const grid = buildTableGrid(rows);
@@ -93,12 +99,73 @@ export function serializeTableOdt(
       paddingMm === null ? baseStyleName : paddingCellStyleName(cellRegistry, baseStyleName, paddingMm);
     const colspan = cell.colspan > 1 ? ` table:number-columns-spanned="${cell.colspan}"` : '';
     const rowspan = cell.rowspan > 1 ? ` table:number-rows-spanned="${cell.rowspan}"` : '';
+    const cellWidthMm =
+      contentWidthMm > 0 ? (contentWidthMm * cell.colspan) / gridWidth : 0;
     const inner = (cellNode?.content ?? [])
-      .map((p) =>
-        p.type === 'pageBreak'
-          ? `<text:p text:style-name="${PAGE_BREAK_STYLE}"/>`
-          : `<text:p text:style-name="${paragraphRegistry.getStyleName('Text_20_body', p.attrs)}">${serializeInlineOdt(p.content, registry, changes, notes, comments)}</text:p>`,
-      )
+      .map((p) => {
+        if (p.type === 'pageBreak') {
+          return `<text:p text:style-name="${PAGE_BREAK_STYLE}"/>`;
+        }
+        if (p.type === 'table') {
+          nestedTableSeq += 1;
+          return serializeTableOdt(
+            p,
+            tableIndex * 100 + nestedTableSeq,
+            registry,
+            paragraphRegistry,
+            cellRegistry,
+            columnRegistry,
+            changes,
+            cellWidthMm,
+            notes,
+            comments,
+            pictures,
+          );
+        }
+        if (p.type === 'bulletList' || p.type === 'orderedList' || p.type === 'taskList') {
+          const kind =
+            p.type === 'orderedList' ? 'ordered' : p.type === 'taskList' ? 'task' : 'bullet';
+          return serializeListOdt(p, kind, registry, paragraphRegistry, changes, notes, comments);
+        }
+        if (p.type === 'image') {
+          const src = String(p.attrs?.src ?? '');
+          const alt = String(p.attrs?.alt ?? '');
+          const caption = String(p.attrs?.caption ?? '').trim();
+          const widthPct = clampImageWidthPercent(p.attrs?.width);
+          const align = pictureAlignment(p.attrs?.align);
+          const paragraphAlign = align === 'inline' ? 'left' : align;
+          const imageStyle = paragraphRegistry.getStyleName('Text_20_body', {
+            textAlign: paragraphAlign,
+          });
+          const decoded = pictures ? decodeDataUriImage(src) : null;
+          const chunks: string[] = [];
+          if (decoded && pictures) {
+            const picIndex = pictures.length + 1;
+            const href = `Pictures/image-${picIndex}.${decoded.ext}`;
+            pictures.push({ href, mime: decoded.mime, data: decoded.data });
+            const baseWidth = cellWidthMm > 0 ? cellWidthMm : contentWidthMm > 0 ? contentWidthMm : 120;
+            const imgWidthMm = ((baseWidth * widthPct) / 100).toFixed(2);
+            const imgHeightMm = (
+              ((baseWidth * widthPct) / 100) *
+              pictureRatio(decoded.data, decoded.ext)
+            ).toFixed(2);
+            chunks.push(
+              `<text:p text:style-name="${imageStyle}"><draw:frame draw:style-name="FrameImage" draw:name="${escapeXml(alt || `Image${picIndex}`)}" text:anchor-type="as-char" svg:width="${imgWidthMm}mm" svg:height="${imgHeightMm}mm"><draw:image xlink:href="${href}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>`,
+            );
+          } else if (src) {
+            chunks.push(
+              `<text:p text:style-name="${imageStyle}"><text:span text:style-name="T_i">${escapeXml(`[Image: ${alt || src}]`)}</text:span></text:p>`,
+            );
+          }
+          if (caption) {
+            chunks.push(
+              `<text:p text:style-name="${paragraphRegistry.getStyleName('P_caption', { textAlign: align })}">${escapeXml(caption)}</text:p>`,
+            );
+          }
+          return chunks.join('');
+        }
+        return `<text:p text:style-name="${paragraphRegistry.getStyleName('Text_20_body', p.attrs)}">${serializeInlineOdt(p.content, registry, changes, notes, comments)}</text:p>`;
+      })
       .join('');
     return `<table:table-cell table:style-name="${styleName}"${colspan}${rowspan} office:value-type="string">${inner || '<text:p text:style-name="Text_20_body"/>'}</table:table-cell>`;
   };

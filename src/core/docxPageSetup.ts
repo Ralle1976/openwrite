@@ -9,7 +9,7 @@
  * model.
  */
 import JSZip from 'jszip';
-import { loadDocumentArchive } from './zipGuards';
+import { ArchiveLimitError, loadDocumentArchive } from './zipGuards';
 import { readDocxBand, readDocxRelations } from './docxBands';
 import { importedBand, importedBandFromParts } from './headerFooterImport';
 import {
@@ -207,7 +207,8 @@ export async function readDocxPageSetup(arrayBuffer: ArrayBuffer): Promise<DocxP
   let zip: JSZip;
   try {
     zip = await loadDocumentArchive(arrayBuffer);
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     return { losses };
   }
 
