@@ -22,6 +22,16 @@ import {
 } from './typography';
 import { readChangeMark, type ChangeMark } from './trackChanges';
 import { buildSignatureBlockHtml } from './signatureRoundTrip';
+import {
+  asFootnoteKind,
+  FOOTNOTE_CLASS,
+  FOOTNOTE_ID_ATTRIBUTE,
+  FOOTNOTE_KIND_ATTRIBUTE,
+  FOOTNOTE_REF_CLASS,
+  FOOTNOTES_ATTRIBUTE,
+  FOOTNOTES_CLASS,
+  isSafeFootnoteId,
+} from './footnotes';
 
 /** Inline style attribute with the alignment and line spacing of a block, empty when it has neither. */
 function blockStyleAttr(node: TipTapNode | undefined): string {
@@ -137,7 +147,7 @@ function wrapInlineMarks(escapedText: string, marks?: TipTapMark[]): string {
   return result;
 }
 
-function serializeInlineHtml(nodes?: TipTapNode[]): string {
+function serializeInlineHtml(nodes?: TipTapNode[], footnoteNumbers?: Map<string, number>): string {
   if (!nodes || nodes.length === 0) return '';
   return nodes
     .map((node) => {
@@ -150,10 +160,18 @@ function serializeInlineHtml(nodes?: TipTapNode[]): string {
         const label = escapeHtml(String(node.attrs?.label ?? ''));
         return `<span data-ow-citation="true"${sourceId ? ` data-source-id="${sourceId}"` : ''} data-citation-key="${citationKey}"${label ? ` data-citation-label="${label}"` : ''} class="ow-citation-chip">[${citationKey || 'ref'}]</span>`;
       }
+      if (node.type === 'footnoteReference') {
+        const id = String(node.attrs?.footnoteId ?? '');
+        if (!isSafeFootnoteId(id)) return '';
+        const kind = asFootnoteKind(node.attrs?.kind);
+        const num = footnoteNumbers?.get(id);
+        const label = num !== undefined ? `<a href="#ow-fn-${escapeHtml(id)}">${num}</a>` : '';
+        return `<sup class="${FOOTNOTE_REF_CLASS}" ${FOOTNOTE_ID_ATTRIBUTE}="${escapeHtml(id)}" ${FOOTNOTE_KIND_ATTRIBUTE}="${kind}">${label}</sup>`;
+      }
       if (node.type === 'hardBreak') {
         return '<br>';
       }
-      return serializeInlineHtml(node.content);
+      return serializeInlineHtml(node.content, footnoteNumbers);
     })
     .join('');
 }
@@ -164,19 +182,23 @@ function paragraphStyleRoleAttr(node: TipTapNode): string {
 }
 
 export function serializeBlockHtml(node: TipTapNode): string {
+  return serializeBlockHtmlWithNotes(node);
+}
+
+export function serializeBlockHtmlWithNotes(node: TipTapNode, footnoteNumbers?: Map<string, number>): string {
   switch (node.type) {
     case 'heading': {
       const level = Math.min(6, Math.max(1, Number(node.attrs?.level ?? 1)));
       const text = extractPlainText(node);
       const id = slugifyHeading(text);
-      return `<h${level} id="${escapeHtml(id)}"${blockStyleAttr(node)}${paragraphMarkDataAttr(node)}>${serializeInlineHtml(node.content)}</h${level}>`;
+      return `<h${level} id="${escapeHtml(id)}"${blockStyleAttr(node)}${paragraphMarkDataAttr(node)}>${serializeInlineHtml(node.content, footnoteNumbers)}</h${level}>`;
     }
     case 'paragraph': {
-      const inner = serializeInlineHtml(node.content);
+      const inner = serializeInlineHtml(node.content, footnoteNumbers);
       return `<p${blockStyleAttr(node)}${paragraphStyleRoleAttr(node)}${paragraphMarkDataAttr(node)}>${inner || '<br>'}</p>`;
     }
     case 'blockquote': {
-      const inner = (node.content ?? []).map(serializeBlockHtml).join('\n');
+      const inner = (node.content ?? []).map((child) => serializeBlockHtmlWithNotes(child, footnoteNumbers)).join('\n');
       return `<blockquote>\n${inner}\n</blockquote>`;
     }
     case 'codeBlock': {
@@ -186,11 +208,11 @@ export function serializeBlockHtml(node: TipTapNode): string {
       return `<pre><code${classAttr}>${code}</code></pre>`;
     }
     case 'bulletList': {
-      const items = (node.content ?? []).map(serializeListItemHtml).join('\n');
+      const items = (node.content ?? []).map((item) => serializeListItemHtml(item, footnoteNumbers)).join('\n');
       return `<ul>\n${items}\n</ul>`;
     }
     case 'orderedList': {
-      const items = (node.content ?? []).map(serializeListItemHtml).join('\n');
+      const items = (node.content ?? []).map((item) => serializeListItemHtml(item, footnoteNumbers)).join('\n');
       return `<ol>\n${items}\n</ol>`;
     }
     case 'taskList': {
@@ -198,7 +220,11 @@ export function serializeBlockHtml(node: TipTapNode): string {
         .map((item) => {
           const checked = Boolean(item.attrs?.checked);
           const inner = (item.content ?? [])
-            .map((child) => (child.type === 'paragraph' ? serializeInlineHtml(child.content) : serializeBlockHtml(child)))
+            .map((child) =>
+              child.type === 'paragraph'
+                ? serializeInlineHtml(child.content, footnoteNumbers)
+                : serializeBlockHtmlWithNotes(child, footnoteNumbers),
+            )
             .join('');
           return `<li data-type="taskItem" data-checked="${checked ? 'true' : 'false'}"${blockStyleAttr(item.content?.[0])}><input type="checkbox" disabled${checked ? ' checked' : ''}> <span>${inner}</span></li>`;
         })
@@ -216,7 +242,7 @@ export function serializeBlockHtml(node: TipTapNode): string {
         const cells = (row.content ?? [])
           .map((cell) => {
             const tag = cell.type === 'tableHeader' ? 'th' : 'td';
-            const inner = (cell.content ?? []).map(serializeBlockHtml).join('');
+            const inner = (cell.content ?? []).map((child) => serializeBlockHtmlWithNotes(child, footnoteNumbers)).join('');
             return `<${tag}${cellSpanAttributes(cell)}${cellStyleAttr(cell.attrs)}>${inner}</${tag}>`;
           })
           .join('');
@@ -261,6 +287,22 @@ export function serializeBlockHtml(node: TipTapNode): string {
     }
     case 'signatureBlock':
       return buildSignatureBlockHtml(node.attrs);
+    case 'footnotesList': {
+      const items = (node.content ?? [])
+        .filter((child) => child.type === 'footnote' && isSafeFootnoteId(child.attrs?.id))
+        .map((child) => {
+          const id = String(child.attrs!.id);
+          const kind = asFootnoteKind(child.attrs?.kind);
+          const num = footnoteNumbers?.get(id);
+          const inner = (child.content ?? []).map((b) => serializeBlockHtmlWithNotes(b, footnoteNumbers)).join('\n');
+          const prefix = num !== undefined ? `<sup class="ow-footnote-num">${num}</sup> ` : '';
+          const bodyHtml = inner.startsWith('<p') ? inner.replace(/^<p([^>]*)>/, `<p$1>${prefix}`) : `${prefix}${inner}`;
+          return `<div id="ow-fn-${escapeHtml(id)}" class="${FOOTNOTE_CLASS}" ${FOOTNOTE_ID_ATTRIBUTE}="${escapeHtml(id)}" ${FOOTNOTE_KIND_ATTRIBUTE}="${kind}">\n${bodyHtml}\n</div>`;
+        })
+        .join('\n');
+      if (!items) return '';
+      return `<section class="${FOOTNOTES_CLASS}" ${FOOTNOTES_ATTRIBUTE}="true">\n<h2>Footnotes</h2>\n${items}\n</section>`;
+    }
     default: {
       const text = extractPlainText(node).trim();
       return text ? `<p>${escapeHtml(text)}</p>` : '';
@@ -268,12 +310,12 @@ export function serializeBlockHtml(node: TipTapNode): string {
   }
 }
 
-function serializeListItemHtml(item: TipTapNode): string {
+function serializeListItemHtml(item: TipTapNode, footnoteNumbers?: Map<string, number>): string {
   const children = item.content ?? [];
   if (children.length === 1 && children[0].type === 'paragraph') {
-    return `<li${blockStyleAttr(children[0])}>${serializeInlineHtml(children[0].content)}</li>`;
+    return `<li${blockStyleAttr(children[0])}>${serializeInlineHtml(children[0].content, footnoteNumbers)}</li>`;
   }
-  const inner = children.map(serializeBlockHtml).join('');
+  const inner = children.map((child) => serializeBlockHtmlWithNotes(child, footnoteNumbers)).join('');
   return `<li>${inner}</li>`;
 }
 

@@ -140,7 +140,15 @@ export function useDocumentIO({
       const outcome = await readImportedFile(file, (doc) => parseSessionDocument(editor.schema, doc) !== null);
 
       if (!outcome.ok) {
-        setStatusMessage(outcome.error);
+        const errorKey =
+          outcome.error === 'Invalid OpenWrite JSON'
+            ? 'status.importInvalidJson'
+            : outcome.error === 'File too large'
+              ? 'status.importFileTooLarge'
+              : outcome.error === 'Import failed'
+                ? 'status.importFailed'
+                : null;
+        setStatusMessage(errorKey ? t(errorKey) : outcome.error);
         return;
       }
 

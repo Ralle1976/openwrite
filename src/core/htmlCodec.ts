@@ -1,8 +1,9 @@
 import type { DocumentComment, DocumentSource, PageSetup, TipTapNode } from '../types/document';
 import { buildPrintPageCss } from './exportHelpers';
-import { sanitizeImportedHtml } from './htmlSanitizer';
+import { collectFootnoteReferenceIds } from './footnotes';
+import { decodeHtmlEntities, sanitizeImportedHtml } from './htmlSanitizer';
 import { normalizePageSetup } from './pageSetup';
-import { serializeBlockHtml } from './htmlSerializer';
+import { serializeBlockHtmlWithNotes } from './htmlSerializer';
 import { escapeHtml } from './htmlText';
 import {
   docHasBibliographyNode,
@@ -114,7 +115,18 @@ export function jsonToStandaloneHtml(
 ): string {
   const safeTitle = escapeHtml(title.trim() || 'Untitled Document');
   const sources = options?.sources ?? [];
-  const rawBodyBlocks = (doc.content ?? []).map(serializeBlockHtml).filter(Boolean).join('\n');
+  const footnoteNumbers = new Map<string, number>();
+  let fnSeq = 0;
+  for (const id of collectFootnoteReferenceIds(doc)) {
+    if (!footnoteNumbers.has(id)) {
+      fnSeq += 1;
+      footnoteNumbers.set(id, fnSeq);
+    }
+  }
+  const rawBodyBlocks = (doc.content ?? [])
+    .map((block) => serializeBlockHtmlWithNotes(block, footnoteNumbers))
+    .filter(Boolean)
+    .join('\n');
   const setup = normalizePageSetup(options?.pageSetup);
   const bodyBlocks = resolveBibliographyInHtml(resolveTocInHtml(rawBodyBlocks, doc, setup), sources);
 
@@ -164,10 +176,14 @@ export function importHtmlDocument(
   filename?: string,
 ): { html: string; title: string } {
   const titleTagMatch = rawHtml.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
-  const titleTag = titleTagMatch ? titleTagMatch[1].replace(/<[^>]+>/g, '').trim() : '';
+  const titleTag = titleTagMatch
+    ? decodeHtmlEntities(titleTagMatch[1].replace(/<[^>]+>/g, '')).trim()
+    : '';
   const sanitized = sanitizeImportedHtml(rawHtml);
   const h1Match = sanitized.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-  const h1Title = h1Match ? h1Match[1].replace(/<[^>]+>/g, '').trim() : '';
+  const h1Title = h1Match
+    ? decodeHtmlEntities(h1Match[1].replace(/<[^>]+>/g, '')).trim()
+    : '';
   const fileTitle = filename ? filename.replace(/\.(html?|xhtml)$/i, '').trim() : '';
 
   return {

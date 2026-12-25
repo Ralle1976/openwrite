@@ -16,10 +16,10 @@ describe('the name of a record', () => {
 
   it('is safe for a file name, beside the title of the document', () => {
     // The export names keep ASCII letters — a rule of the shared export helper, not of the merge.
-    expect(mergeRecordName(source, 0)).toBe('anna-m-ller');
+    expect(mergeRecordName(source, 0)).toBe('anna-mueller');
     // A value a file name keeps no character of falls back to the number of the record.
     expect(mergeRecordName(source, 2)).toBe('3');
-    expect(mergeFileTitle('Brief', source, 0)).toBe('brief-anna-m-ller');
+    expect(mergeFileTitle('Brief', source, 0)).toBe('brief-anna-mueller');
     expect(mergeFileTitle('Bericht #1', source, 1)).toBe('bericht-1-2');
     expect(mergeFileTitle('', source, 1)).toBe('untitled-document-2');
   });

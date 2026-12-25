@@ -9,7 +9,14 @@ import {
   type ITableWidthProperties,
 } from 'docx';
 import type { TipTapNode } from '../types/document';
-import { buildTextRuns, docxAlignment, docxLineSpacingAttr, pageBreakParagraph } from './docxContent';
+import type { DocxCommentContext } from './docxComments';
+import {
+  buildTextRuns,
+  docxAlignment,
+  docxLineSpacingAttr,
+  pageBreakParagraph,
+  type DocxNoteContext,
+} from './docxContent';
 import { buildTableGrid, roundedColumnWidths, tableColumnWidthsMm } from './tableGrid';
 import { readBorderStyle, readBorderWidth, readCellColor, readCellPaddingMm } from './tableCellStyle';
 import { hasHeaderRow } from './tableHeader';
@@ -92,7 +99,12 @@ function cellBorders(node: TipTapNode | undefined) {
  * column widths of the model are scaled onto it, so a table the writer
  * resized keeps its proportions in Word.
  */
-export function convertTable(node: TipTapNode, textWidthTwips = 0): Table {
+export function convertTable(
+  node: TipTapNode,
+  textWidthTwips = 0,
+  notes?: DocxNoteContext,
+  comments?: DocxCommentContext,
+): Table {
   const rows = node.content ?? [];
   const grid = buildTableGrid(rows);
   // A table with absolute column widths in millimetres is exactly that wide;
@@ -128,7 +140,7 @@ export function convertTable(node: TipTapNode, textWidthTwips = 0): Table {
         p.type === 'pageBreak'
           ? pageBreakParagraph()
           : new Paragraph({
-              children: buildTextRuns(p.content),
+              children: buildTextRuns(p.content, notes, comments),
               alignment: docxAlignment(p),
               spacing: { after: 60, ...docxLineSpacingAttr(p) },
             }),
