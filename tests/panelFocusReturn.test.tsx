@@ -12,6 +12,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Editor } from '@tiptap/react';
+import { CompareDocsModal } from '../src/components/CompareDocsModal';
 import { MergeBar } from '../src/components/MergeBar';
 import { ProofingPanel } from '../src/components/ProofingPanel';
 import { useDismiss } from '../src/components/TableCellStyleMenu';
@@ -286,5 +287,36 @@ describe('the record navigator of the mail merge', () => {
 
     await dropBar();
     expect(document.activeElement).toBe(elsewhere);
+  });
+});
+
+describe('CompareDocsModal Escape handling (#58)', () => {
+  it('closes on Escape both before and after selecting a comparison file', async () => {
+    const onClose = vi.fn();
+    await mount(
+      React.createElement(
+        I18nProvider,
+        null,
+        React.createElement(CompareDocsModal, {
+          currentDoc: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'One' }] }] },
+          onClose,
+        }),
+      ),
+    );
+
+    // Escape before selecting a file
+    await press('Escape');
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    // Select a markdown file via the file input and press Escape again
+    const input = document.querySelector<HTMLInputElement>('#compare-file-input');
+    expect(input).not.toBeNull();
+    const file = new File(['# One\n\nTwo\n'], 'compare.md', { type: 'text/markdown' });
+    await act(async () => {
+      Object.defineProperty(input!, 'files', { value: [file], configurable: true });
+      input!.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await press('Escape');
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });

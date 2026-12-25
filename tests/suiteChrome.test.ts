@@ -110,6 +110,41 @@ describe('SuiteFindBar (@open-suite/ui chrome)', () => {
     expect(activeHtml).not.toMatch(/<button[^>]*disabled=""[^>]*aria-label="Next match"/);
   });
 
+  it('renders exactly one localized Replace, All, and Close button without dead duplicates (#57)', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(SuiteFindBar, {
+        query: 'text',
+        onQueryChange: vi.fn(),
+        matchCase: false,
+        onMatchCaseChange: vi.fn(),
+        replacement: 'next',
+        onReplacementChange: vi.fn(),
+        matchCount: 2,
+        activeMatch: 0,
+        onNext: vi.fn(),
+        onPrev: vi.fn(),
+        onReplace: vi.fn(),
+        onReplaceAll: vi.fn(),
+        onClose: vi.fn(),
+        replaceLabel: 'Ersetzen',
+        replaceCurrentAriaLabel: 'Aktuellen Treffer ersetzen',
+        replaceAllLabel: 'Alle',
+        replaceAllAriaLabel: 'Alle Treffer ersetzen',
+        closeTitle: 'Schließen (Esc)',
+        closeAriaLabel: 'Suchen und Ersetzen schließen',
+      }),
+    );
+
+    expect(html.match(/aria-label="Aktuellen Treffer ersetzen"/g)).toHaveLength(1);
+    expect(html.match(/aria-label="Alle Treffer ersetzen"/g)).toHaveLength(1);
+    expect(html.match(/aria-label="Suchen und Ersetzen schließen"/g)).toHaveLength(1);
+    expect(html).not.toContain('aria-label="Replace current match"');
+    expect(html).not.toContain('aria-label="Replace all matches"');
+    expect(html).not.toContain('aria-label="Close find and replace"');
+    expect(html).toContain('>Ersetzen</button>');
+    expect(html).toContain('>Alle</button>');
+  });
+
   it('supports find-only mode when showReplace is false', () => {
     const html = renderToStaticMarkup(
       React.createElement(SuiteFindBar, {
