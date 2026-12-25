@@ -281,6 +281,18 @@ describe('QA Batch #44-#53 regressions', () => {
     expect(touchCss).toMatch(/\.ow-band-half\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/);
     expect(touchCss).toMatch(/\.ow-status-link\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/);
   });
+
+  it('#53 mobile layout: keeps .ow-band-row-bar in vertical flow and avoids statusbar-sized scroll-padding-bottom', () => {
+    const editorCss = fs.readFileSync(path.resolve('src/styles/editor.css'), 'utf8');
+    const responsiveCss = fs.readFileSync(path.resolve('src/styles/responsive.css'), 'utf8');
+    const phoneCss = fs.readFileSync(path.resolve('src/styles/phone.css'), 'utf8');
+
+    expect(editorCss).not.toMatch(/scroll-padding-bottom:\s*calc\(var\(--ow-statusbar-h/);
+    expect(phoneCss).not.toMatch(/scroll-padding-bottom:\s*calc\(var\(--ow-statusbar-h/);
+    expect(responsiveCss).toMatch(/\.ow-band-row-bar\s*\{[^}]*top:\s*auto;/);
+    expect(responsiveCss).toMatch(/\.ow-canvas-scroll\.has-open-band\s*>\s*\.ow-find-bar\s*\{[^}]*width:\s*100%;/);
+    expect(phoneCss).toMatch(/\.ow-band-row-bar\s*\{[^}]*top:\s*auto;/);
+  });
 });
 
 describe('QA Batch #47 & #52 Ribbon TableTab formula menu and focus', () => {

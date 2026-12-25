@@ -8,8 +8,15 @@
   overflow-x: auto;
   overflow-y: auto;
   padding: var(--ow-canvas-pad-top) var(--ow-canvas-pad-x) 72px;
-  scroll-padding-bottom: calc(var(--ow-statusbar-h, 30px) + 72px);
+  /* The status bar sits below .ow-workbench as a flex sibling, never over the
+     canvas; keep scroll-padding-bottom modest so focus does not yank bands or
+     bars up behind the sticky band row on short viewports. */
+  scroll-padding-bottom: 24px;
   background: var(--ow-canvas);
+}
+
+.ow-canvas-scroll.has-open-band {
+  scroll-padding-top: 64px;
 }
 
 .ow-sheet-stage {
