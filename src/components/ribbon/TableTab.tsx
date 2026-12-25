@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Editor } from '@tiptap/react';
 import { ArrowDownAZ, ArrowUpAZ, Combine, Columns3, Rows3, Sigma, Split, TableProperties, Trash2 } from 'lucide-react';
-import { anchorCellColumn, applyFormula, sortTable } from '../../core/tableCalc';
+import { anchorCellColumn, applyFormula, canApplyFormula, sortTable } from '../../core/tableCalc';
 import { useI18n } from '../../i18n/context';
 import {
   TableAutoFormatMenu,
@@ -18,8 +18,9 @@ export interface RibbonTableTabProps {
 }
 
 export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled, textWidthMm }) => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const canMerge = hasCellSelection(editor);
+  const canFormula = canApplyFormula(editor);
   const canSplit = editor.can().splitCell();
   const headerActive = caretTableHasHeaderRow(editor);
 
@@ -151,7 +152,7 @@ export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled
             type="button"
             className="ow-tool-btn"
             disabled={disabled}
-            onClick={() => sortTable(editor, anchorCellColumn(editor), 'asc')}
+            onClick={() => sortTable(editor, anchorCellColumn(editor), 'asc', locale)}
             title={t('tableBar.sortAsc')}
             aria-label={t('tableBar.sortAsc')}
           >
@@ -161,7 +162,7 @@ export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled
             type="button"
             className="ow-tool-btn"
             disabled={disabled}
-            onClick={() => sortTable(editor, anchorCellColumn(editor), 'desc')}
+            onClick={() => sortTable(editor, anchorCellColumn(editor), 'desc', locale)}
             title={t('tableBar.sortDesc')}
             aria-label={t('tableBar.sortDesc')}
           >
@@ -193,7 +194,8 @@ export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled
                   type="button"
                   role="menuitem"
                   className="ow-tool-dropdown-item"
-                  onClick={() => applyFormula(editor, fn)}
+                  disabled={!canFormula}
+                  onClick={() => applyFormula(editor, fn, locale)}
                 >
                   {t(key)}
                 </button>

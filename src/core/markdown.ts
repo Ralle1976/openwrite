@@ -5,13 +5,9 @@ import { extractPlainText, isTrackedDeletion } from './metrics';
 import { docHasBibliographyNode, formatBibliographyEntry, formatInlineCitationText } from './sources';
 import { extractTocHeadings } from './toc';
 import { serializeSignatureMarkdown } from './signatureRoundTrip';
+import { escapeMarkdownText, frontMatterOf, readFrontMatter } from './markdownEscape';
 
 export { normalizeTaskListsForTipTap } from './taskLists';
-
-/** Escape the characters that would otherwise break out of a Markdown link label. */
-function escapeMarkdownLabel(value: string): string {
-  return value.replace(/([\\[\]])/g, '\\$1');
-}
 
 /** Wrap a URL so parentheses and spaces cannot terminate the Markdown link target early. */
 function formatMarkdownUrl(url: string): string {
@@ -40,7 +36,7 @@ function applyInlineMarks(text: string, marks?: TipTapMark[]): string {
         break;
       case 'link': {
         const href = sanitizeHtmlUrl(String(mark.attrs?.href ?? ''));
-        if (href) result = `[${escapeMarkdownLabel(result)}](${formatMarkdownUrl(href)})`;
+        if (href) result = `[${result}](${formatMarkdownUrl(href)})`;
         break;
       }
       default:
@@ -50,24 +46,43 @@ function applyInlineMarks(text: string, marks?: TipTapMark[]): string {
   return result;
 }
 
-function serializeInline(nodes?: TipTapNode[]): string {
+/** How the inline nodes of one block are written. */
+interface InlineOptions {
+  /** Whether the first node opens a line. */
+  lineStart?: boolean;
+  /** What a hard break is written as; a table cell cannot carry a newline. */
+  hardBreak?: string;
+}
+
+function serializeInline(nodes?: TipTapNode[], options: InlineOptions = {}): string {
   if (!nodes) return '';
+  const breakText = options.hardBreak ?? '  \n';
+  let lineStart = options.lineStart ?? true;
+
   return nodes
     .map((node) => {
       if (node.type === 'text') {
         // A tracked deletion is not part of the document the file describes:
         // Markdown has no place to carry the change itself.
         if (isTrackedDeletion(node)) return '';
-        return applyInlineMarks(node.text ?? '', node.marks);
+        const raw = node.text ?? '';
+        // A code span carries its text literally; every other text is escaped.
+        const text = node.marks?.some((mark) => mark.type === 'code')
+          ? raw
+          : escapeMarkdownText(raw, lineStart);
+        lineStart = raw.endsWith('\n');
+        return applyInlineMarks(text, node.marks);
       }
       if (node.type === 'citation') {
         const key = String(node.attrs?.citationKey ?? node.attrs?.label ?? 'ref');
         return formatInlineCitationText(key);
       }
       if (node.type === 'hardBreak') {
-        return '  \n';
+        if (isTrackedDeletion(node)) return '';
+        lineStart = true;
+        return breakText;
       }
-      return serializeInline(node.content);
+      return serializeInline(node.content, options);
     })
     .join('');
 }
@@ -111,7 +126,7 @@ function serializeTable(node: TipTapNode): string {
   const matrix = rows.map((row) =>
     (row.content ?? []).map((cell) =>
       (cell.content ?? [])
-        .map((p) => serializeInline(p.content))
+        .map((p) => serializeInline(p.content, { lineStart: false, hardBreak: '<br>' }))
         .join(' ')
         .replace(/\|/g, '\\|')
         .trim(),
@@ -132,11 +147,17 @@ function serializeTable(node: TipTapNode): string {
   return [header, separator, ...body].join('\n');
 }
 
-/** Serialize a TipTap JSON document into clean CommonMark/GFM Markdown. */
+/**
+ * Serialize a TipTap JSON document into clean CommonMark/GFM Markdown.
+ *
+ * The title rides in the front matter the importer reads back, so a round
+ * trip keeps the name of the document.
+ */
 export function jsonToMarkdown(
   doc: TipTapNode,
   comments?: DocumentComment[],
   sources: readonly DocumentSource[] = [],
+  title?: string,
 ): string {
   const blocks = doc.content ?? [];
   const out: string[] = [];
@@ -145,7 +166,9 @@ export function jsonToMarkdown(
     switch (node.type) {
       case 'heading': {
         const level = Math.min(6, Math.max(1, Number(node.attrs?.level ?? 1)));
-        out.push(`${'#'.repeat(level)} ${serializeInline(node.content)}`);
+        // The heading marker already opens the line, so the text behind it
+        // cannot start a block of its own.
+        out.push(`${'#'.repeat(level)} ${serializeInline(node.content, { lineStart: false })}`);
         break;
       }
       case 'paragraph': {
@@ -198,7 +221,7 @@ export function jsonToMarkdown(
         const maxLevel = Math.min(3, Math.max(1, Number(node.attrs?.maxLevel ?? 3) || 3));
         const entries = extractTocHeadings(doc, maxLevel);
         const lines = entries.map(
-          (entry) => `${'  '.repeat(entry.level - 1)}- [${escapeMarkdownLabel(entry.text)}](#${entry.slug})`,
+          (entry) => `${'  '.repeat(entry.level - 1)}- [${escapeMarkdownText(entry.text, false)}](#${entry.slug})`,
         );
         out.push([`## ${headingTitle}`, ...lines].join('\n'));
         break;
@@ -215,7 +238,7 @@ export function jsonToMarkdown(
       }
       case 'image': {
         const src = sanitizeHtmlUrl(String(node.attrs?.src ?? ''), true);
-        const alt = escapeMarkdownLabel(String(node.attrs?.alt ?? ''));
+        const alt = escapeMarkdownText(String(node.attrs?.alt ?? ''), false);
         const caption = String(node.attrs?.caption ?? '').trim();
         if (src) {
           const target = formatMarkdownUrl(src);
@@ -253,18 +276,9 @@ export function jsonToMarkdown(
     }
   }
 
-  return out.join('\n\n').trim() + '\n';
-}
-
-function stripYamlFrontmatter(markdown: string): { body: string; frontmatterTitle?: string } {
-  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!match) return { body: markdown };
-  const fm = match[1];
-  const titleMatch = fm.match(/^title:\s*["']?(.+?)["']?\s*$/m);
-  return {
-    body: markdown.slice(match[0].length),
-    frontmatterTitle: titleMatch ? titleMatch[1].trim() : undefined,
-  };
+  const body = out.join('\n\n').trim() + '\n';
+  const frontMatter = frontMatterOf(title);
+  return frontMatter ? `${frontMatter}\n\n${body}` : body;
 }
 
 /**
@@ -273,7 +287,7 @@ function stripYamlFrontmatter(markdown: string): { body: string; frontmatterTitl
  * smuggle scripts, event handlers, or unsafe URLs into the editor.
  */
 export function markdownToHtml(markdown: string): string {
-  const { body } = stripYamlFrontmatter(markdown);
+  const { body } = readFrontMatter(markdown);
   const parsed = marked.parse(body, { gfm: true, breaks: false });
   const rawHtml = typeof parsed === 'string' ? parsed : '';
   return sanitizeImportedHtml(rawHtml);
@@ -284,7 +298,7 @@ export function importMarkdownDocument(
   markdown: string,
   filename?: string,
 ): { html: string; title: string } {
-  const { body, frontmatterTitle } = stripYamlFrontmatter(markdown);
+  const { body, frontmatterTitle } = readFrontMatter(markdown);
   const html = markdownToHtml(body);
   const fileTitle = filename ? filename.replace(/\.(md|markdown|txt)$/i, '').trim() : '';
   const h1Match = body.match(/^#\s+(.+)$/m);

@@ -40,11 +40,19 @@ function cleanNodeList(nodes: TipTapNode[] | undefined): TipTapNode[] {
       continue;
     }
 
+    // A break whose deletion is tracked goes with the change: accepting it
+    // joins the lines, so the clean document carries no break.
+    const change = readChangeMark(node.marks);
+    if (change?.kind === 'deletion') continue;
+    const nextMarks =
+      change?.kind === 'insertion' ? node.marks?.filter((mark) => mark.type !== 'insertion') : node.marks;
+
     const nextAttrs = stripMarkAttrs(node.attrs);
     const nextContent = node.content ? cleanNodeList(node.content) : undefined;
     out.push({
       ...node,
       ...(nextAttrs ? { attrs: nextAttrs } : node.attrs ? { attrs: undefined } : {}),
+      ...(nextMarks ? { marks: nextMarks } : node.marks ? { marks: undefined } : {}),
       ...(nextContent !== undefined ? { content: nextContent } : {}),
     });
   }

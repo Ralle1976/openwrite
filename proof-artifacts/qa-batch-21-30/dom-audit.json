@@ -1,0 +1,57 @@
+{
+  "desktop": {
+    "layout": "auto",
+    "wrapperClient": 641,
+    "wrapperScroll": 701,
+    "scrolls": true,
+    "scrollWorks": true,
+    "columns": [
+      96,
+      220,
+      96,
+      96,
+      96,
+      96
+    ],
+    "overlaps": 0,
+    "clipped": [],
+    "covered": [],
+    "rowHeights": [
+      89,
+      66,
+      66
+    ]
+  },
+  "phone": {
+    "layout": "auto",
+    "wrapperClient": 343,
+    "wrapperScroll": 701,
+    "scrolls": true,
+    "scrollWorks": true,
+    "columns": [
+      96,
+      220,
+      96,
+      96,
+      96,
+      96
+    ],
+    "overlaps": 0,
+    "clipped": [],
+    "covered": [
+      {
+        "cell": "West",
+        "by": "floating table bar"
+      },
+      {
+        "cell": "Short",
+        "by": "floating table bar"
+      }
+    ],
+    "rowHeights": [
+      89,
+      66,
+      66
+    ]
+  }
+}

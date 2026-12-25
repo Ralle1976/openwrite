@@ -142,9 +142,11 @@ export function buildTextRuns(
       const style = readTextStyle(marks);
       const runOptions: IRunOptions = {
         text: node.text ?? '',
-        bold: hasMark(marks, 'bold'),
-        italics: hasMark(marks, 'italic'),
-        strike: hasMark(marks, 'strike'),
+        // A style decides the weight and the slant of a run that carries
+        // neither: writing `false` would override the style of the paragraph.
+        bold: hasMark(marks, 'bold') || undefined,
+        italics: hasMark(marks, 'italic') || undefined,
+        strike: hasMark(marks, 'strike') || undefined,
         subScript: hasMark(marks, 'subscript') || undefined,
         superScript: hasMark(marks, 'superscript') || undefined,
         underline:
@@ -205,7 +207,27 @@ export function buildTextRuns(
       }
       runs.push(...core);
     } else if (node.type === 'hardBreak') {
-      runs.push(new TextRun({ break: 1 }));
+      // A break carries a change the way a text does, so Word shows the
+      // deletion of a break as the tracked change it is.
+      const change = readChangeMark(node.marks);
+      const breakOptions: IRunOptions = { break: 1 };
+      runs.push(
+        change?.kind === 'insertion'
+          ? new InsertedTextRun({
+              ...breakOptions,
+              id: changeIdToNumber(change.changeId),
+              author: change.author,
+              date: change.date,
+            })
+          : change?.kind === 'deletion'
+            ? new DeletedTextRun({
+                ...breakOptions,
+                id: changeIdToNumber(change.changeId),
+                author: change.author,
+                date: change.date,
+              })
+            : new TextRun(breakOptions),
+      );
     } else if (node.type === 'citation') {
       const key = String(node.attrs?.citationKey ?? node.attrs?.label ?? 'ref');
       runs.push(

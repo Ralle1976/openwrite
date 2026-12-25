@@ -76,13 +76,34 @@ export function asTableNode(node: ProseMirrorNode): TipTapNode {
 
 /** A table whose columns the writer has resized. */
 function hasResizedColumn(node: ProseMirrorNode): boolean {
-  const row = node.firstChild;
-  if (!row) return false;
-  for (let index = 0; index < row.childCount; index += 1) {
-    const colwidth = row.child(index).attrs.colwidth;
-    if (Array.isArray(colwidth) && colwidth.some((value) => Number(value) > 0)) return true;
+  let resized = false;
+  node.descendants((child) => {
+    if (resized) return false;
+    if (child.type.name !== 'tableCell' && child.type.name !== 'tableHeader') return true;
+    const colwidth = child.attrs.colwidth;
+    if (Array.isArray(colwidth) && colwidth.some((value) => Number(value) > 0)) resized = true;
+    return false;
+  });
+  return resized;
+}
+
+/** The attribute that tells the sheet which tables carry widths of their own. */
+export const RESIZED_TABLE_ATTR = 'data-ow-resized';
+
+/**
+ * Mark the tables that carry widths.
+ *
+ * The sheet lays a table without widths out by its content and keeps the fixed
+ * layout for a table the writer resized — the attribute is the only way the
+ * stylesheet can tell the two apart.
+ */
+function syncResizedFlag(view: EditorView): void {
+  for (const { node, pos } of tablesOf(view.state.doc)) {
+    const table = tableElement(view, pos);
+    if (!table) continue;
+    if (hasResizedColumn(node)) table.setAttribute(RESIZED_TABLE_ATTR, 'true');
+    else table.removeAttribute(RESIZED_TABLE_ATTR);
   }
-  return false;
 }
 
 /**
@@ -212,19 +233,20 @@ export const TableColumnShares = Extension.create({
         key: new PluginKey('tableColumnShares'),
         view: (view) => {
           let pending = false;
-          return {
-            update: () => {
-              if (pending) return;
-              pending = true;
-              // The widths of the table are only known once the editor has
-              // drawn it.
-              setTimeout(() => {
-                pending = false;
-                if (view.isDestroyed) return;
-                syncColumnShares(view);
-              }, 0);
-            },
+          const sync = () => {
+            if (pending) return;
+            pending = true;
+            // The widths of the table are only known once the editor has
+            // drawn it.
+            setTimeout(() => {
+              pending = false;
+              if (view.isDestroyed) return;
+              syncColumnShares(view);
+              syncResizedFlag(view);
+            }, 0);
           };
+          sync();
+          return { update: sync };
         },
       }),
       new Plugin({

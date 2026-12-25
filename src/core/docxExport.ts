@@ -25,6 +25,26 @@ export interface DocxExportOptions {
   sources?: DocumentSource[];
 }
 
+/**
+ * The heading styles of the file, as the editor shows them: the text colour of
+ * the sheet and bold, one size per level. Without them the library writes its
+ * own blue, unbold defaults and the file looks nothing like the screen.
+ */
+const HEADING_SIZES = [46, 33, 27, 24, 23, 22];
+
+const headingStyles = HEADING_SIZES.map((size, index) => ({
+  id: `Heading${index + 1}`,
+  name: `Heading ${index + 1}`,
+  basedOn: 'Normal',
+  next: 'Normal',
+  quickFormat: true,
+  run: { size, bold: true, color: '1C1917' },
+  paragraph: {
+    spacing: { before: index === 0 ? 240 : 200, after: 120 },
+    outlineLevel: index,
+  },
+}));
+
 /** Export a TipTap JSON document to OOXML (.docx) bytes. */
 export async function exportDocxBytes(
   title: string,
@@ -116,6 +136,7 @@ export async function exportDocxBytes(
     creator: namedAuthor === null ? 'OpenWrite' : namedAuthor,
     styles: {
       paragraphStyles: [
+        ...headingStyles,
         {
           id: 'Title',
           name: 'Title',
