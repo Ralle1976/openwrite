@@ -85,6 +85,11 @@
   background: var(--ow-paper);
 }
 
+.ow-title-input::placeholder {
+  color: var(--ow-text-muted);
+  opacity: 1;
+}
+
 /* View switcher and language toggle stay on the title row. */
 .ow-topbar-primary {
   display: flex;

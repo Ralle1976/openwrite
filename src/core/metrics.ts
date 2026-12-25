@@ -52,7 +52,6 @@ export function extractPlainText(
     'codeBlock',
     'listItem',
     'taskItem',
-    'tableRow',
   ]);
 
   const parts = node.content.map((child) => extractPlainText(child, options));

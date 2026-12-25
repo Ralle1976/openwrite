@@ -141,11 +141,13 @@
 
 .ow-prose.ProseMirror th,
 .ow-prose.ProseMirror td {
+  position: relative;
   border: 1px solid var(--ow-border-strong);
   padding: 7px 10px;
   vertical-align: top;
   text-align: left;
   font-size: 14px;
+  scroll-margin-bottom: 84px;
 }
 
 .ow-prose.ProseMirror th {

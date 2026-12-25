@@ -26,6 +26,7 @@ import type {
   UnreadableDocument,
 } from '../types/document';
 import { useDocumentEditor } from './useDocumentEditor';
+import { applySessionDocument } from '../core/sessionHydration';
 import { useSessionHydration } from './useSessionHydration';
 import { initialDocumentContent, useSessionStores } from './useSessionStores';
 import { useTrackChangesSession } from './useTrackChangesSession';
@@ -261,7 +262,7 @@ export function useDocumentSession(workbenchState: WorkbenchState): DocumentSess
     setKeepingState(false);
     void discardStoredSession(true);
     if (editor && !editor.isDestroyed) {
-      editor.commands.setContent(DEFAULT_DOCUMENT_CONTENT);
+      applySessionDocument(editor, DEFAULT_DOCUMENT_CONTENT);
       setDocSnapshot(editor.getJSON() as TipTapNode);
     }
     setTitle(DEFAULT_DOCUMENT_TITLE);

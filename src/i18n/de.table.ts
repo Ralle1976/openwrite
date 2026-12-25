@@ -39,6 +39,7 @@ export const deTable = {
   'tableBar.colourYellow': 'Gelb',
   'tableBar.colourBlue': 'Blau',
   'tableBar.colourViolet': 'Violett',
+  'tableBar.colourRed': 'Rot',
   'tableBar.padding': 'Zell-Innenabstand',
   'tableBar.widthTitle': 'Spaltenbreite',
   'tableBar.columnWidth': 'Spaltenbreite',

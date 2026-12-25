@@ -44,12 +44,12 @@
 
 .ow-table-menu-grid {
   display: grid;
-  grid-template-columns: repeat(6, 24px);
+  grid-template-columns: repeat(7, 24px);
   gap: 4px;
 }
 
 .ow-table-menu-grid-colors {
-  grid-template-columns: repeat(6, 24px);
+  grid-template-columns: repeat(7, 24px);
 }
 
 .ow-table-swatch {

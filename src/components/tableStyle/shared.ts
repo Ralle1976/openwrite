@@ -16,6 +16,7 @@ export const TABLE_SHADING_COLORS: Array<{ value: string; labelKey: TranslationK
   { value: '#ffd966', labelKey: 'tableBar.colourYellow' },
   { value: '#9dc3e6', labelKey: 'tableBar.colourBlue' },
   { value: '#b4a7d6', labelKey: 'tableBar.colourViolet' },
+  { value: '#f4cccc', labelKey: 'tableBar.colourRed' },
 ];
 
 /** The attributes of the cell the caret is in, empty outside a table. */

@@ -37,6 +37,7 @@ export interface WorkbenchProps {
   /** The author of the change-tracking session, which the `{author}` token of a band shows. */
   author: string;
   zoom: number;
+  onFitScaleChange?: (fitScale: number) => void;
   pageSetup: PageSetup;
   pageDimensions: EffectivePageDimensions;
   sheetPaddingStyle: string;
@@ -132,6 +133,7 @@ export const Workbench: React.FC<WorkbenchProps> = ({
   title,
   author,
   zoom,
+  onFitScaleChange,
   pageSetup,
   pageDimensions,
   sheetPaddingStyle,
@@ -267,6 +269,7 @@ export const Workbench: React.FC<WorkbenchProps> = ({
             showRuler={showRuler}
             onOpenPageSetup={onOpenPageSetup}
             onMarginsChange={onMarginsChange}
+            onFitScaleChange={onFitScaleChange}
           />
         ) : (
           <PagedPreview

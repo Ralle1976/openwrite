@@ -103,7 +103,15 @@ describe('TopBar action row', () => {
     expect(print).toHaveLength(1);
     expect(print[0].matches(`${exportMenu} [role="menuitem"]`)).toBe(true);
     const items = [...doc.querySelectorAll(`${exportMenu} [role="menuitem"]`)].map(text);
-    expect(items).toEqual(['Export .docx', '.pdf', '.odt', '.html', '.md', '.json', 'Print']);
+    expect(items).toEqual([
+      'Word (.docx)',
+      'PDF (.pdf)',
+      'OpenDocument (.odt)',
+      'Standalone HTML (.html)',
+      'Markdown (.md)',
+      'Sidecar JSON (.openwrite.json)',
+      'Print',
+    ]);
   });
 
   it('answers the help and the keyboard shortcuts with one button', () => {
