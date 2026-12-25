@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useI18n } from '../i18n/context';
 import {
+  compareErrorKey,
   extractParagraphs,
   parseDocToParagraphs,
   computeDiff,
@@ -32,38 +33,51 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
   const [progress, setProgress] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'side-by-side' | 'unified'>('side-by-side');
+  const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Extract paragraphs from current document on mount
   useEffect(() => {
     setCurrentParas(extractParagraphs(currentDoc));
   }, [currentDoc]);
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSecondFile(file);
-      setError(null);
-      loadSecondDocument(file);
+  const openFilePicker = () => {
+    if (!loading && fileInputRef.current) {
+      fileInputRef.current.value = '';
+      fileInputRef.current.click();
     }
   };
 
   const loadSecondDocument = async (file: File) => {
+    setSecondFile(file);
+    setSecondParas([]);
+    setDiff([]);
+    setError(null);
     setLoading(true);
     setProgress(t('compare.loading'));
     try {
-      const paras = await parseDocToParagraphs(file, (stage) => setProgress(stage));
+      const paras = await parseDocToParagraphs(file, setProgress);
       setSecondParas(paras);
       setProgress(t('compare.computingDiff'));
-      const diffResult = computeDiff(currentParas, paras);
-      setDiff(diffResult);
+      setDiff(computeDiff(currentParas, paras));
       setProgress('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load document');
+      setError(t(compareErrorKey(err)));
     } finally {
       setLoading(false);
     }
   };
+
+  const onDrag = (e: React.DragEvent) => {
+    e.preventDefault();
+    if (!loading) setDragOver(e.type !== 'dragleave');
+  };
+
+  const renderPlaceholderRow = (idx: number) => (
+    <div key={idx} className="ow-diff-row placeholder">
+      <div className="ow-diff-gutter"><span className="ow-diff-badge skip">…</span></div>
+      <div className="ow-diff-content">{t('compare.noChange')}</div>
+    </div>
+  );
 
   const handleInsertAsTracked = () => {
     if (onInsertAsTrackedChanges) {
@@ -101,27 +115,43 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
       size="large"
     >
       <div className="ow-compare-modal">
+        <input
+          ref={fileInputRef}
+          id="compare-file-input"
+          type="file"
+          hidden
+          accept=".docx,.odt,.md,.markdown,.txt,.html,.htm,.openwrite.json,.json,.owrite"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (file) void loadSecondDocument(file);
+          }}
+          disabled={loading}
+          aria-label={t('compare.selectFileAria')}
+        />
         {!secondFile ? (
-          <div className="ow-compare-dropzone">
-            <input
-              ref={fileInputRef}
-              id="compare-file-input"
-              type="file"
-              accept=".docx,.odt,.md,.markdown,.openwrite.json,.json"
-              onChange={handleFileSelect}
-              className="ow-compare-file-input"
-              disabled={loading}
-              aria-label={t('compare.selectFileAria')}
-            />
-            <label
-              htmlFor="compare-file-input"
-              className="ow-compare-dropzone-label"
-            >
-              <div className="ow-compare-icon">📄</div>
-              <p>{t('compare.dropOrClick')}</p>
-              <p className="ow-compare-formats">{t('compare.supportedFormats')}</p>
-            </label>
-          </div>
+          <button
+            type="button"
+            className={`ow-compare-dropzone${dragOver ? ' is-dragover' : ''}`}
+            onClick={openFilePicker}
+            onDragEnter={onDrag}
+            onDragOver={onDrag}
+            onDragLeave={onDrag}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragOver(false);
+              const file = e.dataTransfer?.files?.[0];
+              if (!loading && file) void loadSecondDocument(file);
+            }}
+            disabled={loading}
+            aria-label={t('compare.selectFileAria')}
+          >
+            <span className="ow-compare-dropzone-label">
+              <span className="ow-compare-icon" aria-hidden="true">📄</span>
+              <span>{t('compare.dropOrClick')}</span>
+              <span className="ow-compare-formats">{t('compare.supportedFormats')}</span>
+            </span>
+          </button>
         ) : (
           <>
             <div className="ow-compare-header">
@@ -136,7 +166,7 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
               <button
                 type="button"
                 className="ow-btn"
-                onClick={() => fileInputRef.current?.click()}
+                onClick={openFilePicker}
                 disabled={loading}
               >
                 {t('compare.changeFile')}
@@ -189,33 +219,21 @@ export const CompareDocsModal: React.FC<CompareDocsModalProps> = ({
                     <div className="ow-compare-pane">
                       <div className="ow-compare-pane-header">{t('compare.original')}</div>
                       <div className="ow-compare-pane-content">
-                        {diff.map((op, idx) => {
-                          if (op.type === 'equal' || op.type === 'delete') {
-                            return renderDiffRow(op, idx);
-                          }
-                          return (
-                            <div key={idx} className="ow-diff-row placeholder">
-                              <div className="ow-diff-gutter"><span className="ow-diff-badge skip">…</span></div>
-                              <div className="ow-diff-content">{t('compare.noChange')}</div>
-                            </div>
-                          );
-                        })}
+                        {diff.map((op, idx) =>
+                          op.type === 'equal' || op.type === 'delete'
+                            ? renderDiffRow(op, idx)
+                            : renderPlaceholderRow(idx),
+                        )}
                       </div>
                     </div>
                     <div className="ow-compare-pane">
                       <div className="ow-compare-pane-header">{t('compare.modified')}</div>
                       <div className="ow-compare-pane-content">
-                        {diff.map((op, idx) => {
-                          if (op.type === 'equal' || op.type === 'insert') {
-                            return renderDiffRow(op, idx);
-                          }
-                          return (
-                            <div key={idx} className="ow-diff-row placeholder">
-                              <div className="ow-diff-gutter"><span className="ow-diff-badge skip">…</span></div>
-                              <div className="ow-diff-content">{t('compare.noChange')}</div>
-                            </div>
-                          );
-                        })}
+                        {diff.map((op, idx) =>
+                          op.type === 'equal' || op.type === 'insert'
+                            ? renderDiffRow(op, idx)
+                            : renderPlaceholderRow(idx),
+                        )}
                       </div>
                     </div>
                   </div>

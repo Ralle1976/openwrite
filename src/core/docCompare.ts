@@ -5,8 +5,11 @@
 
 import type { TipTapNode } from '../types/document';
 import { marked } from 'marked';
+import { importHtmlDocument, sanitizeImportedHtml } from './htmlCodec';
 import { escapeHtml } from './htmlText';
+import { isImportableSidecarDoc } from './importGuards';
 import { readFrontMatter } from './markdownEscape';
+import { MAX_IMPORT_BYTES, decodeTextPayload } from './textPayload';
 
 export interface DocParagraph {
   index: number;
@@ -25,42 +28,65 @@ export interface DiffOp {
 /** The blocks a comparison shows. */
 const BLOCK_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, blockquote';
 
+export type CompareErrorKey =
+  | 'status.importFileTooLarge'
+  | 'status.importInvalidJson'
+  | 'status.importUnsupportedFile'
+  | 'status.importFailed';
+
+/** Map a `parseDocToParagraphs` error to its i18n status key. */
+export function compareErrorKey(err: unknown): CompareErrorKey {
+  const msg = err instanceof Error ? err.message : '';
+  if (msg === 'File too large') return 'status.importFileTooLarge';
+  if (msg === 'Invalid OpenWrite JSON') return 'status.importInvalidJson';
+  if (msg === 'Unsupported file format for comparison' || msg === 'Unsupported file type') {
+    return 'status.importUnsupportedFile';
+  }
+  return 'status.importFailed';
+}
+
+async function readValidatedText(file: File): Promise<string> {
+  const text = decodeTextPayload(new Uint8Array(await file.arrayBuffer()));
+  if (text === null) throw new Error('Unsupported file format for comparison');
+  return text;
+}
+
 /** Parse document to paragraphs for comparison. */
 export async function parseDocToParagraphs(
   file: File,
-  onProgress?: (stage: string) => void
+  onProgress?: (stage: string) => void,
 ): Promise<DocParagraph[]> {
-  const ext = file.name.toLowerCase().split('.').pop() ?? '';
-
+  if (file.size > MAX_IMPORT_BYTES) throw new Error('File too large');
+  const lower = file.name.trim().toLowerCase();
   onProgress?.('loading');
 
-  // The codecs stay behind a dynamic import, so comparing a document never
-  // pulls the heavy importers into the chunk that opened the dialog.
-  if (ext === 'docx') {
-    const [{ importDocxBuffer }, arrayBuffer] = await Promise.all([
-      import('./docxCodec'),
-      file.arrayBuffer(),
-    ]);
-    return fromHtml((await importDocxBuffer(arrayBuffer)).html, onProgress);
+  // The codecs stay behind a dynamic import so comparing never pulls heavy importers into the modal chunk.
+  if (lower.endsWith('.docx')) {
+    const [{ importDocxBuffer }, buf] = await Promise.all([import('./docxCodec'), file.arrayBuffer()]);
+    return fromHtml((await importDocxBuffer(buf)).html, onProgress);
   }
-
-  if (ext === 'odt') {
-    const [{ importOdtBuffer }, arrayBuffer] = await Promise.all([
-      import('./odtCodec'),
-      file.arrayBuffer(),
-    ]);
-    return fromHtml((await importOdtBuffer(arrayBuffer, file.name)).html, onProgress);
+  if (lower.endsWith('.odt')) {
+    const [{ importOdtBuffer }, buf] = await Promise.all([import('./odtCodec'), file.arrayBuffer()]);
+    return fromHtml((await importOdtBuffer(buf, file.name)).html, onProgress);
   }
-
-  if (ext === 'md' || ext === 'markdown') {
-    const { body } = readFrontMatter(await file.text());
-    return fromHtml(await marked.parse(body, { async: true }), onProgress);
+  if (lower.endsWith('.md') || lower.endsWith('.markdown') || lower.endsWith('.txt')) {
+    const { body } = readFrontMatter(await readValidatedText(file));
+    return fromHtml(sanitizeImportedHtml(await marked.parse(body, { async: true })), onProgress);
   }
-
-  if (ext === 'json' || ext === 'openwrite') {
-    const parsed = JSON.parse(await file.text()) as { doc?: TipTapNode };
+  if (lower.endsWith('.html') || lower.endsWith('.htm')) {
+    return fromHtml(importHtmlDocument(await readValidatedText(file), file.name).html, onProgress);
+  }
+  if (lower.endsWith('.json') || lower.endsWith('.owrite') || lower.endsWith('.openwrite')) {
+    const text = await readValidatedText(file);
+    let parsed: { doc?: unknown };
+    try {
+      parsed = JSON.parse(text) as { doc?: unknown };
+    } catch {
+      throw new Error('Invalid OpenWrite JSON');
+    }
+    if (!isImportableSidecarDoc(parsed?.doc)) throw new Error('Invalid OpenWrite JSON');
     onProgress?.('parsing');
-    return extractParagraphs(parsed.doc ?? { type: 'doc' });
+    return extractParagraphs(parsed.doc as TipTapNode);
   }
 
   throw new Error('Unsupported file format for comparison');

@@ -86,6 +86,7 @@ export const ImportMenu: React.FC<ImportMenuProps> = ({
         className="ow-btn ow-import-trigger"
         onClick={() => setOpen((value) => !value)}
         title={t('topbar.importMenuTitle')}
+        aria-label={t('topbar.importMenuTitle')}
         aria-haspopup="menu"
         aria-expanded={open}
       >

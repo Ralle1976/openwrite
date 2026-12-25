@@ -6,6 +6,7 @@ import { docHasBibliographyNode, formatBibliographyEntry, formatInlineCitationTe
 import { extractTocHeadings } from './toc';
 import { serializeSignatureMarkdown } from './signatureRoundTrip';
 import { escapeMarkdownText, frontMatterOf, readFrontMatter } from './markdownEscape';
+import { serializeMarkdownTable } from './markdownTable';
 
 export { normalizeTaskListsForTipTap } from './taskLists';
 
@@ -134,31 +135,11 @@ function serializeList(node: TipTapNode, ordered: boolean, task: boolean, indent
 }
 
 function serializeTable(node: TipTapNode): string {
-  const rows = node.content ?? [];
-  if (rows.length === 0) return '';
-
-  const matrix = rows.map((row) =>
-    (row.content ?? []).map((cell) =>
-      (cell.content ?? [])
-        .map((p) => serializeInline(p.content, { lineStart: false, hardBreak: '<br>' }))
-        .join(' ')
-        .replace(/\|/g, '\\|')
-        .trim(),
-    ),
-  );
-
-  const colCount = Math.max(...matrix.map((r) => r.length), 1);
-  const padRow = (r: string[]) => {
-    const padded = [...r];
-    while (padded.length < colCount) padded.push('');
-    return `| ${padded.join(' | ')} |`;
-  };
-
-  const header = padRow(matrix[0] ?? []);
-  const separator = `| ${Array.from({ length: colCount }, () => '---').join(' | ')} |`;
-  const body = matrix.slice(1).map(padRow);
-
-  return [header, separator, ...body].join('\n');
+  return serializeMarkdownTable(node, {
+    renderInline: (nodes) => serializeInline(nodes, { lineStart: false, hardBreak: '<br>' }),
+    formatUrl: formatMarkdownUrl,
+    formatCode: formatInlineCode,
+  });
 }
 
 /**

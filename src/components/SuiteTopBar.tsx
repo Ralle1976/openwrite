@@ -103,6 +103,8 @@ export function SuiteTopBar<TMode extends string = string>({
                   type="button"
                   className={`ow-segmented-btn ${isActive ? 'is-active' : ''}`}
                   aria-pressed={isActive}
+                  aria-label={modeOption.label}
+                  title={modeOption.label}
                   onClick={() => onModeChange(modeOption.id)}
                 >
                   {modeOption.icon}

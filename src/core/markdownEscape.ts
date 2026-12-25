@@ -63,25 +63,39 @@ export function frontMatterOf(title: string | undefined): string | null {
 const YAML_KEY_LINE_RE =
   /^(?:[A-Za-z_][A-Za-z0-9_.-]*|"(?:[^"\\]|\\.)+"|'[^']+')\s*:(?:\s.*|$)/;
 
+/** A YAML mapping key whose value begins on subsequent block lines (e.g. `tags:` or `tags: &ref # note`). */
+const YAML_BLOCK_KEY_LINE_RE =
+  /^(?:[A-Za-z_][A-Za-z0-9_.-]*|"(?:[^"\\]|\\.)+"|'[^']+')\s*:(?:\s*(?:[&!][^\s#]+\s*)*(?:#.*)?)$/;
+
+/** A flush-left YAML 1.2 block-sequence item (`- value` or bare `-`), excluding `---` / `--`. */
+const YAML_FLUSH_SEQUENCE_ITEM_RE = /^-(?:[ \t].*)?$/;
+
 /**
  * Whether the lines between two `---` delimiters form a YAML front matter
  * mapping rather than Markdown content after a leading thematic break (`---`).
  *
  * A thematic break followed by a blank line (`---\n\n...`) or by Markdown
  * paragraphs/headings (`---\nIntro paragraph\n---`) is never YAML front matter.
+ * Valid YAML 1.2 front matter permits both indented continuation lines and
+ * zero-indented block-sequence items (`tags:\n- alpha\n- beta`) under a block key.
  */
 function isYamlFrontMatter(block: string): boolean {
   const lines = block.split(/\r?\n/);
   if (lines.length === 0 || /^\s*$/.test(lines[0] ?? '')) return false;
 
   let sawKey = false;
+  let allowFlushSequence = false;
   for (const line of lines) {
     if (/^\s*$/.test(line) || /^\s*#/.test(line)) continue;
     if (YAML_KEY_LINE_RE.test(line)) {
       sawKey = true;
+      allowFlushSequence = YAML_BLOCK_KEY_LINE_RE.test(line);
       continue;
     }
     if (sawKey && /^[ \t]+\S/.test(line)) {
+      continue;
+    }
+    if (allowFlushSequence && YAML_FLUSH_SEQUENCE_ITEM_RE.test(line)) {
       continue;
     }
     return false;

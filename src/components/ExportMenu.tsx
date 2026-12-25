@@ -129,6 +129,7 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({
         className="ow-btn ow-btn-primary ow-export-trigger"
         onClick={() => setOpen((value) => !value)}
         title={t('topbar.exportMenuTitle')}
+        aria-label={t('topbar.exportMenuTitle')}
         aria-haspopup="menu"
         aria-expanded={open}
       >
