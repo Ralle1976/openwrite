@@ -16,3 +16,4 @@ Echte lokale Pfade (absolut, `/home/…`, `C:\…`, `NVME2M_…`), interne Hostn
 | Datei | Inhalt |
 |---|---|
 | `qa-dark-mode.md` | Dark-Mode / `prefers-color-scheme: dark` Token- und Kontrast-Nachweis (Batch #3) |
+| `qa-export-tables.md` | Export-Round-Trip und Tabellenrechnung (Batch #21–#30) |

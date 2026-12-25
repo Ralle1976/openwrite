@@ -139,6 +139,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A table nobody resized sizes its columns by their content; a table that
+   carries widths keeps the fixed layout the resize handles work on. */
+.ow-prose.ProseMirror table:not([data-ow-resized]) {
+  table-layout: auto;
+}
+
 .ow-prose.ProseMirror th,
 .ow-prose.ProseMirror td {
   position: relative;
@@ -148,6 +154,9 @@
   text-align: left;
   font-size: 14px;
   scroll-margin-bottom: 84px;
+  /* A column narrower than this breaks its words in the middle; the table
+     grows past the sheet instead and the wrapper scrolls. */
+  min-width: 96px;
 }
 
 .ow-prose.ProseMirror th {

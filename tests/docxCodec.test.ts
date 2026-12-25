@@ -170,9 +170,10 @@ describe('DOCX export and import round-trip (AT-2, AT-3)', () => {
     const { html } = await importDocxBuffer(arrayBuffer);
 
     // The typography of the heading styles rides along now: Word shows the
-    // heading in the size and the colour its style carries.
-    expect(html).toContain('<h1><span style="font-size: 16pt; color: #2e74b5">DOCX Hardening</span></h1>');
-    expect(html).toContain('<h2><span style="font-size: 13pt; color: #2e74b5">Lists &amp; Tables</span></h2>');
+    // heading in the size and the colour its style carries — the bold, dark
+    // headings of the editor, not the blue defaults of the library.
+    expect(html).toContain('<h1><span style="font-size: 23pt; color: #1c1917">DOCX Hardening</span></h1>');
+    expect(html).toContain('<h2><span style="font-size: 16.5pt; color: #1c1917">Lists &amp; Tables</span></h2>');
     expect(html).toContain('<strong>Strong</strong>');
     expect(html).toContain('<em>Emphasis</em>');
     expect(html).toContain('<u>Underlined</u>');

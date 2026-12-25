@@ -85,7 +85,7 @@ export async function buildExportFile({
       sources,
     });
   } else {
-    data = jsonToMarkdown(effectiveDoc, effectiveComments, sources);
+    data = jsonToMarkdown(effectiveDoc, effectiveComments, sources, title);
   }
   return {
     blob: new Blob([data], { type: MIME_TYPES[format] }),

@@ -17,7 +17,7 @@ import { TableAutoFormatMenu, TableBorderMenu, TableShadingMenu } from './TableC
 import { TableWidthMenu } from './TableWidthMenu';
 import { isHeaderCells } from '../core/tableHeader';
 import { useI18n } from '../i18n/context';
-import { anchorCellColumn, sortTable, applyFormula } from '../core/tableCalc';
+import { anchorCellColumn, canApplyFormula, sortTable, applyFormula } from '../core/tableCalc';
 
 export interface TableContextBarProps {
   editor: Editor | null;
@@ -25,6 +25,15 @@ export interface TableContextBarProps {
   /** The width of the text of the page in millimetres, when it is known. */
   textWidthMm?: number;
 }
+
+/** The formulas of the menu, with the translation key of their name. */
+const FORMULAS = [
+  ['SUM', 'tableBar.formulaSum'],
+  ['AVERAGE', 'tableBar.formulaAvg'],
+  ['COUNT', 'tableBar.formulaCount'],
+  ['MIN', 'tableBar.formulaMin'],
+  ['MAX', 'tableBar.formulaMax'],
+] as const;
 
 /** True when the selection covers more than one cell, so cells can be merged. */
 export function hasCellSelection(editor: Editor): boolean {
@@ -78,7 +87,7 @@ function useEditorRefresh(editor: Editor | null): void {
  * and of LibreOffice Writer, instead of a row of buttons in the format ribbon.
  */
 export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabled, textWidthMm }) => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const barRef = useRef<HTMLDivElement>(null);
   useEditorRefresh(editor);
 
@@ -114,6 +123,7 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
 
   const canMerge = hasCellSelection(editor);
   const canSplit = editor.can().splitCell();
+  const canFormula = canApplyFormula(editor);
   const headerActive = caretTableHasHeaderRow(editor);
   const run = (action: () => void) => {
     action();
@@ -210,7 +220,7 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
           type="button"
           className="ow-tool-btn"
           disabled={disabled}
-          onClick={() => run(() => sortTable(editor, anchorCellColumn(editor), 'asc'))}
+          onClick={() => run(() => sortTable(editor, anchorCellColumn(editor), 'asc', locale))}
           title={t('tableBar.sortAsc')}
         >
           <ArrowUpAZ size={14} />
@@ -219,7 +229,7 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
           type="button"
           className="ow-tool-btn"
           disabled={disabled}
-          onClick={() => run(() => sortTable(editor, anchorCellColumn(editor), 'desc'))}
+          onClick={() => run(() => sortTable(editor, anchorCellColumn(editor), 'desc', locale))}
           title={t('tableBar.sortDesc')}
         >
           <ArrowDownAZ size={14} />
@@ -236,46 +246,18 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
             <Sigma size={14} />
           </button>
           <div className="ow-tool-dropdown-menu" role="menu">
-            <button
-              type="button"
-              role="menuitem"
-              className="ow-tool-dropdown-item"
-              onClick={() => run(() => applyFormula(editor, 'SUM'))}
-            >
-              {t('tableBar.formulaSum')}
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              className="ow-tool-dropdown-item"
-              onClick={() => run(() => applyFormula(editor, 'AVERAGE'))}
-            >
-              {t('tableBar.formulaAvg')}
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              className="ow-tool-dropdown-item"
-              onClick={() => run(() => applyFormula(editor, 'COUNT'))}
-            >
-              {t('tableBar.formulaCount')}
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              className="ow-tool-dropdown-item"
-              onClick={() => run(() => applyFormula(editor, 'MIN'))}
-            >
-              {t('tableBar.formulaMin')}
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              className="ow-tool-dropdown-item"
-              onClick={() => run(() => applyFormula(editor, 'MAX'))}
-            >
-              {t('tableBar.formulaMax')}
-            </button>
+            {FORMULAS.map(([fn, key]) => (
+              <button
+                key={fn}
+                type="button"
+                role="menuitem"
+                className="ow-tool-dropdown-item"
+                disabled={!canFormula}
+                onClick={() => run(() => applyFormula(editor, fn, locale))}
+              >
+                {t(key)}
+              </button>
+            ))}
           </div>
         </div>
       </div>
