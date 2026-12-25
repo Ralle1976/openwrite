@@ -18,3 +18,5 @@ Echte lokale Pfade (absolut, `/home/…`, `C:\…`, `NVME2M_…`), interne Hostn
 | `qa-dark-mode.md` | Dark-Mode / `prefers-color-scheme: dark` Token- und Kontrast-Nachweis (Batch #3) |
 | `qa-export-tables.md` | Export-Round-Trip und Tabellenrechnung (Batch #21–#30) |
 | `qa-reverify-ea0cd3a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #21–#30 (Merge-Commit `ea0cd3a`, PR #43) |
+| `qa-reverify-034a59a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #44–#53 & Mobile-Overlap-Fix (Merge-Commit `034a59a`, PR #55) |
+| `qa-reverify-abc7854.md` | Re-Verify & Full-Workflow-Audit nach dem Import-Security-/Fidelity-Batch #5–#10 & UI-Batch #56–#58 (Merge-Commit `abc7854`, PR #61) |
