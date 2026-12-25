@@ -6,6 +6,7 @@
 import type { TipTapNode } from '../types/document';
 import { marked } from 'marked';
 import { escapeHtml } from './htmlText';
+import { readFrontMatter } from './markdownEscape';
 
 export interface DocParagraph {
   index: number;
@@ -52,7 +53,8 @@ export async function parseDocToParagraphs(
   }
 
   if (ext === 'md' || ext === 'markdown') {
-    return fromHtml(await marked.parse(await file.text(), { async: true }), onProgress);
+    const { body } = readFrontMatter(await file.text());
+    return fromHtml(await marked.parse(body, { async: true }), onProgress);
   }
 
   if (ext === 'json' || ext === 'openwrite') {

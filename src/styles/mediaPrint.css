@@ -68,6 +68,9 @@
   /* Print shows the finished band: the at-rest halves are plain text again. */
   .ow-band .ow-band-half {
     pointer-events: none;
+    min-width: 0;
+    min-height: 18px;
+    line-height: 18px;
   }
   .ow-band .ow-band-print {
     display: inline-block !important;
@@ -118,10 +121,22 @@
     break-after: auto;
     page-break-after: auto;
   }
+  .tableWrapper {
+    overflow: visible !important;
+  }
   .ow-prose table,
   .ow-page-card table {
     break-inside: auto;
     page-break-inside: auto;
+    max-width: 100%;
+  }
+  .ow-prose th,
+  .ow-prose td,
+  .ow-page-card th,
+  .ow-page-card td {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .ow-prose thead,
   .ow-page-card thead {

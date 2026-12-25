@@ -234,13 +234,19 @@ export function sanitizeHtmlUrl(rawUrl: string, allowDataImage = false): string 
   if (allowDataImage && isSafeDataImage(trimmed)) {
     return trimmed;
   }
+  const compact = compactForSchemeCheck(decodeHtmlEntities(trimmed));
+  // Relative paths without a URI scheme (e.g. img.png, ./assets/pic.png) stay allowed.
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(compact)) {
+    if (trimmed.startsWith('\\') || /[\u0000-\u001f\u007f]/.test(trimmed)) return '';
+    return trimmed;
+  }
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
       return trimmed;
     }
   } catch {
-    // Reject malformed or relative unsafe schemes
+    // Reject malformed URLs
   }
   return '';
 }

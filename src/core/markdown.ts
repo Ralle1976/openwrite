@@ -14,13 +14,27 @@ function formatMarkdownUrl(url: string): string {
   return /[()\s]/.test(url) ? `<${url.replace(/[<>]/g, encodeURIComponent)}>` : url;
 }
 
+/** Wrap inline code with a CommonMark backtick fence longer than any inner run. */
+function formatInlineCode(code: string): string {
+  let maxRun = 0;
+  for (const match of code.matchAll(/`+/g)) {
+    if (match[0].length > maxRun) maxRun = match[0].length;
+  }
+  const fence = '`'.repeat(maxRun + 1);
+  const needsPad =
+    code.startsWith('`') ||
+    code.endsWith('`') ||
+    (code.length > 1 && code.startsWith(' ') && code.endsWith(' ') && /\S/.test(code));
+  return needsPad ? `${fence} ${code} ${fence}` : `${fence}${code}${fence}`;
+}
+
 function applyInlineMarks(text: string, marks?: TipTapMark[]): string {
   if (!marks || marks.length === 0) return text;
   let result = text;
   for (const mark of marks) {
     switch (mark.type) {
       case 'code':
-        result = `\`${result}\``;
+        result = formatInlineCode(result);
         break;
       case 'bold':
         result = `**${result}**`;
