@@ -279,11 +279,11 @@ describe('hostile sizes', () => {
   });
 
   it('finishes a document of lists that never close', () => {
-    // Each unclosed `<ul>` would make the task-list pass search the rest of the document again.
+    // Each unclosed `<ul>` would make a backtracking task-list pass search the rest of the document again.
     const open = '<ul>'.repeat(150_000);
     const item = '<ul><li><input type="checkbox"> item</li></ul>';
     expect(sanitizeImportedHtml(`${open}${item}`)).toBe(
-      `<ul data-type="taskList">${open.slice(0, -4)}<ul><li data-type="taskItem" data-checked="false">item</li></ul>`,
+      `${open}<ul data-type="taskList"><li data-type="taskItem" data-checked="false">item</li></ul>`,
     );
   });
 });

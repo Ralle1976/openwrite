@@ -295,6 +295,12 @@ export function jsonToMarkdown(
   return frontMatter ? `${frontMatter}\n\n${body}` : body;
 }
 
+function renderMarkdownBodyHtml(body: string): string {
+  const parsed = marked.parse(body, { gfm: true, breaks: false });
+  const rawHtml = typeof parsed === 'string' ? parsed : '';
+  return sanitizeImportedHtml(rawHtml);
+}
+
 /**
  * Parse Markdown into clean HTML suitable for TipTap setContent().
  * Raw HTML in the Markdown source is sanitized, so a hostile document cannot
@@ -302,9 +308,7 @@ export function jsonToMarkdown(
  */
 export function markdownToHtml(markdown: string): string {
   const { body } = readFrontMatter(markdown);
-  const parsed = marked.parse(body, { gfm: true, breaks: false });
-  const rawHtml = typeof parsed === 'string' ? parsed : '';
-  return sanitizeImportedHtml(rawHtml);
+  return renderMarkdownBodyHtml(body);
 }
 
 /** Import a Markdown file/string into TipTap-ready HTML and an inferred document title. */
@@ -313,7 +317,7 @@ export function importMarkdownDocument(
   filename?: string,
 ): { html: string; title: string } {
   const { body, frontmatterTitle } = readFrontMatter(markdown);
-  const html = markdownToHtml(body);
+  const html = renderMarkdownBodyHtml(body);
   const fileTitle = filename ? filename.replace(/\.(md|markdown|txt)$/i, '').trim() : '';
   const h1Match = body.match(/^#\s+(.+)$/m);
   const h1Title = h1Match ? h1Match[1].trim() : '';

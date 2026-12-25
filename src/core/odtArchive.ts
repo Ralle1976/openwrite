@@ -99,14 +99,19 @@ export async function prepareOdtArchive(
 
   const imageCache = new Map<string, string>();
   const resolveImageDataUri = async (href: string): Promise<string> => {
-    const normalized = href.replace(/^\.\//, '');
+    const trimmed = href.trim();
+    if (/^data:image\/(png|jpeg|jpg|gif|webp|bmp);base64,[a-z0-9+/=]+$/i.test(trimmed)) {
+      return trimmed;
+    }
+    const normalized = trimmed.replace(/^(?:\.\/|\/+)/, '');
     if (imageCache.has(normalized)) return imageCache.get(normalized)!;
     const entry = zip.file(normalized);
     if (!entry) {
       warnings.push(`Missing embedded image: ${normalized}`);
       return '';
     }
-    const b64 = await entry.async('base64');
+    const b64 = (await entry.async('base64')).replace(/\s+/g, '');
+    if (!b64) return '';
     const dataUri = `data:${guessMimeFromHref(normalized)};base64,${b64}`;
     imageCache.set(normalized, dataUri);
     return dataUri;

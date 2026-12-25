@@ -20,7 +20,7 @@ OpenWrite reads Word, OpenDocument, HTML and Markdown files and takes over their
 3. Benannte Formatvorlagen einer Word-Datei bleiben erhalten. / The named styles of a Word file stay intact.
 4. Eine `.openwrite.json`-Datei bringt die Marginnoten und das Seitenlayout eines früheren Exports zurück. / An `.openwrite.json` file brings back the margin notes and the page setup of an earlier export.
 
-**Tipp:** Dateien über 50 MB lehnt OpenWrite ab. / OpenWrite refuses files over 50 MB.
+**Tipp:** Dateien über 50 MB sowie Archive mit mehr als 2.000 Teilen, über 64 MiB je Teil oder über 256 MiB entpackter Gesamtgröße lehnt OpenWrite ab. / OpenWrite refuses files over 50 MB and archives exceeding 2,000 parts, 64 MiB per part, or 256 MiB unpacked in total.
 
 ---
 

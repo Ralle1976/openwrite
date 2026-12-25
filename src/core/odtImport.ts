@@ -5,13 +5,15 @@ import { PAGE_BREAK_HTML } from './pageBreakMarker';
 import { styleLayoutCss } from './odtStyleMap';
 import type { PageSetupLoss } from './importPageSetup';
 import { renderOdtList, renderOdtTable, type OdtBlockContext } from './odtBodyBlocks';
-import { extractXmlText, findChild, type XmlNode } from './odtXml';
+import { extractXmlText, type XmlNode } from './odtXml';
 import {
   captionAfter,
+  hasNonFrameText,
   pictureAlign,
   pictureFrame,
   pictureHtml,
   pictureWidthPercent,
+  resolveOdtFrameImage,
   textWidthMm,
 } from './odtImages';
 import { markAttributesHtml, splitParagraphAtDeletionMarkers, takeBoundaryPair } from './odtTrackedChanges';
@@ -60,7 +62,16 @@ export async function importOdtBuffer(
     return `${roleAttr}${css ? ` style="${css}"` : ''}`;
   };
 
-  const ctx: OdtBlockContext = { styleMap, listKinds, cellStyles, renderInline, paragraphStyleAttr };
+  const contentWidth = textWidthMm(pageSetup);
+  const ctx: OdtBlockContext = {
+    styleMap,
+    listKinds,
+    cellStyles,
+    renderInline,
+    paragraphStyleAttr,
+    resolveImageDataUri,
+    contentWidthMm: contentWidth,
+  };
 
   const htmlBlocks: string[] = [];
   let quoteBuffer: string[] = [];
@@ -135,25 +146,24 @@ export async function importOdtBuffer(
       const plainText = extractXmlText(child);
 
       const frame = pictureFrame(child);
-      if (frame) {
+      if (frame && !hasNonFrameText(child)) {
         // A picture stands in a frame; the caption follows it in a paragraph
         // of its own.
-        flushQuote();
-        flushCode();
-        const imgEl = findChild(frame, 'draw:image');
-        const href = imgEl?.attrs['xlink:href'] ?? '';
-        const dataUri = href ? await resolveImageDataUri(href) : '';
-        const alt = frame.attrs['draw:name'] ?? '';
-        const align = pictureAlign(style?.textAlign);
-        const widthPct = pictureWidthPercent(frame, textWidthMm(pageSetup));
-        const caption = captionAfter(bodyChildren, index);
-        if (dataUri) {
-          htmlBlocks.push(pictureHtml(dataUri, alt, widthPct, align, caption.text));
-        } else {
-          htmlBlocks.push(`<p${paragraphStyleAttr(child)}>${escapeHtml(alt || href)}</p>`);
+        const resolved = await resolveOdtFrameImage(frame, resolveImageDataUri);
+        if (resolved) {
+          flushQuote();
+          flushCode();
+          const align = pictureAlign(style?.textAlign);
+          const widthPct = pictureWidthPercent(frame, contentWidth);
+          const caption = captionAfter(bodyChildren, index);
+          if (resolved.dataUri) {
+            htmlBlocks.push(pictureHtml(resolved.dataUri, resolved.alt, widthPct, align, caption.text));
+          } else {
+            htmlBlocks.push(`<p${paragraphStyleAttr(child)}>${escapeHtml(resolved.alt || resolved.href)}</p>`);
+          }
+          if (caption.text) skippedCaption = caption.index;
+          continue;
         }
-        if (caption.text) skippedCaption = caption.index;
-        continue;
       }
 
       if (style?.pageBreakBefore) {

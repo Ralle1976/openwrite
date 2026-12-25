@@ -7,9 +7,9 @@
  * `footnotes.xml` and `endnotes.xml` themselves and land as the trailing
  * section the editor knows.
  */
-import JSZip from 'jszip';
 import { decodeHtmlEntities } from './htmlSanitizer';
 import type { FootnoteKind } from './footnotes';
+import { ArchiveLimitError, loadDocumentArchive } from './zipGuards';
 
 /** The text markers the import rides on, stripped when the notes are gone. */
 const IMPORT_MARKER = /\[\[OW-(?:FN|EN):-?\d+\]\]/g;
@@ -22,7 +22,7 @@ const IMPORT_MARKER = /\[\[OW-(?:FN|EN):-?\d+\]\]/g;
 export async function applyDocxFootnoteMarkers(
   arrayBuffer: ArrayBuffer,
 ): Promise<ArrayBuffer | null> {
-  const zip = await JSZip.loadAsync(arrayBuffer);
+  const zip = await loadDocumentArchive(arrayBuffer);
   const documentFile = zip.file('word/document.xml');
   if (!documentFile) return null;
   const documentXml = await documentFile.async('string');
@@ -77,7 +77,8 @@ export async function applyDocxNotes(
   try {
     footnoteBodies = await readNotePart(arrayBuffer, 'word/footnotes.xml');
     endnoteBodies = await readNotePart(arrayBuffer, 'word/endnotes.xml');
-  } catch {
+  } catch (err) {
+    if (err instanceof ArchiveLimitError) throw err;
     return { html: html.replace(IMPORT_MARKER, ''), warnings: [] };
   }
 
@@ -129,7 +130,7 @@ async function readNotePart(
   arrayBuffer: ArrayBuffer,
   part: string,
 ): Promise<Map<string, string[]>> {
-  const zip = await JSZip.loadAsync(arrayBuffer);
+  const zip = await loadDocumentArchive(arrayBuffer);
   const file = zip.file(part);
   if (!file) return new Map();
   const xml = await file.async('string');

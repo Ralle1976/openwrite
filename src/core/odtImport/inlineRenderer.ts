@@ -3,6 +3,7 @@ import { escapeHtml, sanitizeHtmlUrl } from '../htmlCodec';
 import { styleTypographyCss } from '../odtStyleMap';
 import { clampTextRepeat, extractXmlText, findChild, type XmlNode } from '../odtXml';
 import { isSafeCommentId } from '../importGuards';
+import { resolveOdtFrameImage } from '../odtImages';
 import type { OdtStyleInfo } from '../odtStyleMap';
 import type { OdtBodyRegion } from '../odtTrackedChanges';
 
@@ -100,14 +101,14 @@ export function createOdtInlineRenderer(
           break;
         }
         case 'draw:frame': {
-          const imgEl = findChild(child, 'draw:image');
-          const href = imgEl?.attrs['xlink:href'] ?? '';
-          const alt = child.attrs['draw:name'] ?? '';
-          if (href) {
-            const dataUri = await resolveImageDataUri(href);
-            if (dataUri) {
-              parts.push(`<img src="${dataUri}" alt="${escapeHtml(alt)}">`);
-            }
+          const resolved = await resolveOdtFrameImage(child, resolveImageDataUri);
+          if (resolved?.dataUri) {
+            parts.push(`<img src="${resolved.dataUri}" alt="${escapeHtml(resolved.alt)}">`);
+          } else if (!resolved) {
+            // A frame without a direct `draw:image` (for example a captioned
+            // `draw:text-box` wrapping an inner frame and caption text) still
+            // carries inline/frame children of its own.
+            parts.push(await renderInline(child.children));
           }
           break;
         }
