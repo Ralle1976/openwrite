@@ -157,8 +157,21 @@
     justify-content: flex-start;
     gap: 4px;
   }
-  .ow-find-bar {
+  .ow-canvas-scroll.has-open-band {
+    scroll-padding-top: 0;
+  }
+  /* A phone scrollport has no room for a vertically sticky band toolbar over
+     the find bar or record navigator; keep it in vertical flow and pinned only
+     horizontally while a wide paged sheet scrolls sideways. */
+  .ow-band-row-bar {
+    position: sticky;
+    top: auto;
+    left: 0;
+  }
+  .ow-find-bar,
+  .ow-canvas-scroll.has-open-band > .ow-find-bar {
     width: 100%;
+    max-width: 100%;
     margin: 0 0 10px 0;
   }
   .ow-find-input {

@@ -34,17 +34,25 @@ function normalizeSeparators(digits: string, locale: Locale): string | null {
   if (dots === 0 && commas === 0) return digits;
 
   let decimal: '.' | ',' | null = null;
+  let group: '.' | ',' | null = null;
   if (dots > 0 && commas > 0) {
     decimal = digits.lastIndexOf('.') > digits.lastIndexOf(',') ? '.' : ',';
+    group = decimal === '.' ? ',' : '.';
   } else {
     const mark = dots > 0 ? '.' : ',';
     const count = dots > 0 ? dots : commas;
     const localeDecimal = locale === 'de' ? ',' : '.';
     const grouped = new RegExp(`^\\d{1,3}(\\${mark}\\d{3})+$`).test(digits);
-    if (count === 1 && (!grouped || mark === localeDecimal)) decimal = mark;
+    if (count === 1 && (!grouped || mark === localeDecimal)) {
+      decimal = mark;
+    } else if (grouped) {
+      group = mark;
+    } else {
+      return null;
+    }
   }
 
-  const withoutGroups = digits.split(decimal === '.' ? ',' : '.').join('');
+  const withoutGroups = group ? digits.split(group).join('') : digits;
   if (!decimal) return withoutGroups;
 
   const parts = withoutGroups.split(decimal);

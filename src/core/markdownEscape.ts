@@ -42,7 +42,12 @@ export function escapeMarkdownText(text: string, lineStart: boolean): string {
 
 /** A title that needs the quotes of a YAML scalar. */
 function needsQuotes(title: string): boolean {
-  return /^["']|["']$|[:#]/.test(title);
+  return (
+    /^[-?:,[\]{}#&*!|>'"%@`~]/.test(title) ||
+    /["':]$/.test(title) ||
+    /[:#]/.test(title) ||
+    /^(?:true|false|yes|no|on|off|null)$/i.test(title)
+  );
 }
 
 /** The document title as a YAML front matter block, or null when there is none. */

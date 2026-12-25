@@ -48,6 +48,20 @@
   flex: 1;
 }
 
+/* Paged preview renders without .tableWrapper: override the editor's 96px cell
+   floor so wide tables stay within the page card instead of overflowing it. */
+.ow-page-body.ow-prose.ProseMirror table {
+  width: 100%;
+  max-width: 100%;
+}
+
+.ow-page-body.ow-prose.ProseMirror th,
+.ow-page-body.ow-prose.ProseMirror td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* The notes area of a paginated page: each note carries its baked number. */
 .ow-paged-notes {
   margin-top: 1.5em;

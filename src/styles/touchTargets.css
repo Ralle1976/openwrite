@@ -61,4 +61,26 @@
   .ow-comment-composer-actions .ow-btn {
     min-height: 44px;
   }
+
+  .ow-band-half {
+    min-width: 44px;
+    min-height: 44px;
+    line-height: 44px;
+  }
+
+  .ow-band-half.is-right {
+    text-align: right;
+  }
+
+  .ow-band-field {
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .ow-status-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

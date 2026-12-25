@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Editor } from '@tiptap/react';
 import { ArrowDownAZ, ArrowUpAZ, Combine, Columns3, Rows3, Sigma, Split, TableProperties, Trash2 } from 'lucide-react';
 import { anchorCellColumn, applyFormula, canApplyFormula, sortTable } from '../../core/tableCalc';
@@ -8,6 +8,7 @@ import {
   TableBorderMenu,
   TableShadingMenu,
 } from '../TableCellStyleMenu';
+import { useDismiss } from '../tableStyle/shared';
 import { caretTableHasHeaderRow, hasCellSelection } from '../TableContextBar';
 import { TableWidthMenu } from '../TableWidthMenu';
 
@@ -19,10 +20,17 @@ export interface RibbonTableTabProps {
 
 export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled, textWidthMm }) => {
   const { t, locale } = useI18n();
+  const [formulaOpen, setFormulaOpen] = useState(false);
+  const formulaRef = useDismiss(formulaOpen, () => setFormulaOpen(false));
   const canMerge = hasCellSelection(editor);
   const canFormula = canApplyFormula(editor);
   const canSplit = editor.can().splitCell();
   const headerActive = caretTableHasHeaderRow(editor);
+
+  const runTableAction = (action: () => void) => {
+    action();
+    editor.commands.focus();
+  };
 
   return (
     <>
@@ -152,7 +160,7 @@ export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled
             type="button"
             className="ow-tool-btn"
             disabled={disabled}
-            onClick={() => sortTable(editor, anchorCellColumn(editor), 'asc', locale)}
+            onClick={() => runTableAction(() => sortTable(editor, anchorCellColumn(editor), 'asc', locale))}
             title={t('tableBar.sortAsc')}
             aria-label={t('tableBar.sortAsc')}
           >
@@ -162,45 +170,53 @@ export const RibbonTableTab: React.FC<RibbonTableTabProps> = ({ editor, disabled
             type="button"
             className="ow-tool-btn"
             disabled={disabled}
-            onClick={() => sortTable(editor, anchorCellColumn(editor), 'desc', locale)}
+            onClick={() => runTableAction(() => sortTable(editor, anchorCellColumn(editor), 'desc', locale))}
             title={t('tableBar.sortDesc')}
             aria-label={t('tableBar.sortDesc')}
           >
             <ArrowDownAZ size={14} />
           </button>
-          <div className="ow-tool-dropdown">
+          <div className="ow-tool-dropdown" ref={formulaRef}>
             <button
               type="button"
-              className="ow-tool-btn"
+              className={`ow-tool-btn ${formulaOpen ? 'is-active' : ''}`}
               disabled={disabled}
+              onClick={() => setFormulaOpen((open) => !open)}
               title={t('tableBar.formulaAria')}
               aria-label={t('tableBar.formulaAria')}
+              aria-expanded={formulaOpen}
               aria-haspopup="true"
             >
               <Sigma size={14} />
             </button>
-            <div className="ow-tool-dropdown-menu" role="menu">
-              {(
-                [
-                  ['SUM', 'tableBar.formulaSum'],
-                  ['AVERAGE', 'tableBar.formulaAvg'],
-                  ['COUNT', 'tableBar.formulaCount'],
-                  ['MIN', 'tableBar.formulaMin'],
-                  ['MAX', 'tableBar.formulaMax'],
-                ] as const
-              ).map(([fn, key]) => (
-                <button
-                  key={fn}
-                  type="button"
-                  role="menuitem"
-                  className="ow-tool-dropdown-item"
-                  disabled={!canFormula}
-                  onClick={() => applyFormula(editor, fn, locale)}
-                >
-                  {t(key)}
-                </button>
-              ))}
-            </div>
+            {formulaOpen && !disabled && (
+              <div className="ow-tool-dropdown-menu" role="menu">
+                {(
+                  [
+                    ['SUM', 'tableBar.formulaSum'],
+                    ['AVERAGE', 'tableBar.formulaAvg'],
+                    ['COUNT', 'tableBar.formulaCount'],
+                    ['MIN', 'tableBar.formulaMin'],
+                    ['MAX', 'tableBar.formulaMax'],
+                  ] as const
+                ).map(([fn, key]) => (
+                  <button
+                    key={fn}
+                    type="button"
+                    role="menuitem"
+                    className="ow-tool-dropdown-item"
+                    disabled={!canFormula}
+                    onClick={() => {
+                      applyFormula(editor, fn, locale);
+                      setFormulaOpen(false);
+                      editor.commands.focus();
+                    }}
+                  >
+                    {t(key)}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
         <span className="ow-ribbon-group-label">{t('tableBar.formulaAria')}</span>
