@@ -6,7 +6,7 @@ export const enCompare = {
   'compare.closeLabel': 'Close Compare',
   'compare.dropOrClick': 'Drop file here or click to select',
   'compare.selectFileAria': 'Select second document for comparison',
-  'compare.supportedFormats': 'Supported: .docx, .odt, .md, .openwrite.json',
+  'compare.supportedFormats': 'Supported: .docx, .odt, .md, .txt, .html, .openwrite.json, .owrite',
   'compare.loading': 'Loading document…',
   'compare.computingDiff': 'Computing differences…',
   'compare.currentDoc': 'Current Document',

@@ -4,6 +4,7 @@ import {
   Table,
   TableCell,
   TableRow,
+  TextRun,
   VerticalMergeType,
   WidthType,
   type ITableWidthProperties,
@@ -12,12 +13,17 @@ import type { TipTapNode } from '../types/document';
 import type { DocxCommentContext } from './docxComments';
 import {
   buildTextRuns,
+  convertListToParagraphs,
   docxAlignment,
   docxLineSpacingAttr,
+  mapHeadingLevel,
   pageBreakParagraph,
   type DocxNoteContext,
 } from './docxContent';
-import { buildTableGrid, roundedColumnWidths, tableColumnWidthsMm } from './tableGrid';
+import { convertSignatureDocxBlocks } from './docxExport/signatureBlocks';
+import { convertImageNode } from './docxImages';
+import { extractPlainText } from './metrics';
+import { buildTableGrid, roundedColumnWidths, tableColumnWidthsMm, tableGridWidth } from './tableGrid';
 import { readBorderStyle, readBorderWidth, readCellColor, readCellPaddingMm } from './tableCellStyle';
 import { hasHeaderRow } from './tableHeader';
 
@@ -92,6 +98,106 @@ function cellBorders(node: TipTapNode | undefined) {
   };
 }
 
+function convertCellBlocks(
+  blocks: readonly TipTapNode[],
+  cellWidthTwips: number,
+  nextOrderedInstance: () => number,
+  notes?: DocxNoteContext,
+  comments?: DocxCommentContext,
+): Array<Paragraph | Table> {
+  const out: Array<Paragraph | Table> = [];
+
+  for (const p of blocks) {
+    switch (p.type) {
+      case 'pageBreak':
+        out.push(pageBreakParagraph());
+        break;
+      case 'table':
+        out.push(convertTable(p, cellWidthTwips, notes, comments));
+        break;
+      case 'image':
+        out.push(...convertImageNode(p, cellWidthTwips));
+        break;
+      case 'bulletList':
+        out.push(...convertListToParagraphs(p, false, false, 0, 0, notes, comments));
+        break;
+      case 'orderedList':
+        out.push(...convertListToParagraphs(p, true, false, 0, nextOrderedInstance(), notes, comments));
+        break;
+      case 'taskList':
+        out.push(...convertListToParagraphs(p, false, true, 0, 0, notes, comments));
+        break;
+      case 'heading':
+        out.push(
+          new Paragraph({
+            heading: mapHeadingLevel(Number(p.attrs?.level ?? 1)),
+            children: buildTextRuns(p.content, notes, comments),
+            alignment: docxAlignment(p),
+            spacing: { before: 120, after: 60, ...docxLineSpacingAttr(p) },
+          }),
+        );
+        break;
+      case 'blockquote':
+        for (const inner of p.content ?? []) {
+          if (inner.type === 'pageBreak') {
+            out.push(pageBreakParagraph());
+            continue;
+          }
+          out.push(
+            new Paragraph({
+              style: 'Quote',
+              children: buildTextRuns(inner.content, notes, comments),
+              alignment: docxAlignment(inner),
+              indent: { left: 240 },
+              border: { left: { style: BorderStyle.SINGLE, size: 12, color: '1F5E4B', space: 8 } },
+              spacing: { after: 60, ...docxLineSpacingAttr(inner) },
+            }),
+          );
+        }
+        break;
+      case 'codeBlock':
+        for (const line of extractPlainText(p).split('\n')) {
+          out.push(
+            new Paragraph({
+              style: 'Code',
+              children: [new TextRun({ text: line, font: 'Consolas', size: 20 })],
+              shading: { fill: 'F3F1EC' },
+              spacing: { after: 40 },
+            }),
+          );
+        }
+        break;
+      case 'horizontalRule':
+        out.push(
+          new Paragraph({
+            border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E4E0D8' } },
+            spacing: { before: 60, after: 60 },
+          }),
+        );
+        break;
+      case 'signatureBlock':
+        out.push(...convertSignatureDocxBlocks(p, cellWidthTwips));
+        break;
+      default:
+        out.push(
+          new Paragraph({
+            children: buildTextRuns(p.content, notes, comments),
+            alignment: docxAlignment(p),
+            spacing: { after: 60, ...docxLineSpacingAttr(p) },
+          }),
+        );
+        break;
+    }
+  }
+
+  // ECMA-376 §17.4.66 requires every <w:tc> to end with a <w:p> paragraph.
+  if (out.length === 0 || out[out.length - 1] instanceof Table) {
+    out.push(new Paragraph(''));
+  }
+
+  return out;
+}
+
 /**
  * Build the Word table of a TipTap table node.
  *
@@ -107,6 +213,8 @@ export function convertTable(
 ): Table {
   const rows = node.content ?? [];
   const grid = buildTableGrid(rows);
+  const gridCols = Math.max(1, tableGridWidth(grid));
+  let cellOrderedListInstance = 1000;
   // A table with absolute column widths in millimetres is exactly that wide;
   // every other table scales its proportions onto the width of the page.
   const columnWidths =
@@ -135,18 +243,22 @@ export function convertTable(
 
       const cellNode = cell.node;
       const width = mergedWidth(columnWidths, column, cell.colspan);
+      const cellWidthTwips =
+        typeof width?.size === 'number'
+          ? width.size
+          : textWidthTwips > 0
+            ? Math.round((textWidthTwips * cell.colspan) / gridCols)
+            : 0;
       column += cell.colspan;
-      const cellParagraphs = (cellNode?.content ?? []).map((p) =>
-        p.type === 'pageBreak'
-          ? pageBreakParagraph()
-          : new Paragraph({
-              children: buildTextRuns(p.content, notes, comments),
-              alignment: docxAlignment(p),
-              spacing: { after: 60, ...docxLineSpacingAttr(p) },
-            }),
+      const cellChildren = convertCellBlocks(
+        cellNode?.content ?? [],
+        cellWidthTwips,
+        () => cellOrderedListInstance++,
+        notes,
+        comments,
       );
       return new TableCell({
-        children: cellParagraphs.length > 0 ? cellParagraphs : [new Paragraph('')],
+        children: cellChildren,
         columnSpan: cell.colspan > 1 ? cell.colspan : undefined,
         verticalMerge: cell.rowspan > 1 ? VerticalMergeType.RESTART : undefined,
         shading: cellShading(cellNode),

@@ -253,7 +253,13 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       <span className="ow-topbar-separator" aria-hidden="true" />
 
-      <button type="button" className="ow-btn" onClick={onNewDocument} title={t('topbar.newTitle')}>
+      <button
+        type="button"
+        className="ow-btn"
+        onClick={onNewDocument}
+        title={t('topbar.newTitle')}
+        aria-label={t('topbar.newTitle')}
+      >
         <FilePlus2 size={14} />
         <span>{t('topbar.new')}</span>
       </button>

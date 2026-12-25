@@ -6,6 +6,7 @@
   .ow-topbar-actions .ow-select {
     min-height: 44px;
     min-width: 44px;
+    justify-content: center;
   }
 
   .ow-title-input {
@@ -155,5 +156,202 @@
   .ow-statusbar .ow-select {
     min-width: 44px;
     min-height: 44px;
+  }
+
+  /* Modals (SuiteModal, PageSetupModal, CompareDocsModal, Library, Templates, Help, Signature, Palette, etc.) */
+  .ow-modal button:not([hidden]),
+  .ow-modal .ow-btn,
+  .ow-modal .ow-btn-compact,
+  .ow-modal .ow-tool-btn,
+  .ow-modal .ow-segmented-btn,
+  .ow-modal a.ow-btn {
+    min-width: 44px;
+    min-height: 44px;
+    height: auto;
+  }
+
+  .ow-modal-header .ow-btn {
+    justify-content: center;
+  }
+
+  .ow-modal input:not([type='checkbox']):not([type='radio']):not([hidden]),
+  .ow-modal select:not([hidden]),
+  .ow-modal textarea:not([hidden]) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .ow-modal input[type='number'],
+  .ow-modal input[type='text'],
+  .ow-modal input[type='search'],
+  .ow-modal input[type='url'],
+  .ow-modal select {
+    height: 44px;
+  }
+
+  .ow-modal input[type='color'],
+  .ow-modal input[type='range'] {
+    height: 44px;
+  }
+
+  .ow-checkbox-row,
+  .ow-columns-grid .ow-checkbox-row,
+  .ow-changes-rail-switch,
+  .ow-export-clean-toggle {
+    min-height: 44px;
+    height: auto;
+    gap: 4px;
+  }
+
+  /* Crisp 20x20 visual checkbox centered inside a true >=44x44px touch box */
+  .ow-modal input[type='checkbox'],
+  .ow-comments-rail input[type='checkbox'],
+  .ow-export-clean-toggle input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ow-modal input[type='checkbox']::before,
+  .ow-comments-rail input[type='checkbox']::before,
+  .ow-export-clean-toggle input[type='checkbox']::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--ow-border-strong);
+    border-radius: 4px;
+    background: var(--ow-paper);
+    box-sizing: border-box;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .ow-modal input[type='checkbox']:checked::before,
+  .ow-comments-rail input[type='checkbox']:checked::before,
+  .ow-export-clean-toggle input[type='checkbox']:checked::before {
+    background: var(--ow-accent);
+    border-color: var(--ow-accent);
+  }
+
+  .ow-modal input[type='checkbox']:checked::after,
+  .ow-comments-rail input[type='checkbox']:checked::after,
+  .ow-export-clean-toggle input[type='checkbox']:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 11px;
+    border: solid var(--ow-on-accent);
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -58%) rotate(45deg);
+  }
+
+  .ow-modal input[type='checkbox']:focus-visible::before,
+  .ow-comments-rail input[type='checkbox']:focus-visible::before,
+  .ow-export-clean-toggle input[type='checkbox']:focus-visible::before {
+    outline: 2px solid var(--ow-accent);
+    outline-offset: 2px;
+  }
+
+  .ow-help-tab {
+    min-height: 44px;
+    min-width: 44px;
+    height: auto;
+  }
+
+  .ow-help-search-clear {
+    right: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  .ow-help-details > summary,
+  .ow-help-wiki-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .ow-palette-item {
+    min-height: 44px;
+  }
+
+  .ow-signature-ink-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Sidebars (Outline rail, Margin Notes rail, Track Changes rail, References rail) */
+  .ow-outline-item {
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+  }
+
+  .ow-filter-pill {
+    min-height: 44px;
+    min-width: 44px;
+    height: auto;
+  }
+
+  .ow-comments-rail button:not([hidden]),
+  .ow-comments-rail .ow-btn,
+  .ow-comments-rail .ow-btn-compact,
+  .ow-comments-rail .ow-tool-btn {
+    min-width: 44px;
+    min-height: 44px;
+    height: auto;
+  }
+
+  .ow-comments-rail input:not([type='checkbox']):not([type='radio']):not([hidden]),
+  .ow-comments-rail select:not([hidden]),
+  .ow-comments-rail textarea:not([hidden]) {
+    min-height: 44px;
+  }
+
+  .ow-comments-rail input[type='text'],
+  .ow-comments-rail input[type='url'],
+  .ow-comments-rail select {
+    height: 44px;
+  }
+
+  .ow-change-card-jump,
+  .ow-reference-jump-btn,
+  .ow-reference-note-preview,
+  .ow-source-card-url {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Contextual floating bars and popovers */
+  .ow-band-token-btn,
+  .ow-band-row-done,
+  .ow-signature-actions button,
+  .ow-proofing-panel button:not([hidden]),
+  .ow-proofing-panel select,
+  .ow-proofing-panel input,
+  .ow-link-panel button:not([hidden]),
+  .ow-link-panel input,
+  .ow-merge-bar button:not([hidden]),
+  .ow-merge-bar select,
+  .ow-merge-bar input {
+    min-width: 44px;
+    min-height: 44px;
+    height: auto;
   }
 }

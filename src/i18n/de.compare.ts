@@ -6,7 +6,7 @@ export const deCompare = {
   'compare.closeLabel': 'Vergleich schließen',
   'compare.dropOrClick': 'Datei hier ablegen oder klicken zum Auswählen',
   'compare.selectFileAria': 'Zweites Dokument für Vergleich auswählen',
-  'compare.supportedFormats': 'Unterstützt: .docx, .odt, .md, .openwrite.json',
+  'compare.supportedFormats': 'Unterstützt: .docx, .odt, .md, .txt, .html, .openwrite.json, .owrite',
   'compare.loading': 'Lade Dokument…',
   'compare.computingDiff': 'Berechne Unterschiede…',
   'compare.currentDoc': 'Aktuelles Dokument',
