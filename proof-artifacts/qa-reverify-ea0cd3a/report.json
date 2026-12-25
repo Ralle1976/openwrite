@@ -1,0 +1,294 @@
+{
+  "scenarios": [
+    {
+      "name": "desktop-light-en-table-formula",
+      "table": [
+        [
+          "Amount",
+          "",
+          ""
+        ],
+        [
+          "1,234",
+          "",
+          ""
+        ],
+        [
+          "2,345",
+          "",
+          ""
+        ],
+        [
+          "3",
+          "",
+          ""
+        ]
+      ],
+      "expectedSum": "3,579",
+      "actualSum": "3",
+      "note": "SUM(ABOVE) over 1,234 + 2,345 with the English locale",
+      "sortedColumn1": [
+        "",
+        "",
+        "alpha",
+        "beta"
+      ],
+      "markdownExport": {
+        "type": "text/markdown;charset=utf-8",
+        "size": 137,
+        "head": "---\ntitle: Revenue Report\n---\n\nRevenue Report\n\n| Amount |  |  |\n| --- | --- | --- |\n| 3 |  |  |\n| 2,345 | alpha |  |\n| 1,234 | beta |  |\n"
+      },
+      "runtimeErrors": []
+    },
+    {
+      "name": "desktop-light-de-table-formula",
+      "table": [
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          "1.234",
+          "",
+          ""
+        ],
+        [
+          "2.345",
+          "",
+          ""
+        ],
+        [
+          "3.579",
+          "",
+          ""
+        ]
+      ],
+      "expectedSum": "3.579",
+      "actualSum": "3.579",
+      "markdownExport": {
+        "head": "Umsatzbericht\n\n|  |  |  |\n| --- | --- | --- |\n| 1.234 |  |  |\n| 2.345 |  |  |\n| 3.579 |  |  |\n"
+      },
+      "runtimeErrors": []
+    },
+    {
+      "name": "desktop-light-table-layout",
+      "geometry": {
+        "table": {
+          "x": 620,
+          "y": 356,
+          "w": 1178,
+          "h": 514
+        },
+        "wrapper": {
+          "x": 620,
+          "y": 339,
+          "w": 641,
+          "h": 548
+        },
+        "sheet": {
+          "x": 543,
+          "y": 175,
+          "w": 794,
+          "h": 1123
+        },
+        "wrapperOverflowX": "auto",
+        "wrapperScrollWidth": 1178,
+        "wrapperClientWidth": 641,
+        "tableScrollWidth": 1178,
+        "tableClientWidth": 1178,
+        "tableLayout": "auto",
+        "tableMinWidth": "75px",
+        "resizedAttr": null,
+        "cellCount": 42,
+        "cellsWithBreakWords": 42,
+        "docOverflowX": false
+      }
+    },
+    {
+      "name": "desktop-light-wide-table-print",
+      "printGeo": {
+        "tableWidth": 1178,
+        "sheetWidth": 794
+      }
+    },
+    {
+      "name": "desktop-dark-editor",
+      "geometry": {
+        "table": {
+          "x": 620,
+          "y": 356,
+          "w": 641,
+          "h": 199
+        },
+        "wrapper": {
+          "x": 620,
+          "y": 339,
+          "w": 641,
+          "h": 233
+        },
+        "sheet": {
+          "x": 543,
+          "y": 175,
+          "w": 794,
+          "h": 1123
+        },
+        "wrapperOverflowX": "auto",
+        "wrapperScrollWidth": 641,
+        "wrapperClientWidth": 641,
+        "tableScrollWidth": 640,
+        "tableClientWidth": 641,
+        "tableLayout": "auto",
+        "tableMinWidth": "75px",
+        "resizedAttr": null,
+        "cellCount": 9,
+        "cellsWithBreakWords": 9,
+        "docOverflowX": false
+      },
+      "runtimeErrors": []
+    },
+    {
+      "name": "smartphone-light",
+      "geometry": {
+        "docOverflowX": false,
+        "scrollWidth": 393,
+        "innerWidth": 393,
+        "sheet": {
+          "x": 10,
+          "w": 373
+        }
+      },
+      "smallTouchTargets": [
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-left",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 92,
+          "h": 18
+        },
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-right",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 13,
+          "h": 18
+        },
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-left",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 58,
+          "h": 18
+        },
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-right",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 71,
+          "h": 18
+        },
+        {
+          "tag": "a",
+          "cls": "ow-status-link",
+          "title": "",
+          "w": 93,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "cls": "ow-status-link",
+          "title": "",
+          "w": 72,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "cls": "ow-status-link",
+          "title": "",
+          "w": 111,
+          "h": 15
+        }
+      ],
+      "runtimeErrors": []
+    },
+    {
+      "name": "smartphone-dark",
+      "geometry": {
+        "docOverflowX": false,
+        "scrollWidth": 393,
+        "innerWidth": 393,
+        "sheet": {
+          "x": 10,
+          "w": 373
+        }
+      },
+      "smallTouchTargets": [
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-left",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 92,
+          "h": 18
+        },
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-right",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 13,
+          "h": 18
+        },
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-left",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 58,
+          "h": 18
+        },
+        {
+          "tag": "span",
+          "cls": "ow-band-half is-right",
+          "title": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 71,
+          "h": 18
+        },
+        {
+          "tag": "a",
+          "cls": "ow-status-link",
+          "title": "",
+          "w": 93,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "cls": "ow-status-link",
+          "title": "",
+          "w": 72,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "cls": "ow-status-link",
+          "title": "",
+          "w": 111,
+          "h": 15
+        }
+      ],
+      "runtimeErrors": []
+    },
+    {
+      "name": "import-error-paths",
+      "fileInputCount": 2,
+      "afterBinaryImport": {
+        "prose": "�\u0001\u0002\u0003���B",
+        "notice": null
+      },
+      "afterMarkdownLeadingRule": {
+        "prose": "Heading after the rule\n\nBody text.",
+        "notice": null
+      },
+      "mdFile": "sent",
+      "runtimeErrors": []
+    }
+  ],
+  "notes": []
+}

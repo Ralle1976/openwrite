@@ -1,0 +1,63 @@
+{
+  "ribbonFormulaMenu": {
+    "hasRibbonTableTab": 1,
+    "menus": [
+      {
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "w": 150,
+        "h": 150,
+        "x": 653,
+        "y": 127,
+        "items": [
+          "SUM(ABOVE)",
+          "AVERAGE(ABOVE)",
+          "COUNT(ABOVE)",
+          "MIN(ABOVE)",
+          "MAX(ABOVE)"
+        ],
+        "insideTableBar": false
+      }
+    ],
+    "ribbonBox": {
+      "ribbon": {
+        "y": 42,
+        "h": 115
+      },
+      "sheet": {
+        "y": 205
+      }
+    }
+  },
+  "pagedPreviewWideTable": {
+    "previewTitle": null,
+    "found": true,
+    "tableWidth": 964,
+    "pageWidth": 641,
+    "overflowsBy": 324,
+    "tableRight": 1424,
+    "pageRight": 1100,
+    "bodyOverflowX": "visible",
+    "wrapperPresent": false,
+    "parentClass": "ow-page-body ow-prose ProseMirror",
+    "minWidthCell": "96px"
+  },
+  "ribbonFormulaFocus": {
+    "focusBefore": "tiptap ProseMirror ow-prose ProseMirror-focused",
+    "focusAfter": {
+      "tag": "BUTTON",
+      "cls": "ow-tool-dropdown-item",
+      "inEditor": false,
+      "selectionText": ""
+    }
+  },
+  "tables": [
+    {
+      "attr": null,
+      "layout": "auto",
+      "cols": 10
+    }
+  ],
+  "runtimeErrors": []
+}
