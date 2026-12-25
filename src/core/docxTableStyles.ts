@@ -7,7 +7,7 @@
  * module reads the table out of `word/document.xml` and writes the truth back
  * into the HTML — the same way the typography overlay does.
  */
-import { loadDocumentArchive } from './zipGuards';
+import { loadArchiveByClaims } from './zipGuards';
 import { findChild, findChildren, parseXml, type XmlNode } from './odtXml';
 import {
   borderWidthFromPoints,
@@ -160,7 +160,7 @@ function readCellStyle(cell: XmlNode): DocxCellStyle {
 export async function readDocxTableStyles(
   arrayBuffer: ArrayBuffer,
 ): Promise<DocxTableStyle[]> {
-  const zip = await loadDocumentArchive(arrayBuffer);
+  const zip = await loadArchiveByClaims(arrayBuffer);
   const documentFile = zip.file('word/document.xml');
   if (!documentFile) return [];
 

@@ -43,8 +43,8 @@ const LEGAL_ENV = {
 };
 
 const LEGAL_LABELS = {
-  de: { notice: 'Lokal im Browser', imprint: 'Impressum', privacy: 'Datenschutz' },
-  en: { notice: 'Local in browser', imprint: 'Imprint', privacy: 'Privacy Policy' },
+  de: { notice: 'Lokal im Browser', imprint: 'Impressum', privacy: 'Datenschutz', hub: 'OpenWrite Suite' },
+  en: { notice: 'Local in browser', imprint: 'Imprint', privacy: 'Privacy Policy', hub: 'OpenWrite Suite' },
 };
 
 /** Run `vite build` with the given environment. */
@@ -338,7 +338,20 @@ async function main() {
         seedLocalFlags(plainPage, { locale: 'de' });
         await plainPage.goto(plainServer.baseUrl, { waitUntil: 'networkidle' });
         await plainPage.waitForSelector('.ow-title-input');
-        const links = await plainPage.locator('.ow-status-link').count();
+        // The links to the project are always there; the legal ones come from
+        // the build environment and must be gone without it.
+        const legalLabels = [
+          LEGAL_LABELS.de.imprint,
+          LEGAL_LABELS.de.privacy,
+          LEGAL_LABELS.de.hub,
+        ];
+        const links = await plainPage.evaluate(
+          (labels) =>
+            Array.from(document.querySelectorAll('.ow-status-link')).filter((a) =>
+              labels.includes(a.textContent.trim()),
+            ).length,
+          legalLabels,
+        );
         if (links !== 0) {
           throw new Error(
             `Legal links must stay hidden without VITE_LEGAL_* — found ${links} link(s)`,

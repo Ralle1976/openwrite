@@ -5,7 +5,7 @@
  * character and paragraph formatting. This module reads that formatting from
  * `word/document.xml` so it can be written back into the HTML.
  */
-import { loadDocumentArchive } from './zipGuards';
+import { loadArchiveByClaims } from './zipGuards';
 import { findChild, findChildren, parseXml, type XmlNode } from './odtXml';
 import {
   normalizeColor,
@@ -237,7 +237,7 @@ function readParagraph(node: XmlNode): DocxParagraphTypography {
 export async function readDocxTypography(
   arrayBuffer: ArrayBuffer,
 ): Promise<DocxParagraphTypography[]> {
-  const zip = await loadDocumentArchive(arrayBuffer);
+  const zip = await loadArchiveByClaims(arrayBuffer);
   const documentFile = zip.file('word/document.xml');
   if (!documentFile) return [];
 

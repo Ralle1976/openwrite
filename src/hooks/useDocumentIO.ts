@@ -5,7 +5,12 @@ import type { TranslationKey } from '../i18n/types';
 import type { Editor } from '@tiptap/react';
 import type { PendingCommentDraft } from '../components/CommentsRail';
 import { buildExportFile, type ExportFormat } from '../core/documentExport';
-import { readImportedFile } from '../core/documentImport';
+import {
+  IMPORT_FAILURE_KEYS,
+  importTypeLabel,
+  readImportedFile,
+  type ImportOutcome,
+} from '../core/documentImport';
 import type { PageSetupLoss } from '../core/importPageSetup';
 import { buildExportFilename, buildSidecarDocument } from '../core/exportHelpers';
 import { hasWhitespaceOnlyChange } from '../core/htmlText';
@@ -137,18 +142,20 @@ export function useDocumentIO({
       // The test the next session start makes. `nodeFromJSON` alone lets a
       // paragraph inside a paragraph through, and that document would then be
       // autosaved and reported as unreadable at the next start.
-      const outcome = await readImportedFile(file, (doc) => parseSessionDocument(editor.schema, doc) !== null);
+      let outcome: ImportOutcome;
+      try {
+        outcome = await readImportedFile(file, (doc) => parseSessionDocument(editor.schema, doc) !== null);
+      } catch {
+        // The importer turns every failure into an outcome; a rejection that
+        // reached here would end as an unhandled rejection, and the status
+        // line would say nothing about the file the writer handed over.
+        setStatusMessage(t('status.importFailed'));
+        return;
+      }
 
       if (!outcome.ok) {
-        const errorKey =
-          outcome.error === 'Invalid OpenWrite JSON'
-            ? 'status.importInvalidJson'
-            : outcome.error === 'File too large'
-              ? 'status.importFileTooLarge'
-              : outcome.error === 'Import failed'
-                ? 'status.importFailed'
-                : null;
-        setStatusMessage(errorKey ? t(errorKey) : outcome.error);
+        const errorKey = IMPORT_FAILURE_KEYS[outcome.error];
+        setStatusMessage(errorKey ? tWith(errorKey, { ext: importTypeLabel(file.name) }) : outcome.error);
         return;
       }
 

@@ -11,6 +11,7 @@ import {
   Trash2,
   Undo2,
 } from 'lucide-react';
+import { IMPORT_ACCEPT } from '../core/documentImport';
 import { useI18n } from '../i18n/context';
 import type { EditorMode, PageSize } from '../types/document';
 import { ExportMenu } from './ExportMenu';
@@ -261,7 +262,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       <input
         ref={fileInputRef}
         type="file"
-        accept=".docx,.odt,.md,.markdown,.txt,.html,.htm,.json,.owrite"
+        accept={IMPORT_ACCEPT}
         style={{ display: 'none' }}
         onChange={handleFileChange}
       />

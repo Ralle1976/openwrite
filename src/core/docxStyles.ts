@@ -9,7 +9,7 @@
  * the typography into the paragraphs and runs that follow them, and gives
  * a style with an outline level a mammoth entry so the structure survives.
  */
-import { loadDocumentArchive } from './zipGuards';
+import { loadArchiveByClaims } from './zipGuards';
 import { findChild, findChildren, parseXml, type XmlNode } from './odtXml';
 import { mergeCss } from './typographyOverlay';
 import {
@@ -160,7 +160,7 @@ export async function readDocxStyles(arrayBuffer: ArrayBuffer): Promise<DocxStyl
     mammothEntries: [],
   };
 
-  const zip = await loadDocumentArchive(arrayBuffer);
+  const zip = await loadArchiveByClaims(arrayBuffer);
   const stylesFile = zip.file('word/styles.xml');
   if (!stylesFile) return empty;
 

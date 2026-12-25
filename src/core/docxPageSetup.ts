@@ -9,7 +9,7 @@
  * model.
  */
 import JSZip from 'jszip';
-import { loadDocumentArchive } from './zipGuards';
+import { loadArchiveByClaims } from './zipGuards';
 import { readDocxBand, readDocxRelations } from './docxBands';
 import { importedBand, importedBandFromParts } from './headerFooterImport';
 import {
@@ -206,7 +206,7 @@ export async function readDocxPageSetup(arrayBuffer: ArrayBuffer): Promise<DocxP
 
   let zip: JSZip;
   try {
-    zip = await loadDocumentArchive(arrayBuffer);
+    zip = await loadArchiveByClaims(arrayBuffer);
   } catch {
     return { losses };
   }

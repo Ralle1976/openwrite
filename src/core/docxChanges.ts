@@ -7,7 +7,7 @@
  * change gets a character style of its own, the deleted text becomes ordinary
  * text again, and the styles carry the change into the HTML.
  */
-import { loadDocumentArchive } from './zipGuards';
+import { loadArchiveByClaims } from './zipGuards';
 import { parseXmlAttrs } from './odtXml';
 import { readDocxStyles } from './docxStyles';
 import type { ChangeKind } from './trackChanges';
@@ -222,7 +222,7 @@ function markRule(style: ChangeStyle): string {
 export async function prepareDocxChanges(
   arrayBuffer: ArrayBuffer,
 ): Promise<PreparedDocxChanges | null> {
-  const zip = await loadDocumentArchive(arrayBuffer);
+  const zip = await loadArchiveByClaims(arrayBuffer);
   const documentFile = zip.file('word/document.xml');
   if (!documentFile) return null;
 

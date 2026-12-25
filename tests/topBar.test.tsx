@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ExportMenu } from '../src/components/ExportMenu';
 import { HelpModal } from '../src/components/HelpModal';
 import { TopBar, type TopBarProps } from '../src/components/TopBar';
+import { IMPORT_ACCEPT, IMPORT_EXTENSIONS } from '../src/core/documentImport';
 import { I18nProvider, LOCALE_STORAGE_KEY } from '../src/i18n/context';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -133,6 +134,15 @@ describe('TopBar action row', () => {
     expect(doc.querySelector('button[title="Undo (Ctrl+Z)"]')).not.toBeNull();
     expect(doc.querySelector('button[title="Redo (Ctrl+Y)"]')).not.toBeNull();
     expect(doc.querySelector('button[title="Quick Print (Ctrl+P)"]')).not.toBeNull();
+  });
+
+  it('offers in its picker only the file types the importer reads', () => {
+    const picker = topBar().querySelector('input[type="file"]');
+    expect(picker?.getAttribute('accept')).toBe(IMPORT_ACCEPT);
+    // The list is the importer's own: a type added in one place shows up in the other.
+    expect(picker?.getAttribute('accept')?.split(',')).toEqual(
+      IMPORT_EXTENSIONS.map((extension) => `.${extension}`),
+    );
   });
 });
 

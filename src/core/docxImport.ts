@@ -11,6 +11,7 @@ import { sanitizeImportedHtml } from './htmlSanitizer';
 import { applyDocxFootnoteMarkers, applyDocxNotes } from './docxNotesImport';
 import { applyDocxCommentMarkers, applyDocxComments } from './docxCommentsImport';
 import { restoreDocxSignatureHtml } from './signatureRoundTrip';
+import { loadDocumentArchive } from './zipGuards';
 import type { PageSetupLoss } from './importPageSetup';
 import type { PageSetup, DocumentComment } from '../types/document';
 
@@ -34,6 +35,10 @@ export async function importDocxBuffer(arrayBuffer: ArrayBuffer): Promise<{
   losses: PageSetupLoss[];
   comments: DocumentComment[];
 }> {
+  // The one reading that may fail the import: every reader below unpacks the
+  // parts it needs whole, so the parts are measured here, before any of them.
+  await loadDocumentArchive(arrayBuffer);
+
   const isNode = typeof Buffer !== 'undefined' && !(arrayBuffer instanceof Uint8Array);
   const input = isNode ? { buffer: Buffer.from(arrayBuffer) } : { arrayBuffer };
 

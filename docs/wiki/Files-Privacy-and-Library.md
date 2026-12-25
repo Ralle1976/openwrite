@@ -22,6 +22,8 @@ OpenWrite reads Word, OpenDocument, HTML and Markdown files and takes over their
 
 **Tipp:** Dateien über 50 MB lehnt OpenWrite ab. / OpenWrite refuses files over 50 MB.
 
+**Tipp:** Eine Datei eines Typs, den OpenWrite nicht liest — ein altes `.doc`, eine Tabelle, ein PDF, ein Bild — wird abgewiesen und der Dateityp wird benannt; das offene Dokument bleibt, wie es war. / A file of a type OpenWrite does not read — a legacy `.doc`, a spreadsheet, a PDF, an image — is turned away with the name of its type, and the open document stays as it was.
+
 ---
 
 ## Exportieren und drucken / Export and Print {#f-export-print}

@@ -1,5 +1,6 @@
 import type { DragEvent } from 'react';
 import type { Editor } from '@tiptap/react';
+import { isImportableFileName } from '../core/documentImport';
 
 /**
  * File-drop behavior of the canvas: supported documents import as new
@@ -22,7 +23,7 @@ export const dropFile = (
   if (event.defaultPrevented) return;
   const file = event.dataTransfer.files?.[0];
   if (!file) return;
-  if (/\.(md|markdown|txt|html?|docx|odt|json|owrite)$/i.test(file.name)) {
+  if (isImportableFileName(file.name)) {
     event.preventDefault();
     void onImportFile(file);
     return;

@@ -1,0 +1,26 @@
+{
+  "desktop": {
+    "documentText": "",
+    "status": "File type .doc is not supported",
+    "statusClipped": false,
+    "statusOverflowsViewport": false,
+    "overlapsMode": false,
+    "overlapsBadge": false,
+    "overflowX": false,
+    "lists": [],
+    "tables": 0,
+    "rules": 0
+  },
+  "phone": {
+    "documentText": "",
+    "status": "File type .doc is not supported",
+    "statusClipped": false,
+    "statusOverflowsViewport": false,
+    "overlapsMode": false,
+    "overlapsBadge": false,
+    "overflowX": false,
+    "lists": [],
+    "tables": 0,
+    "rules": 0
+  }
+}

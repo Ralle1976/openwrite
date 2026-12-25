@@ -6,6 +6,7 @@
 import type { TipTapNode } from '../types/document';
 import { marked } from 'marked';
 import { escapeHtml } from './htmlText';
+import { MAX_IMPORT_BYTES } from './documentImport';
 
 export interface DocParagraph {
   index: number;
@@ -30,6 +31,10 @@ export async function parseDocToParagraphs(
   onProgress?: (stage: string) => void
 ): Promise<DocParagraph[]> {
   const ext = file.name.toLowerCase().split('.').pop() ?? '';
+
+  if (file.size > MAX_IMPORT_BYTES) {
+    throw new Error('File too large');
+  }
 
   onProgress?.('loading');
 

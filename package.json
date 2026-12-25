@@ -35,6 +35,7 @@
     "test": "vitest run",
     "proof": "node scripts/visual-proof.mjs",
     "proof:imports": "node scripts/import-guard-proof.mjs",
+    "proof:importtypes": "node scripts/import-type-proof.mjs",
     "proof:library": "node scripts/library-proof.mjs",
     "proof:sanitizer": "node scripts/sanitizer-proof.mjs",
     "proof:break": "node scripts/page-break-proof.mjs",

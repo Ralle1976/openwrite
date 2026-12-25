@@ -32,6 +32,7 @@ export const enCore = {
   'status.importFailed': 'Import failed',
   'status.importInvalidJson': 'Invalid OpenWrite JSON',
   'status.importFileTooLarge': 'File too large',
+  'status.importUnsupportedType': 'File type {ext} is not supported',
   'status.exportedDocx': 'Exported .docx',
   'status.exportedOdt': 'Exported .odt',
   'status.exportedHtml': 'Exported .html',

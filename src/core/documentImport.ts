@@ -1,5 +1,6 @@
 import type { PageSetupLoss } from './importPageSetup';
 import type { DocumentComment, DocumentSource, OpenWriteSidecarDocument, PageSetup, TipTapNode } from '../types/document';
+import type { TranslationKey } from '../i18n/types';
 import { importHtmlDocument } from './htmlCodec';
 import { isImportableSidecarDoc, sanitizeImportedComments, sanitizeImportedSources } from './importGuards';
 import { importMarkdownDocument } from './markdown';
@@ -79,12 +80,53 @@ async function readSidecar(file: File, validateDoc: SidecarDocValidator): Promis
  */
 export const MAX_IMPORT_BYTES = 50 * 1024 * 1024;
 
+/** The file types the editor reads; the pickers and the drop zone offer exactly these. */
+export const IMPORT_EXTENSIONS = [
+  'docx',
+  'odt',
+  'md',
+  'markdown',
+  'txt',
+  'html',
+  'htm',
+  'json',
+  'owrite',
+] as const;
+
+/** The importable file types as the `accept` attribute of a file picker states them. */
+export const IMPORT_ACCEPT = IMPORT_EXTENSIONS.map((extension) => `.${extension}`).join(',');
+
+/** Whether a file of that name is of a type the editor reads. */
+export function isImportableFileName(name: string): boolean {
+  const lower = name.toLowerCase();
+  return IMPORT_EXTENSIONS.some((extension) => lower.endsWith(`.${extension}`));
+}
+
+/**
+ * The translation key that names an import failure on the status line.
+ *
+ * The importer names a failure the same way in every language; the status
+ * line speaks of it in the words of the interface. A failure that has no key
+ * here is shown as it is.
+ */
+export const IMPORT_FAILURE_KEYS: Partial<Record<string, TranslationKey>> = {
+  'Invalid OpenWrite JSON': 'status.importInvalidJson',
+  'File too large': 'status.importFileTooLarge',
+  'Unsupported file type': 'status.importUnsupportedType',
+  'Import failed': 'status.importFailed',
+};
+
+/** The type of a file as the status line names it: its extension, or its whole name. */
+export function importTypeLabel(fileName: string): string {
+  return /\.[^.]+$/.exec(fileName)?.[0] ?? fileName;
+}
+
 /**
  * Read an imported file into editor-ready content.
  *
- * Supported formats: `.docx`, `.odt`, `.md`, `.html`/`.htm` and the
- * `.openwrite.json` sidecar. Unknown extensions and malformed payloads resolve
- * to an error outcome instead of throwing.
+ * Supported formats: `.docx`, `.odt`, `.md`, `.markdown`, `.txt`, `.html`,
+ * `.htm` and the `.json`/`.owrite` sidecar. A file of any other type resolves
+ * to an error outcome, as does a malformed payload.
  */
 export async function readImportedFile(
   file: File,
@@ -94,6 +136,12 @@ export async function readImportedFile(
 
   if (file.size > MAX_IMPORT_BYTES) {
     return { ok: false, error: 'File too large' };
+  }
+
+  // A type the editor cannot read would end up as Markdown: the bytes of a
+  // legacy Word file would push the open document away.
+  if (!isImportableFileName(lower)) {
+    return { ok: false, error: 'Unsupported file type' };
   }
 
   try {
@@ -134,7 +182,8 @@ export async function readImportedFile(
     }
 
     if (lower.endsWith('.json') || lower.endsWith('.owrite')) {
-      return readSidecar(file, validateDoc);
+      // Awaited, so that a validator that throws ends as an outcome too.
+      return await readSidecar(file, validateDoc);
     }
 
     if (lower.endsWith('.html') || lower.endsWith('.htm')) {

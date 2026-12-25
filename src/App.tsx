@@ -8,6 +8,7 @@ import { TableContextBar } from './components/TableContextBar';
 import { TopBar } from './components/TopBar';
 import { Workbench } from './components/Workbench';
 import { dispatchSuiteCommand } from './core/commands';
+import { IMPORT_ACCEPT } from './core/documentImport';
 import { useBandEditing } from './hooks/useBandEditing';
 import { useDocumentIO } from './hooks/useDocumentIO';
 import { useDocumentLibrary } from './hooks/useDocumentLibrary';
@@ -252,7 +253,7 @@ export const App: React.FC = () => {
       <input
         ref={session.paletteImportInputRef}
         type="file"
-        accept=".docx,.odt,.md,.markdown,.txt,.html,.htm,.json,.owrite"
+        accept={IMPORT_ACCEPT}
         style={{ display: 'none' }}
         onChange={(e) => {
           const file = e.target.files?.[0];

@@ -55,12 +55,39 @@ export function frontMatterOf(title: string | undefined): string | null {
   return `---\ntitle: ${value}\n---`;
 }
 
+/** The block between two rules at the start of a text. */
+const FRONT_MATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
+/** A `key:` or `key: value` line, the key plain or quoted. */
+const KEY_LINE_RE = /^(?:"[^"]*"|'[^']*'|[^-\s"'#?&*!|>%@`,[\]{}][^:]*):(?:\s|$)/;
+
+/**
+ * Whether a block between two rules is front matter.
+ *
+ * A rule is a thematic break too, and what stands between two of them belongs
+ * to the document: the block is front matter only when every line is a
+ * `key: value` pair, a comment, or — after a key — an indented continuation,
+ * and it holds at least one key.
+ */
+function isFrontMatter(block: string): boolean {
+  let keys = 0;
+  for (const line of block.split(/\r?\n/)) {
+    // A blank line or a comment says nothing either way, wherever it stands.
+    if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    if (KEY_LINE_RE.test(line)) {
+      keys += 1;
+    } else if (keys === 0 || !/^\s/.test(line)) {
+      return false;
+    }
+  }
+  return keys > 0;
+}
+
 /** The front matter of a Markdown text, with the title it carries. */
 export function readFrontMatter(markdown: string): { body: string; frontmatterTitle?: string } {
-  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!match) return { body: markdown };
-  const fm = match[1] ?? '';
-  const titleMatch = fm.match(/^title:\s*(?:"((?:[^"\\]|\\.)*)"|'([^']*)'|(.+?))\s*$/m);
+  const match = markdown.match(FRONT_MATTER_RE);
+  const fm = match?.[1] ?? '';
+  if (!match || !isFrontMatter(fm)) return { body: markdown };
+  const titleMatch = fm.match(/^(?:title|["']title["']):\s*(?:"((?:[^"\\]|\\.)*)"|'([^']*)'|(.+?))\s*$/m);
   const quoted = titleMatch?.[1] ?? titleMatch?.[2];
   const title = quoted !== undefined ? quoted.replace(/\\(["\\])/g, '$1') : titleMatch?.[3];
   return {

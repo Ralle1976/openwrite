@@ -32,6 +32,7 @@ export const deCore = {
   'status.importFailed': 'Import fehlgeschlagen',
   'status.importInvalidJson': 'Ungültiges OpenWrite-JSON',
   'status.importFileTooLarge': 'Datei zu groß',
+  'status.importUnsupportedType': 'Der Dateityp {ext} wird nicht unterstützt',
   'status.exportedDocx': '.docx exportiert',
   'status.exportedOdt': '.odt exportiert',
   'status.exportedHtml': '.html exportiert',

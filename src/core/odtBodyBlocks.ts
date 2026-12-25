@@ -114,6 +114,12 @@ export async function renderOdtTable(tableNode: XmlNode, ctx: OdtBlockContext): 
             innerParts.push(`<p${ctx.paragraphStyleAttr(child)}>${inner}</p>`);
           } else if (child.tag === 'text:list') {
             innerParts.push(await renderOdtList(child, ctx));
+          } else if (child.tag === 'table:table') {
+            innerParts.push(await renderOdtTable(child, ctx));
+          } else if (child.tag === 'draw:frame') {
+            // A picture anchored to the cell itself, outside every paragraph.
+            const picture = await ctx.renderInline([child]);
+            if (picture) innerParts.push(`<p>${picture}</p>`);
           }
         }
         cellHtmls.push(`<${tag}${colAttr}${rowAttr}${styleText}>${innerParts.join('') || '<p></p>'}</${tag}>`);

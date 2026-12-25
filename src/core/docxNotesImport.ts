@@ -7,7 +7,7 @@
  * `footnotes.xml` and `endnotes.xml` themselves and land as the trailing
  * section the editor knows.
  */
-import JSZip from 'jszip';
+import { loadArchiveByClaims } from './zipGuards';
 import { decodeHtmlEntities } from './htmlSanitizer';
 import type { FootnoteKind } from './footnotes';
 
@@ -22,7 +22,7 @@ const IMPORT_MARKER = /\[\[OW-(?:FN|EN):-?\d+\]\]/g;
 export async function applyDocxFootnoteMarkers(
   arrayBuffer: ArrayBuffer,
 ): Promise<ArrayBuffer | null> {
-  const zip = await JSZip.loadAsync(arrayBuffer);
+  const zip = await loadArchiveByClaims(arrayBuffer);
   const documentFile = zip.file('word/document.xml');
   if (!documentFile) return null;
   const documentXml = await documentFile.async('string');
@@ -129,7 +129,7 @@ async function readNotePart(
   arrayBuffer: ArrayBuffer,
   part: string,
 ): Promise<Map<string, string[]>> {
-  const zip = await JSZip.loadAsync(arrayBuffer);
+  const zip = await loadArchiveByClaims(arrayBuffer);
   const file = zip.file(part);
   if (!file) return new Map();
   const xml = await file.async('string');
