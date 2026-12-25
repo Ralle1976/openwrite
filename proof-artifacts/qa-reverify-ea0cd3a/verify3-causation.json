@@ -1,0 +1,19 @@
+{
+  "withRule": {
+    "found": true,
+    "tableWidth": 964,
+    "pageWidth": 641,
+    "overflowsBy": 324,
+    "cellMinWidth": "96px",
+    "tableLayout": "auto"
+  },
+  "withoutRule": {
+    "found": true,
+    "tableWidth": 641,
+    "pageWidth": 641,
+    "overflowsBy": 0,
+    "cellMinWidth": "0px",
+    "tableLayout": "auto"
+  },
+  "runtimeErrors": []
+}

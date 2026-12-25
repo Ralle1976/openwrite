@@ -17,3 +17,4 @@ Echte lokale Pfade (absolut, `/home/…`, `C:\…`, `NVME2M_…`), interne Hostn
 |---|---|
 | `qa-dark-mode.md` | Dark-Mode / `prefers-color-scheme: dark` Token- und Kontrast-Nachweis (Batch #3) |
 | `qa-export-tables.md` | Export-Round-Trip und Tabellenrechnung (Batch #21–#30) |
+| `qa-reverify-ea0cd3a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #21–#30 (Merge-Commit `ea0cd3a`, PR #43) |
