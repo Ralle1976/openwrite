@@ -39,6 +39,7 @@ export const enTable = {
   'tableBar.colourYellow': 'Yellow',
   'tableBar.colourBlue': 'Blue',
   'tableBar.colourViolet': 'Violet',
+  'tableBar.colourRed': 'Red',
   'tableBar.padding': 'Cell padding',
   'tableBar.widthTitle': 'Column width',
   'tableBar.columnWidth': 'Column width',

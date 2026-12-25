@@ -248,4 +248,28 @@ describe('Pagination engine (AT-5)', () => {
     expect(pages).toHaveLength(1);
     expect(pages[0].htmlBlocks).toEqual(['<p>Stays.</p>']);
   });
+
+  it('counts words and characters across table cells without gluing neighbouring cells (#33)', () => {
+    const cell = (text: string): TipTapNode => ({
+      type: 'tableCell',
+      content: [{ type: 'paragraph', content: [{ type: 'text', text }] }],
+    });
+    const tableDoc: TipTapNode = {
+      type: 'doc',
+      content: [
+        {
+          type: 'table',
+          content: [
+            { type: 'tableRow', content: [cell('alpha'), cell('beta')] },
+            { type: 'tableRow', content: [cell('gamma'), cell('delta')] },
+          ],
+        },
+      ],
+    };
+
+    const metrics = computeDocumentMetrics(tableDoc);
+    expect(metrics.words).toBe(4);
+    expect(metrics.paragraphs).toBe(4);
+    expect(metrics.charactersNoSpaces).toBe('alphabetagammadelta'.length);
+  });
 });

@@ -35,6 +35,7 @@ export function useWorkbenchState() {
 
   const [activeHeadingIndex, setActiveHeadingIndex] = useState(0);
   const [zoom, setZoom] = useState(100);
+  const [fitScale, setFitScale] = useState(1);
   const [starterDismissed, setStarterDismissed] = useState(false);
   const [cleanExport, setCleanExport] = useState(false);
   const [currentPreviewPage, setCurrentPreviewPage] = useState(1);
@@ -126,6 +127,8 @@ export function useWorkbenchState() {
     setActiveHeadingIndex,
     zoom,
     setZoom,
+    fitScale,
+    setFitScale,
     starterDismissed,
     setStarterDismissed,
     cleanExport,

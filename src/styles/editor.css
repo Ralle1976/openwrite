@@ -7,7 +7,8 @@
   flex: 1;
   overflow-x: auto;
   overflow-y: auto;
-  padding: var(--ow-canvas-pad-top) var(--ow-canvas-pad-x) 56px;
+  padding: var(--ow-canvas-pad-top) var(--ow-canvas-pad-x) 72px;
+  scroll-padding-bottom: calc(var(--ow-statusbar-h, 30px) + 72px);
   background: var(--ow-canvas);
 }
 

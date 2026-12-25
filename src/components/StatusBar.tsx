@@ -23,6 +23,7 @@ export interface StatusBarProps {
   statsOpen?: boolean;
   onToggleStats?: () => void;
   zoom: number;
+  fitScale?: number;
   onZoomChange: (zoom: number) => void;
   statusMessage: string;
 }
@@ -46,6 +47,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   statsOpen,
   onToggleStats,
   zoom,
+  fitScale = 1,
   onZoomChange,
   statusMessage,
 }) => {
@@ -251,11 +253,22 @@ export const StatusBar: React.FC<StatusBarProps> = ({
             value={zoom}
             onChange={(e) => onZoomChange(Number(e.target.value))}
             aria-label={t('statusBar.zoomAriaLabel')}
+            title={
+              fitScale < 0.995
+                ? tWith('statusBar.zoomFitTooltip', {
+                    effective: Math.round(zoom * fitScale),
+                    zoom,
+                  })
+                : undefined
+            }
           >
-            <option value={90}>90%</option>
-            <option value={100}>100%</option>
-            <option value={110}>110%</option>
-            <option value={125}>125%</option>
+            {ZOOM_STEPS.map((step) => (
+              <option key={step} value={step}>
+                {fitScale < 0.995
+                  ? `${Math.round(step * fitScale)}% (${t('statusBar.zoomFit')})`
+                  : `${step}%`}
+              </option>
+            ))}
           </select>
           <button
             type="button"

@@ -1,4 +1,4 @@
-import React, { useEffect, useReducer } from 'react';
+import React, { useEffect, useReducer, useRef } from 'react';
 import type { Editor } from '@tiptap/react';
 import { CellSelection } from '@tiptap/pm/tables';
 import {
@@ -79,9 +79,38 @@ function useEditorRefresh(editor: Editor | null): void {
  */
 export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabled, textWidthMm }) => {
   const { t } = useI18n();
+  const barRef = useRef<HTMLDivElement>(null);
   useEditorRefresh(editor);
 
-  if (!editor || !editor.isActive('table')) return null;
+  const inTable = Boolean(editor && editor.isActive('table'));
+
+  useEffect(() => {
+    if (!editor || !inTable) return;
+    const ensureCaretVisible = () => {
+      requestAnimationFrame(() => {
+        const bar = barRef.current;
+        if (!bar || editor.isDestroyed) return;
+        const { node } = editor.view.domAtPos(editor.state.selection.from);
+        const el = node instanceof HTMLElement ? node : node.parentElement;
+        const cell = el?.closest('td, th');
+        const scrollEl = cell?.closest('.ow-canvas-scroll');
+        if (!cell || !scrollEl) return;
+        const cellRect = cell.getBoundingClientRect();
+        const barRect = bar.getBoundingClientRect();
+        const overlap = cellRect.bottom - (barRect.top - 6);
+        if (overlap > 0) {
+          scrollEl.scrollTop += overlap;
+        }
+      });
+    };
+    ensureCaretVisible();
+    editor.on('selectionUpdate', ensureCaretVisible);
+    return () => {
+      editor.off('selectionUpdate', ensureCaretVisible);
+    };
+  }, [editor, inTable]);
+
+  if (!editor || !inTable) return null;
 
   const canMerge = hasCellSelection(editor);
   const canSplit = editor.can().splitCell();
@@ -92,7 +121,7 @@ export const TableContextBar: React.FC<TableContextBarProps> = ({ editor, disabl
   };
 
   return (
-    <div className="ow-table-bar" role="toolbar" aria-label={t('tableBar.ariaLabel')}>
+    <div ref={barRef} className="ow-table-bar" role="toolbar" aria-label={t('tableBar.ariaLabel')}>
       <div className="ow-table-bar-group">
         <button
           type="button"

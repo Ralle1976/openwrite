@@ -33,6 +33,8 @@ interface WriteSheetProps {
   onOpenPageSetup?: () => void;
   /** Updates left/right page margins when dragging the ruler handles. */
   onMarginsChange?: (leftMm: number, rightMm: number) => void;
+  /** Reports the automatic fit-to-width scale factor whenever it changes. */
+  onFitScaleChange?: (fitScale: number) => void;
 }
 
 interface SheetMetrics {
@@ -69,6 +71,7 @@ export const WriteSheet: React.FC<WriteSheetProps> = ({
   showRuler = true,
   onOpenPageSetup,
   onMarginsChange,
+  onFitScaleChange,
 }) => {
   const sheetRef = useRef<HTMLDivElement>(null);
   const bandContext: HeaderFooterContext = {
@@ -118,6 +121,9 @@ export const WriteSheet: React.FC<WriteSheetProps> = ({
     metrics.naturalWidth > metrics.availableWidth
       ? metrics.availableWidth / metrics.naturalWidth
       : 1;
+  useEffect(() => {
+    onFitScaleChange?.(fitScale);
+  }, [fitScale, onFitScaleChange]);
   const scale = (zoom / 100) * fitScale;
   // On a narrow screen the sheet uses the whole canvas, so only the zoom
   // scales it. The scale container must not keep the paper width: the sheet's

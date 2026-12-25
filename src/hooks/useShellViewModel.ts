@@ -73,6 +73,7 @@ export function useShellViewModel({
       statsOpen: workbenchState.showStatsDrawer,
       onToggleStats: () => workbenchState.setShowStatsDrawer((v) => !v),
       zoom: workbenchState.zoom,
+      fitScale: session.mode === 'write' ? workbenchState.fitScale : 1,
       onZoomChange: workbenchState.setZoom,
       statusMessage: session.statusMessage,
     },

@@ -1,10 +1,63 @@
-/* Margin note touch targets at phone width */
-/* Touch targets of the margin notes at phone width */
-@media (max-width: 768px) {
+/* Touch targets on phones, tablets and coarse-pointer devices */
+@media (max-width: 900px), (pointer: coarse) {
+  .ow-topbar .ow-btn,
+  .ow-segmented-btn,
+  .ow-locale-btn,
+  .ow-topbar-actions .ow-select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .ow-ribbon-tab {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ow-table-bar .ow-tool-btn {
+    min-height: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 6px;
+  }
+
+  .ow-table-menu-grid,
+  .ow-table-menu-grid-colors {
+    grid-template-columns: repeat(7, 44px);
+    max-width: calc(100vw - 32px);
+  }
+
+  .ow-table-swatch {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ow-export-item {
+    min-height: 44px;
+    height: auto;
+    padding: 8px 12px;
+  }
+
+  .ow-starter-chip {
+    min-height: 44px;
+    height: auto;
+    padding: 6px 12px;
+  }
+
+  .ow-starter-dismiss {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   .ow-comment-actions .ow-btn {
     min-height: 44px;
     min-width: 44px;
   }
+
   .ow-comment-composer-actions .ow-btn {
     min-height: 44px;
   }

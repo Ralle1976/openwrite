@@ -156,7 +156,7 @@ async function main() {
     );
 
     // --- A Word file with its own header ----------------------------------
-    const docxBytes = await downloadExport(page, 'Export .docx', 'page-setup.docx');
+    const docxBytes = await downloadExport(page, 'Word (.docx)', 'page-setup.docx');
     const wordBytes = await buildWordFile(docxBytes);
     const wordPath = path.join(os.tmpdir(), 'page-setup-word.docx');
     fs.writeFileSync(wordPath, wordBytes);

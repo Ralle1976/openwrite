@@ -135,10 +135,10 @@
 
 @media (max-width: 768px) {
   .ow-table-bar .ow-tool-btn {
-    min-height: 34px;
-    height: 34px;
-    min-width: 28px;
-    padding: 0 4px;
+    min-height: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 6px;
   }
 }
 

@@ -58,6 +58,7 @@ export function useWorkbenchViewModel({
     title: session.title,
     author: session.author,
     zoom: workbenchState.zoom,
+    onFitScaleChange: workbenchState.setFitScale,
     pageSetup: session.pageSetup,
     pageDimensions: presentation.pageDimensions,
     sheetPaddingStyle: presentation.sheetPaddingStyle,

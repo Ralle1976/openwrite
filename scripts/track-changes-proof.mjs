@@ -190,7 +190,7 @@ async function main() {
     await page.keyboard.press('Delete');
     await page.waitForTimeout(400);
 
-    const docxPath = await downloadExport(page, 'Export .docx', 'track-changes.docx');
+    const docxPath = await downloadExport(page, 'Word (.docx)', 'track-changes.docx');
     const docxZip = await JSZip.loadAsync(fs.readFileSync(docxPath));
     const documentXml = await docxZip.file('word/document.xml').async('string');
     check(documentXml.includes('<w:ins '), 'the Word export carries no insertion');

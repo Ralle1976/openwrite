@@ -126,7 +126,7 @@ async function main() {
     await loadTemplate(page, 'Technical Specification');
 
     // --- The Word file with its named styles -------------------------------
-    const docxBytes = await downloadExport(page, 'Export .docx', 'style-import.docx');
+    const docxBytes = await downloadExport(page, 'Word (.docx)', 'style-import.docx');
     const styledBytes = await buildStyledWordFile(docxBytes);
     const styledPath = path.join(os.tmpdir(), 'style-import-word.docx');
     fs.writeFileSync(styledPath, styledBytes);
