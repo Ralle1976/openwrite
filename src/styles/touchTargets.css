@@ -8,12 +8,77 @@
     min-width: 44px;
   }
 
+  .ow-title-input {
+    min-height: 44px;
+    height: 44px;
+  }
+
   .ow-ribbon-tab {
     min-height: 44px;
     min-width: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .ow-ribbon-collapse-btn {
+    min-width: 44px;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .ow-ribbon .ow-tool-btn,
+  .ow-ribbon .ow-align-btn,
+  .ow-ribbon-status-pill {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ow-ribbon .ow-tool-btn-sm,
+  .ow-ribbon .ow-ribbon-text-btn,
+  .ow-ribbon .ow-style-tile {
+    height: auto;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .ow-ribbon .ow-style-more-btn,
+  .ow-ribbon .ow-style-clear-btn {
+    min-width: 44px !important;
+    width: 44px;
+    min-height: 44px !important;
+    height: 44px !important;
+  }
+
+  .ow-typography-select,
+  .ow-ribbon .ow-ribbon-select,
+  .ow-ribbon .ow-select {
+    min-height: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .ow-color-field {
+    min-width: 44px;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .ow-color-input {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ow-find-bar .ow-btn,
+  .ow-find-bar .ow-tool-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .ow-find-bar .ow-find-input {
+    min-height: 44px;
   }
 
   .ow-table-bar .ow-tool-btn {
@@ -80,6 +145,14 @@
   .ow-status-link {
     display: inline-flex;
     align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ow-status-metrics-btn,
+  .ow-status-proofing-btn,
+  .ow-status-zoom-btn,
+  .ow-statusbar .ow-select {
     min-width: 44px;
     min-height: 44px;
   }

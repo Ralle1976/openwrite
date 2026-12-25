@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, ChevronUp, X, Search, Type } from 'lucide-react';
+import { ChevronDown, ChevronUp, Search, Type } from 'lucide-react';
 
 export type FindMode = 'plain' | 'regex' | 'word';
 
@@ -13,8 +13,6 @@ interface SuiteFindOptionsProps {
   activeMatch: number;
   onNext: () => void;
   onPrev: () => void;
-  onReplace?: () => void;
-  onReplaceAll?: () => void;
   matchCaseTitle?: string;
   previousTitle?: string;
   previousAriaLabel?: string;
@@ -36,8 +34,6 @@ export const SuiteFindOptions: React.FC<SuiteFindOptionsProps> = ({
   activeMatch,
   onNext,
   onPrev,
-  onReplace,
-  onReplaceAll,
   matchCaseTitle = 'Match Case',
   previousTitle = 'Previous Match (Shift+Enter)',
   previousAriaLabel = 'Previous match',
@@ -116,41 +112,6 @@ export const SuiteFindOptions: React.FC<SuiteFindOptionsProps> = ({
         aria-label={nextAriaLabel}
       >
         <ChevronDown size={14} />
-      </button>
-
-      {onReplace && (
-        <>
-          <button
-            type="button"
-            className="ow-btn"
-            disabled={matchCount <= 0}
-            onClick={onReplace}
-            aria-label="Replace current match"
-          >
-            Replace
-          </button>
-          {onReplaceAll && (
-            <button
-              type="button"
-              className="ow-btn"
-              disabled={matchCount <= 0}
-              onClick={onReplaceAll}
-              aria-label="Replace all matches"
-            >
-              All
-            </button>
-          )}
-        </>
-      )}
-
-      <button
-        type="button"
-        className="ow-tool-btn"
-        onClick={() => {}} // onClose handled by parent
-        title="Close (Esc)"
-        aria-label="Close find and replace"
-      >
-        <X size={14} />
       </button>
     </div>
   );
