@@ -118,7 +118,7 @@ function serializeImage(node: TipTapNode): string {
 }
 
 /** Blocks a quote or a list item writes with their own lines instead of as plain text. */
-const LINE_BLOCKS = new Set(['image', 'blockquote', 'bulletList', 'orderedList', 'taskList']);
+const LINE_BLOCKS = new Set(['image', 'blockquote', 'bulletList', 'orderedList', 'taskList', 'codeBlock', 'table']);
 
 /**
  * The document a block is written from: a table of contents reads its headings,
@@ -139,7 +139,8 @@ function serializeList(
   return items
     .map((item, idx) => {
       const checked = Boolean(item.attrs?.checked);
-      const marker = ordered ? `${idx + 1}. ` : '- ';
+      const startNum = ordered ? Number(node.attrs?.start ?? 1) : 1;
+      const marker = ordered ? `${startNum + idx}. ` : '- ';
       const prefix = task ? `${marker}[${checked ? 'x' : ' '}] ` : marker;
       // What lies inside an item lines up under its marker, where CommonMark looks for it: a
       // line that starts left of it is read as a sibling of the list. The checkbox is text to
@@ -147,17 +148,28 @@ function serializeList(
       const content = ' '.repeat(marker.length);
 
       const lines: string[] = [];
+      let lastWasList = false;
       (item.content ?? []).forEach((child, childIdx) => {
+        // A block after a nested list inside the same item needs a separating
+        // blank line, otherwise CommonMark reads it as a lazy continuation of
+        // the nested list instead of a sibling block of the outer item.
+        if (lastWasList && child.type !== 'paragraph' && !LINE_BLOCKS.has(child.type)) {
+          lines.push('');
+        }
         if (child.type === 'paragraph') {
+          if (lastWasList) lines.push('');
           const line = serializeInline(child.content);
           lines.push(`${childIdx === 0 ? prefix : content}${line}`);
+          lastWasList = false;
         } else if (LINE_BLOCKS.has(child.type)) {
           // The fallback below reads text only; an image keeps its caption in attrs.
           const [first, ...rest] = (serializeBlock(child, scope) ?? '').split('\n');
           lines.push(`${childIdx === 0 ? prefix : content}${first}`);
           lines.push(...rest.map((line) => content + line));
+          lastWasList = true;
         } else {
           lines.push(`${content}${extractPlainText(child, { finalText: true })}`);
+          lastWasList = false;
         }
       });
       return lines.join('\n');

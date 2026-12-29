@@ -354,4 +354,60 @@
     min-height: 44px;
     height: auto;
   }
+
+  /* Document task-list checkbox: true >=44x44px touch target inside the editor sheet */
+  .ow-prose.ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox'],
+  .ow-prose.ProseMirror ul[data-type='taskList'] li > input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ow-prose.ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox']::before,
+  .ow-prose.ProseMirror ul[data-type='taskList'] li > input[type='checkbox']::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--ow-border-strong);
+    border-radius: 4px;
+    background: var(--ow-paper);
+    box-sizing: border-box;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .ow-prose.ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox']:checked::before,
+  .ow-prose.ProseMirror ul[data-type='taskList'] li > input[type='checkbox']:checked::before {
+    background: var(--ow-accent);
+    border-color: var(--ow-accent);
+  }
+
+  /* WriteSheet fit-scale compensation: touch targets inside the scaled sheet
+     must stay >=44x44px effective even when fitScale < 1 (tablet 0.695/0.811). */
+  .ow-sheet-scale [class*='band-half'],
+  .ow-sheet-scale .ow-band-half {
+    min-height: max(44px, calc(44px / var(--ow-sheet-fit-scale, 1)));
+    min-width: max(44px, calc(44px / var(--ow-sheet-fit-scale, 1)));
+    line-height: normal;
+  }
+
+  .ow-sheet-scale button,
+  .ow-sheet-scale .ow-btn,
+  .ow-sheet-scale .ow-tool-btn,
+  .ow-sheet-scale input,
+  .ow-sheet-scale select {
+    min-height: max(44px, calc(44px / var(--ow-sheet-fit-scale, 1)));
+    min-width: max(44px, calc(44px / var(--ow-sheet-fit-scale, 1)));
+  }
 }

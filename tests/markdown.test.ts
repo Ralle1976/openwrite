@@ -106,3 +106,113 @@ author: Engineering
     expect(fromFilename.title).toBe('meeting-notes');
   });
 });
+describe('QA-Batch #72-#76 list-in-list markdown export fidelity', () => {
+  it('#72 keeps a code block inside a list item fenced', () => {
+    const doc: TipTapNode = {
+      type: 'doc',
+      content: [{
+        type: 'orderedList',
+        attrs: { start: 1 },
+        content: [{
+          type: 'listItem',
+          content: [
+            { type: 'paragraph', content: [{ type: 'text', text: 'intro' }] },
+            {
+              type: 'codeBlock',
+              attrs: { language: 'bash' },
+              content: [{ type: 'text', text: 'npm run test\nnpm run build\n' }],
+            },
+          ],
+        }],
+      }],
+    };
+    const md = jsonToMarkdown(doc);
+    expect(md).toContain('1. intro');
+    expect(md).toContain('   ```bash');
+    expect(md).toContain('   npm run test');
+    expect(md).toContain('   npm run build');
+    expect(md).toContain('   ```');
+  });
+
+  it('#73 keeps a table inside a list item as GFM pipe table', () => {
+    const cell = (text: string) => ({ type: 'tableCell', content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] });
+    const doc: TipTapNode = {
+      type: 'doc',
+      content: [{
+        type: 'bulletList',
+        content: [{
+          type: 'listItem',
+          content: [{
+            type: 'table',
+            content: [
+              { type: 'tableRow', content: [{ type: 'tableHeader', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'A' }] }] }, { type: 'tableHeader', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'B' }] }] }] },
+              { type: 'tableRow', content: [cell('1'), cell('2')] },
+            ],
+          }],
+        }],
+      }],
+    };
+    const md = jsonToMarkdown(doc);
+    expect(md).toContain('| A | B |');
+    expect(md).toContain('| --- | --- |');
+    expect(md).toContain('| 1 | 2 |');
+  });
+
+  it('#74 preserves the ordered-list start attribute', () => {
+    const doc: TipTapNode = {
+      type: 'doc',
+      content: [{
+        type: 'orderedList',
+        attrs: { start: 5 },
+        content: [
+          { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'fifth' }] }] },
+          { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'sixth' }] }] },
+        ],
+      }],
+    };
+    const md = jsonToMarkdown(doc);
+    expect(md).toContain('5. fifth');
+    expect(md).toContain('6. sixth');
+    expect(md).not.toContain('1. fifth');
+  });
+
+  it('#75 separates a paragraph after a nested list with a blank line', () => {
+    const doc: TipTapNode = {
+      type: 'doc',
+      content: [{
+        type: 'bulletList',
+        content: [{
+          type: 'listItem',
+          content: [
+            { type: 'paragraph', content: [{ type: 'text', text: 'outer' }] },
+            { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'nested' }] }] }] },
+            { type: 'paragraph', content: [{ type: 'text', text: 'after nested' }] },
+          ],
+        }],
+      }],
+    };
+    const md = jsonToMarkdown(doc);
+    expect(md).toContain('- outer');
+    expect(md).toContain('  - nested');
+    expect(md).toMatch(/  - nested\n\n  after nested/);
+  });
+
+  it('#76 keeps an empty item holding only a nested list as a list item', () => {
+    const doc: TipTapNode = {
+      type: 'doc',
+      content: [{
+        type: 'orderedList',
+        attrs: { start: 1 },
+        content: [
+          { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'one' }] }] },
+          { type: 'listItem', content: [{ type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'sub' }] }] }] }] },
+          { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'three' }] }] },
+        ],
+      }],
+    };
+    const md = jsonToMarkdown(doc);
+    expect(md).toContain('1. one');
+    expect(md).toContain('2. - sub');
+    expect(md).toContain('3. three');
+  });
+});
