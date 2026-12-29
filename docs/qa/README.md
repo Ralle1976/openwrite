@@ -19,3 +19,6 @@ Echte lokale Pfade (absolut, `/home/…`, `C:\…`, `NVME2M_…`), interne Hostn
 | `qa-export-tables.md` | Export-Round-Trip und Tabellenrechnung (Batch #21–#30) |
 | `qa-reverify-ea0cd3a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #21–#30 (Merge-Commit `ea0cd3a`, PR #43) |
 | `qa-security-batch-69-70.md` | Security-Hardening-Batch #69 & #70 (Sidecar-URL-Sanitizing & Build-CSP) |
+| `qa-reverify-034a59a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #44–#53 (Merge-Commit `034a59a`, PR #55) |
+| `qa-batch-71.md` | Batch #71: Nested ordered lists indent by marker width + drop unused indent param |
+| `qa-reverify-e1b7f2b.md` | Re-Verify & Full-Workflow-Audit nach den Batches #69/#70 & #71 (Merge-Commit `e1b7f2b`, Issues #72–#78) |
