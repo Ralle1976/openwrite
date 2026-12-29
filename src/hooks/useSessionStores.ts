@@ -1,5 +1,6 @@
 import { useMemo, type Dispatch, type RefObject, type SetStateAction } from 'react';
 import { createLocalSessionStore, type LocalSessionStore } from '../core/sessionStore';
+import { guardSessionDocStore } from '../core/sessionHydration';
 import {
   DEFAULT_COMMENTS,
   DEFAULT_DOCUMENT_CONTENT,
@@ -40,11 +41,13 @@ export function useSessionStores(
 ): SessionStores {
   const docStore = useMemo(
     () =>
-      createLocalSessionStore<unknown>({
-        key: DOCUMENT_KEY,
-        fallback: DEFAULT_DOCUMENT_CONTENT,
-        onQuotaError: () => setStatusMessage(translateRef.current('status.autosaveUnavailable')),
-      }),
+      guardSessionDocStore(
+        createLocalSessionStore<unknown>({
+          key: DOCUMENT_KEY,
+          fallback: DEFAULT_DOCUMENT_CONTENT,
+          onQuotaError: () => setStatusMessage(translateRef.current('status.autosaveUnavailable')),
+        }),
+      ),
     [],
   );
 

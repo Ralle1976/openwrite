@@ -9,6 +9,8 @@ import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 
 import type { LocalSessionStore } from '../core/sessionStore';
+import { IMAGE_DROP_EXTENSION_RE, sanitizeHtmlUrl } from '../core/htmlSanitizer';
+import { SidecarDepthError } from '../core/importGuards';
 import { findActiveHeadingIndexFromDoc } from '../core/metrics';
 import { DEFAULT_PAGE_SETUP } from '../core/pageSetup';
 import { useI18n } from '../i18n/context';
@@ -33,10 +35,18 @@ import { Subscript } from '../extensions/subscript';
 import { Superscript } from '../extensions/superscript';
 import type { DocumentSource, PageSetup, TipTapNode } from '../types/document';
 
-const ACCEPTED_DROP_IMAGE_RE = /\.(png|jpe?g|webp|gif)$/i;
-
 /** The autosave waits for a short pause in typing before it writes. */
 const AUTOSAVE_DEBOUNCE_MS = 400;
+
+/** TipTap Link extension constrained to OpenWrite's URL-scheme allowlist. */
+export function createLinkExtension() {
+  const isAllowed = (url: string) => Boolean(url && sanitizeHtmlUrl(url, false));
+  return Link.configure({
+    openOnClick: false,
+    isAllowedUri: (url) => isAllowed(url),
+    shouldAutoLink: (url) => isAllowed(url),
+  });
+}
 
 interface DocumentEditorArgs {
   content: TipTapNode;
@@ -88,6 +98,8 @@ export function useDocumentEditor({
   // the decoration without recreating the editor (the W1 i18n seam).
   const placeholderRef = useRef(t('editor.placeholder'));
   placeholderRef.current = t('editor.placeholder');
+  const unsupportedImageRef = useRef(t('status.unsupportedImage'));
+  unsupportedImageRef.current = t('status.unsupportedImage');
 
   // The autosave is debounced: typing a word writes the document once
   // instead of once per keystroke.
@@ -107,7 +119,13 @@ export function useDocumentEditor({
     // A skipped write is silent: nothing was stored, so the status note must
     // not claim a save, and the standing note of the keeping stays.
     if (result.kept === false) return;
-    setStatusMessage(result.ok ? t('status.saved') : t('status.autosaveUnavailable'));
+    setStatusMessage(
+      result.ok
+        ? t('status.saved')
+        : result.error instanceof SidecarDepthError
+          ? t('status.importTooDeep')
+          : t('status.autosaveUnavailable'),
+    );
   }, [docStore, setStatusMessage, t]);
 
   const flushSaveRef = useRef(flushSave);
@@ -126,7 +144,7 @@ export function useDocumentEditor({
         TableRow,
         TableHeader,
         TableCell,
-        Link.configure({ openOnClick: false }),
+        createLinkExtension(),
         CommentMark,
         ImageBlock,
         SignatureBlock.configure({
@@ -166,34 +184,48 @@ export function useDocumentEditor({
         spellcheck: 'true',
       },
       handlePaste: (view, event) => {
-        const files = Array.from(event.clipboardData?.files ?? []).filter((file) =>
-          file.type.startsWith('image/'),
+        const files = Array.from(event.clipboardData?.files ?? []).filter(
+          (file) => file.type.startsWith('image/') || IMAGE_DROP_EXTENSION_RE.test(file.name),
         );
         if (files.length === 0) return false;
         const imageFile = files[0];
         const reader = new FileReader();
         reader.onload = () => {
+          if (view.isDestroyed) return;
           const src = typeof reader.result === 'string' ? reader.result : '';
-          if (!src || view.isDestroyed) return;
+          if (!src) {
+            setStatusMessage(unsupportedImageRef.current);
+            return;
+          }
           const alt = imageFile.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-          editorRef.current?.chain().focus().setImageBlock({ src, alt, width: 75 }).run();
+          const inserted = editorRef.current?.chain().focus().setImageBlock({ src, alt, width: 75 }).run();
+          if (!inserted) {
+            setStatusMessage(unsupportedImageRef.current);
+          }
         };
         reader.readAsDataURL(imageFile);
         return true;
       },
       handleDrop: (view, event) => {
         const files = Array.from(event.dataTransfer?.files ?? []).filter(
-          (file) => file.type.startsWith('image/') || ACCEPTED_DROP_IMAGE_RE.test(file.name),
+          (file) => file.type.startsWith('image/') || IMAGE_DROP_EXTENSION_RE.test(file.name),
         );
         if (files.length === 0) return false;
         event.preventDefault();
         const imageFile = files[0];
         const reader = new FileReader();
         reader.onload = () => {
+          if (view.isDestroyed) return;
           const src = typeof reader.result === 'string' ? reader.result : '';
-          if (!src || view.isDestroyed) return;
+          if (!src) {
+            setStatusMessage(unsupportedImageRef.current);
+            return;
+          }
           const alt = imageFile.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-          editorRef.current?.chain().focus().setImageBlock({ src, alt, width: 75 }).run();
+          const inserted = editorRef.current?.chain().focus().setImageBlock({ src, alt, width: 75 }).run();
+          if (!inserted) {
+            setStatusMessage(unsupportedImageRef.current);
+          }
         };
         reader.readAsDataURL(imageFile);
         return true;

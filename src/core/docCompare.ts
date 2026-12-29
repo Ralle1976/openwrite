@@ -7,7 +7,7 @@ import type { TipTapNode } from '../types/document';
 import { marked } from 'marked';
 import { importHtmlDocument, sanitizeImportedHtml } from './htmlCodec';
 import { escapeHtml } from './htmlText';
-import { isImportableSidecarDoc } from './importGuards';
+import { isImportableSidecarDoc, sanitizeSidecarDoc } from './importGuards';
 import { readFrontMatter } from './markdownEscape';
 import { MAX_IMPORT_BYTES, decodeTextPayload } from './textPayload';
 
@@ -85,8 +85,14 @@ export async function parseDocToParagraphs(
       throw new Error('Invalid OpenWrite JSON');
     }
     if (!isImportableSidecarDoc(parsed?.doc)) throw new Error('Invalid OpenWrite JSON');
+    let safeDoc: TipTapNode;
+    try {
+      safeDoc = sanitizeSidecarDoc(parsed.doc as TipTapNode);
+    } catch {
+      throw new Error('Invalid OpenWrite JSON');
+    }
     onProgress?.('parsing');
-    return extractParagraphs(parsed.doc as TipTapNode);
+    return extractParagraphs(safeDoc);
   }
 
   throw new Error('Unsupported file format for comparison');

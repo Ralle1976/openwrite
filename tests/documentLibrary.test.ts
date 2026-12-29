@@ -2,13 +2,16 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   MAX_ENTRY_DOC_CHARS,
   MAX_LIBRARY_ENTRIES,
+  createLibraryEntry,
   createLibraryStore,
   normalizeLibraryEntries,
 } from '../src/core/documentLibrary';
+import { SidecarDepthError } from '../src/core/importGuards';
 import type { LibraryEntry } from '../src/core/documentLibrary';
 import type { AsyncKeyValueBackend } from '../src/core/sessionStore';
 import { KEEP_SETTING_KEY } from '../src/core/keepSetting';
 import { DEFAULT_PAGE_SETUP } from '../src/core/pageSetup';
+import type { TipTapNode } from '../src/types/document';
 
 /** A backend that never touches a browser: a map behind get and set. */
 const memoryBackend = (): AsyncKeyValueBackend => {
@@ -100,5 +103,36 @@ describe('createLibraryStore', () => {
     await store.save([entry({ id: 'lib-5' })]);
     const after = await store.load();
     expect(after.value.map((e) => e.id)).toEqual(['lib-5']);
+  });
+
+  it('rejects documents nested deeper than 64 levels (33+ list levels) on save instead of silently dropping on load (#69 R3)', async () => {
+    keepOn();
+    let list: TipTapNode = {
+      type: 'paragraph',
+      content: [{ type: 'text', text: 'Deep list item' }],
+    };
+    for (let i = 0; i < 33; i += 1) {
+      list = { type: 'bulletList', content: [{ type: 'listItem', content: [list] }] };
+    }
+    const deepDoc: TipTapNode = { type: 'doc', content: [list] };
+
+    expect(() =>
+      createLibraryEntry({
+        title: 'Nested Lists',
+        doc: deepDoc,
+        comments: [],
+        pageSetup: DEFAULT_PAGE_SETUP,
+        sources: [],
+        wordCount: 3,
+      }),
+    ).toThrow(SidecarDepthError);
+
+    const backend = memoryBackend();
+    const store = createLibraryStore(backend);
+    const saved = await store.save([entry({ id: 'lib-deep', doc: deepDoc })]);
+    expect(saved.ok).toBe(false);
+    expect(saved.error).toBeInstanceOf(SidecarDepthError);
+    const loaded = await store.load();
+    expect(loaded.value).toEqual([]);
   });
 });

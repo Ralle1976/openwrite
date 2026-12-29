@@ -13,7 +13,7 @@ const CANONICAL_MARKUP = new RegExp(`^(?:[^<]|<\\/[a-z][a-z0-9-]*>|${TAG_SOURCE}
 
 const SCRIPT_SCHEME = /^[\u0000-\u0020]*(?:javascript|vbscript):/i;
 const DATA_SCHEME = /^[\u0000-\u0020]*data:/i;
-const DATA_IMAGE = /^data:image\/(?:png|jpeg|jpg|gif|webp|bmp);base64,[a-z0-9+/=]+$/i;
+const DATA_IMAGE = /^data:image\/(?:png|jpeg|jpg|gif|webp|bmp|avif);base64,[a-z0-9+/=]+$/i;
 const LOADING_CSS = /url\s*\(|image-set\s*\(|image\(|cross-fade\(|attr\s*\(|@import|expression\s*\(|behavior\s*:|-moz-binding/i;
 /** Attributes that only ever ask the browser to load or submit something. */
 const REQUEST_ATTRIBUTES = ['action', 'formaction', 'ping', 'background', 'poster', 'data', 'srcdoc', 'xlink:href'];

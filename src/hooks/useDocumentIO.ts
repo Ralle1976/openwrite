@@ -6,13 +6,14 @@ import type { Editor } from '@tiptap/react';
 import type { PendingCommentDraft } from '../components/CommentsRail';
 import { buildExportFile, type ExportFormat } from '../core/documentExport';
 import { readImportedFile } from '../core/documentImport';
+import { SIDECAR_DEPTH_ERROR } from '../core/importGuards';
 import type { PageSetupLoss } from '../core/importPageSetup';
 import { buildExportFilename, buildSidecarDocument } from '../core/exportHelpers';
 import { hasWhitespaceOnlyChange } from '../core/htmlText';
 import type { ActiveModal } from '../core/modalGuards';
 import { DEFAULT_PAGE_SETUP, normalizePageSetup } from '../core/pageSetup';
 import { downloadBlob } from '../core/sessionStore';
-import { parseSessionDocument } from '../core/sessionHydration';
+import { parseHtmlSessionDocument, parseSessionDocument } from '../core/sessionHydration';
 import { cloneTemplateContent, type DocumentTemplate } from '../core/templates';
 import type { DocumentComment, DocumentSource, PageSetup, TipTapNode } from '../types/document';
 
@@ -154,13 +155,15 @@ export function useDocumentIO({
           const errorKey =
             outcome.error === 'Invalid OpenWrite JSON'
               ? 'status.importInvalidJson'
-              : outcome.error === 'File too large'
-                ? 'status.importFileTooLarge'
-                : outcome.error === 'Unsupported file type'
-                  ? 'status.importUnsupportedFile'
-                  : outcome.error === 'Import failed'
-                    ? 'status.importFailed'
-                    : null;
+              : outcome.error === SIDECAR_DEPTH_ERROR
+                ? 'status.importTooDeep'
+                : outcome.error === 'File too large'
+                  ? 'status.importFileTooLarge'
+                  : outcome.error === 'Unsupported file type'
+                    ? 'status.importUnsupportedFile'
+                    : outcome.error === 'Import failed'
+                      ? 'status.importFailed'
+                      : null;
           setStatusMessage(errorKey ? t(errorKey) : outcome.error);
           return;
         }
@@ -172,6 +175,10 @@ export function useDocumentIO({
           const parseOptions = hasWhitespaceOnlyChange(imported.content.html)
             ? { preserveWhitespace: 'full' as const }
             : {};
+          if (!parseHtmlSessionDocument(editor.schema, imported.content.html, parseOptions)) {
+            setStatusMessage(t('status.importTooDeep'));
+            return;
+          }
           editor.commands.setContent(imported.content.html, false, parseOptions);
         } else {
           editor.commands.setContent(imported.content.doc);

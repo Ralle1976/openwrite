@@ -87,7 +87,7 @@ export const EquationModal: React.FC<EquationModalProps> = ({
   const insertEquationImage = async (displayMode: boolean) => {
     if (!editor || !result) return;
     const pngDataUrl = await renderEquationPngDataUrl(result.svg, latex, displayMode);
-    editor.chain()
+    const inserted = editor.chain()
       .focus()
       .setImageBlock({
         src: pngDataUrl,
@@ -97,6 +97,10 @@ export const EquationModal: React.FC<EquationModalProps> = ({
         caption: displayMode ? latex.trim() : '',
       })
       .run();
+    if (!inserted) {
+      setError(t('status.unsupportedImage'));
+      return;
+    }
 
     onClose();
   };

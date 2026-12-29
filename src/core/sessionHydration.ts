@@ -1,5 +1,20 @@
-import type { Node as ProseMirrorNode, Schema } from '@tiptap/pm/model';
+import {
+  DOMParser as ProseMirrorDOMParser,
+  type Node as ProseMirrorNode,
+  type ParseOptions,
+  type Schema,
+} from '@tiptap/pm/model';
 import { EditorState } from '@tiptap/pm/state';
+import type { TipTapNode } from '../types/document';
+import {
+  exceedsSidecarDocDepth,
+  isImportableSidecarDoc,
+  MAX_SIDECAR_DOC_DEPTH,
+  sanitizeSidecarDoc,
+  SidecarDepthError,
+} from './importGuards';
+import { isKeepingOn } from './keepSetting';
+import type { LocalSessionStore } from './sessionStore';
 
 export type SessionHydrationResult = 'applied' | 'unreadable';
 
@@ -8,6 +23,58 @@ export interface HydrationTarget {
   schema: Schema;
   readonly state: EditorState;
   view: { updateState(state: EditorState): void };
+}
+
+function exceedsNodeDepth(
+  node: ProseMirrorNode,
+  maxDepth: number = MAX_SIDECAR_DOC_DEPTH,
+): boolean {
+  const walk = (current: ProseMirrorNode, depth: number): boolean => {
+    if (depth > maxDepth) return true;
+    for (let i = 0; i < current.childCount; i += 1) {
+      if (walk(current.child(i), depth + 1)) return true;
+    }
+    return false;
+  };
+  return walk(node, 0);
+}
+
+/**
+ * Parse imported HTML against the editor schema and enforce the same depth cap
+ * as session hydration and sidecar import so nothing accepted into the editor
+ * becomes unreadable on reload.
+ */
+export function parseHtmlSessionDocument(
+  schema: Schema,
+  html: string,
+  parseOptions?: ParseOptions,
+): ProseMirrorNode | null {
+  if (typeof DOMParser === 'undefined') return null;
+  const parsed = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
+  const doc = ProseMirrorDOMParser.fromSchema(schema).parse(parsed.body, parseOptions);
+  return exceedsNodeDepth(doc) ? null : doc;
+}
+
+/**
+ * Reject persisted session documents exceeding `MAX_SIDECAR_DOC_DEPTH` before
+ * writing so autosave never overwrites a readable session with one that reload
+ * will reject.
+ */
+export function guardSessionDocStore(
+  store: LocalSessionStore<unknown>,
+): LocalSessionStore<unknown> {
+  return {
+    ...store,
+    async save(value: unknown) {
+      if (!isKeepingOn()) {
+        return store.save(value);
+      }
+      if (isImportableSidecarDoc(value) && exceedsSidecarDocDepth(value as TipTapNode)) {
+        return { ok: false, backend: 'memory', error: new SidecarDepthError() };
+      }
+      return store.save(value);
+    },
+  };
 }
 
 /**
@@ -20,7 +87,10 @@ export function parseSessionDocument(schema: Schema, value: unknown): ProseMirro
     return null;
   }
   try {
-    const node = schema.nodeFromJSON(value);
+    const candidate = isImportableSidecarDoc(value)
+      ? sanitizeSidecarDoc(value as TipTapNode)
+      : value;
+    const node = schema.nodeFromJSON(candidate);
     node.check();
     return node.type === schema.topNodeType ? node : null;
   } catch {

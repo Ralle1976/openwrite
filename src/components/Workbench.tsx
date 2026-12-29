@@ -121,6 +121,7 @@ export interface WorkbenchProps {
   openCommentCount?: number;
 
   onImportFile: (file: File) => void;
+  onImageRejected?: () => void;
 }
 
 /**
@@ -201,8 +202,8 @@ export const Workbench: React.FC<WorkbenchProps> = ({
   openChangeCount = 0,
   openCommentCount = 0,
   onImportFile,
-}) => {
-  return (
+  onImageRejected,
+}) => (
     <div className="ow-workbench">
       {showOutline && (
         <OutlineRail
@@ -216,7 +217,7 @@ export const Workbench: React.FC<WorkbenchProps> = ({
         className={`ow-canvas-scroll${bandEditing.openBand ? ' has-open-band' : ''}`}
         ref={canvasRef}
         onDragOver={acceptFileDrag}
-        onDrop={(e) => dropFile(e, editor, onImportFile)}
+        onDrop={(e) => dropFile(e, editor, onImportFile, onImageRejected)}
       >
         {bandEditing.openBand && (
           <BandContextRow
@@ -344,5 +345,4 @@ export const Workbench: React.FC<WorkbenchProps> = ({
         />
       )}
     </div>
-  );
-};
+);

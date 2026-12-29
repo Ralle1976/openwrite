@@ -8,6 +8,7 @@ import {
   DEFAULT_DOCUMENT_TITLE,
 } from '../core/defaultDocument';
 import { isKeepingOn, setKeepingOn } from '../core/keepSetting';
+import { SidecarDepthError } from '../core/importGuards';
 import { discardStoredSession } from '../core/sessionDiscard';
 import { buildPrintPageCss } from '../core/exportHelpers';
 import { findActiveHeadingIndexFromDoc } from '../core/metrics';
@@ -294,10 +295,14 @@ export function useDocumentSession(workbenchState: WorkbenchState): DocumentSess
         return;
       }
       if (sessionHydratedRef.current && editor && !editor.isDestroyed) {
-        void docStore.save(editor.getJSON() as unknown);
+        void docStore.save(editor.getJSON() as unknown).then((res) => {
+          if (res.error instanceof SidecarDepthError) {
+            setStatusMessage(t('status.importTooDeep'));
+          }
+        });
       }
     },
-    [docStore, editor],
+    [docStore, editor, t],
   );
 
   return {

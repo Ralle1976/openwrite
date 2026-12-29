@@ -1,5 +1,6 @@
 import type { DragEvent } from 'react';
 import type { Editor } from '@tiptap/react';
+import { IMAGE_DROP_EXTENSION_RE } from '../core/htmlSanitizer';
 
 /**
  * File-drop behavior of the canvas: supported documents import as new
@@ -18,6 +19,7 @@ export const dropFile = (
   event: DragEvent<HTMLElement>,
   editor: Editor | null,
   onImportFile: (file: File) => void,
+  onImageRejected?: () => void,
 ): void => {
   if (event.defaultPrevented) return;
   const file = event.dataTransfer.files?.[0];
@@ -29,15 +31,22 @@ export const dropFile = (
   }
   if (
     editor &&
-    (file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(file.name))
+    (file.type.startsWith('image/') || IMAGE_DROP_EXTENSION_RE.test(file.name))
   ) {
     event.preventDefault();
     const reader = new FileReader();
     reader.onload = () => {
+      if (editor.isDestroyed) return;
       const src = typeof reader.result === 'string' ? reader.result : '';
-      if (!src || editor.isDestroyed) return;
+      if (!src) {
+        onImageRejected?.();
+        return;
+      }
       const alt = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-      editor.chain().focus().setImageBlock({ src, alt, width: 75 }).run();
+      const inserted = editor.chain().focus().setImageBlock({ src, alt, width: 75 }).run();
+      if (!inserted) {
+        onImageRejected?.();
+      }
     };
     reader.readAsDataURL(file);
   }

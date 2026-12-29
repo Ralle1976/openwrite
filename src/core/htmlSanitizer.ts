@@ -56,7 +56,13 @@ const NAMED_ENTITIES: Record<string, string> = {
   szlig: '\u00DF',
 };
 
-const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpeg|jpg|gif|webp|bmp);base64,[a-z0-9+/=]+$/i;
+const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpeg|jpg|gif|webp|bmp|avif);base64,[a-z0-9+/=]+$/i;
+
+/** MIME types accepted by image file inputs, matching `SAFE_DATA_IMAGE_RE`. */
+export const SAFE_IMAGE_ACCEPT = 'image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif';
+
+/** File extensions treated as image drops so unsupported formats get a visible rejection. */
+export const IMAGE_DROP_EXTENSION_RE = /\.(png|jpe?g|webp|gif|bmp|avif|svg|heic|heif|tiff?|ico)$/i;
 
 const ESCAPED_CHARACTERS: Record<string, string> = { '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' };
 
@@ -242,7 +248,12 @@ export function sanitizeHtmlUrl(rawUrl: string, allowDataImage = false): string 
   }
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:') {
+    if (
+      parsed.protocol === 'http:' ||
+      parsed.protocol === 'https:' ||
+      parsed.protocol === 'mailto:' ||
+      (!allowDataImage && parsed.protocol === 'tel:')
+    ) {
       return trimmed;
     }
   } catch {

@@ -21,6 +21,7 @@ import {
   Superscript,
   Table as TableIcon,
 } from 'lucide-react';
+import { SAFE_IMAGE_ACCEPT } from '../../core/htmlSanitizer';
 import { useI18n } from '../../i18n/context';
 import { LinkPopover } from '../LinkPopover';
 
@@ -29,6 +30,7 @@ export interface RibbonInsertTabProps {
   disabled?: boolean;
   onNewDocument: () => void;
   onInvalidLink: () => void;
+  onStatusMessage?: (message: string) => void;
   onOpenPageSetup: () => void;
   onEditHeader: () => void;
   onEditFooter: () => void;
@@ -46,6 +48,7 @@ export const RibbonInsertTab: React.FC<RibbonInsertTabProps> = ({
   disabled,
   onNewDocument,
   onInvalidLink,
+  onStatusMessage,
   onOpenPageSetup,
   onEditHeader,
   onEditFooter,
@@ -66,9 +69,15 @@ export const RibbonInsertTab: React.FC<RibbonInsertTabProps> = ({
     const reader = new FileReader();
     reader.onload = () => {
       const result = typeof reader.result === 'string' ? reader.result : '';
-      if (!result) return;
+      if (!result) {
+        onStatusMessage?.(t('status.unsupportedImage'));
+        return;
+      }
       const defaultAlt = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-      editor.chain().focus().setImageBlock({ src: result, alt: defaultAlt, width: 75 }).run();
+      const inserted = editor.chain().focus().setImageBlock({ src: result, alt: defaultAlt, width: 75 }).run();
+      if (!inserted) {
+        onStatusMessage?.(t('status.unsupportedImage'));
+      }
     };
     reader.readAsDataURL(file);
     e.target.value = '';
@@ -135,7 +144,7 @@ export const RibbonInsertTab: React.FC<RibbonInsertTabProps> = ({
           <input
             ref={imageInputRef}
             type="file"
-            accept="image/*"
+            accept={SAFE_IMAGE_ACCEPT}
             style={{ display: 'none' }}
             onChange={handleImageFile}
           />

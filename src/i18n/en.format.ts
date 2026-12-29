@@ -162,6 +162,7 @@ export const enFormat = {
   'library.importTitle': 'Refill the library from a backup file',
   'library.importInputAriaLabel': 'Choose a backup file',
   'library.saved': 'Stored “{name}” in the library.',
+  'library.saveTooDeep': 'Cannot save document in the library — nesting exceeds maximum depth.',
   'library.opened': 'Opened “{name}”.',
   'library.openFailed': 'OpenWrite cannot read this document anymore.',
   'library.discarded': 'The library was discarded.',

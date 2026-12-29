@@ -1,4 +1,5 @@
 import type { SuiteCommand } from '../core/commands';
+import { SidecarDepthError } from '../core/importGuards';
 import { isCommandAllowedWithModal } from '../core/modalGuards';
 import type { I18nContextValue } from '../i18n/context';
 import type { SuiteCommandsContext } from './suiteCommandContext';
@@ -50,7 +51,13 @@ export function fileCommands(
           return;
         }
         void docStore.save(editor.getJSON()).then((res) => {
-          setStatusMessage(res.ok ? t('status.snapshotSaved') : t('status.autosaveUnavailable'));
+          setStatusMessage(
+            res.ok
+              ? t('status.snapshotSaved')
+              : res.error instanceof SidecarDepthError
+                ? t('status.importTooDeep')
+                : t('status.autosaveUnavailable'),
+          );
         });
       },
     },

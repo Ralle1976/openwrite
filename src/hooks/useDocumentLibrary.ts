@@ -6,6 +6,7 @@ import {
   createLibraryEntry,
   type LibraryEntry,
 } from '../core/documentLibrary';
+import { sanitizeSidecarDoc, SidecarDepthError } from '../core/importGuards';
 import { parseSessionDocument } from '../core/sessionHydration';
 import { cloneTemplateContent, type DocumentTemplate } from '../core/templates';
 import { DEFAULT_PAGE_SETUP, normalizePageSetup } from '../core/pageSetup';
@@ -115,6 +116,15 @@ export function useDocumentLibrary({
       return;
     }
     if (!docSnapshot) return;
+    let sanitizedDoc: TipTapNode;
+    try {
+      sanitizedDoc = sanitizeSidecarDoc(docSnapshot, locale);
+    } catch (error) {
+      setStatusMessage(
+        error instanceof SidecarDepthError ? t('library.saveTooDeep') : t('library.openFailed'),
+      );
+      return;
+    }
     const now = new Date().toISOString();
     const existing = activeEntryId
       ? entries.find((entry) => entry.id === activeEntryId)
@@ -127,7 +137,7 @@ export function useDocumentLibrary({
           ? {
               ...entry,
               title: title || entry.title,
-              doc: docSnapshot,
+              doc: sanitizedDoc,
               comments: comments.map((c) => ({ ...c })),
               pageSetup,
               sources: sources.map((s) => ({ ...s })),
@@ -140,7 +150,7 @@ export function useDocumentLibrary({
     } else {
       const entry = createLibraryEntry({
         title,
-        doc: docSnapshot,
+        doc: sanitizedDoc,
         comments,
         pageSetup,
         sources,
@@ -158,6 +168,7 @@ export function useDocumentLibrary({
     docSnapshot,
     entries,
     keeping,
+    locale,
     pageSetup,
     setNextEntries,
     setStatusMessage,

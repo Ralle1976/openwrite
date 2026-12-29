@@ -276,7 +276,8 @@ export const Ribbon: React.FC<RibbonProps> = ({
           {effectiveTab === 'insert' && (
             <RibbonInsertTab
               editor={editor} disabled={writeDisabled} onNewDocument={onNewDocument}
-              onInvalidLink={onInvalidLink} onOpenPageSetup={onOpenPageSetup} onEditHeader={onEditHeader}
+              onInvalidLink={onInvalidLink} onStatusMessage={onStatusMessage}
+              onOpenPageSetup={onOpenPageSetup} onEditHeader={onEditHeader}
               onEditFooter={onEditFooter} onOpenMerge={onOpenMerge} onOpenLibrary={onOpenLibrary}
               onOpenEquation={onOpenEquation} onOpenSymbols={onOpenSymbols}
               onOpenSignature={onOpenSignature}

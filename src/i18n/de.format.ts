@@ -164,6 +164,7 @@ export const deFormat = {
   'library.importTitle': 'Die Bibliothek aus einer Backup-Datei füllen',
   'library.importInputAriaLabel': 'Backup-Datei wählen',
   'library.saved': '„{name}“ in der Bibliothek abgelegt.',
+  'library.saveTooDeep': 'Dokument kann nicht in der Bibliothek gespeichert werden — Verschachtelung überschreitet die maximale Tiefe.',
   'library.opened': '„{name}“ geöffnet.',
   'library.openFailed': 'OpenWrite kann dieses Dokument nicht mehr lesen.',
   'library.discarded': 'Die Bibliothek wurde verworfen.',

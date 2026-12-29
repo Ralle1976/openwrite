@@ -1,5 +1,6 @@
 import type { TipTapNode } from '../types/document';
 import { sanitizeHtmlUrl } from './htmlCodec';
+import { formatBlockedImagePlaceholderText } from './importGuards';
 import { escapeMarkdownText } from './markdownEscape';
 import { extractPlainText } from './metrics';
 
@@ -52,7 +53,7 @@ function serializeTableCellBlock(
         const img = `![${alt}](${serializers.formatUrl(src)})`;
         return caption ? `${img} *${escapeMarkdownText(caption, false)}*` : img;
       }
-      return alt ? `[Image: ${alt}]` : '';
+      return escapeMarkdownText(formatBlockedImagePlaceholderText(block.attrs), true);
     }
     case 'table': {
       const rows = block.content ?? [];

@@ -13,10 +13,13 @@ import {
   type LocalSessionStore,
 } from './sessionStore';
 import {
+  exceedsSidecarDocDepth,
   isImportableSidecarDoc,
   isSafeCommentId,
   sanitizeImportedComments,
   sanitizeImportedSources,
+  sanitizeSidecarDoc,
+  SidecarDepthError,
 } from './importGuards';
 import { normalizePageSetup } from './pageSetup';
 import type { DocumentComment, DocumentSource, PageSetup, TipTapNode } from '../types/document';
@@ -75,11 +78,18 @@ function normalizeLibraryEntry(raw: unknown): LibraryEntry | null {
   if (!isImportableSidecarDoc(candidate.doc)) return null;
   if (JSON.stringify(candidate.doc).length > MAX_ENTRY_DOC_CHARS) return null;
 
+  let sanitizedDoc: TipTapNode;
+  try {
+    sanitizedDoc = sanitizeSidecarDoc(candidate.doc as TipTapNode);
+  } catch {
+    return null;
+  }
+
   return {
     id: candidate.id,
     title:
       typeof candidate.title === 'string' ? candidate.title.slice(0, MAX_ENTRY_TITLE_CHARS) : '',
-    doc: candidate.doc,
+    doc: sanitizedDoc,
     comments: sanitizeImportedComments(candidate.comments),
     pageSetup: normalizePageSetup(candidate.pageSetup ?? null),
     sources: sanitizeImportedSources(candidate.sources),
@@ -112,7 +122,7 @@ export function normalizeLibraryEntries(raw: unknown): LibraryEntry[] {
 export function createLibraryStore(
   backend?: AsyncKeyValueBackend | null,
 ): LocalSessionStore<LibraryEntry[]> {
-  return createLocalSessionStore<LibraryEntry[]>({
+  const base = createLocalSessionStore<LibraryEntry[]>({
     key: LIBRARY_STORE_KEY,
     fallback: [],
     normalize: normalizeLibraryEntries,
@@ -121,6 +131,24 @@ export function createLibraryStore(
     // never touch a browser; without one the store opens IndexedDB itself.
     ...(backend !== undefined ? { backend } : {}),
   });
+
+  return {
+    ...base,
+    async save(entries) {
+      // Reject depth > MAX_SIDECAR_DOC_DEPTH before persisting so an entry
+      // cannot report save success and vanish when normalized on reload.
+      for (const entry of entries) {
+        if (exceedsSidecarDocDepth(entry.doc)) {
+          return {
+            ok: false,
+            backend: backend?.name ?? 'indexeddb',
+            error: new SidecarDepthError(),
+          };
+        }
+      }
+      return base.save(entries);
+    },
+  };
 }
 
 /** A fresh entry for a document the session hands over. */
@@ -132,11 +160,12 @@ export function createLibraryEntry(params: {
   sources: DocumentSource[];
   wordCount: number;
 }): LibraryEntry {
+  const sanitizedDoc = sanitizeSidecarDoc(params.doc);
   const now = new Date().toISOString();
   return {
     id: makeLibraryEntryId(),
     title: params.title.slice(0, MAX_ENTRY_TITLE_CHARS),
-    doc: params.doc,
+    doc: sanitizedDoc,
     comments: params.comments,
     pageSetup: params.pageSetup,
     sources: params.sources,

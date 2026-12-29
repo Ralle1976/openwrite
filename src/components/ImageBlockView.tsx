@@ -1,8 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { AlignLeft, AlignCenter, AlignRight, Trash2, WrapText } from 'lucide-react';
-import { clampImageWidthPercent } from '../core/imageAttrs';
+import { sanitizeHtmlUrl } from '../core/htmlSanitizer';
+import { clampImageWidthPercent, readAltText } from '../core/imageAttrs';
 import { IMAGE_ALIGNMENTS, type ImageAlignment } from '../extensions/imageBlock';
+import { useOptionalI18n } from '../i18n/context';
 
 const WIDTH_PRESETS = [25, 50, 75, 100];
 const RESIZE_CORNERS = ['nw', 'ne', 'sw', 'se'] as const;
@@ -21,10 +23,11 @@ export const ImageBlockView: React.FC<NodeViewProps> = ({
   deleteNode,
   editor,
 }) => {
-  const src = String(node.attrs.src ?? '');
-  const alt = String(node.attrs.alt ?? '');
+  const i18n = useOptionalI18n();
+  const src = typeof node.attrs.src === 'string' ? sanitizeHtmlUrl(node.attrs.src, true) : '';
+  const alt = readAltText(node.attrs.alt);
   const width = clampImageWidthPercent(node.attrs.width ?? 75);
-  const caption = String(node.attrs.caption ?? '');
+  const caption = typeof node.attrs.caption === 'string' ? node.attrs.caption : '';
   const align = (node.attrs.align as ImageAlignment) ?? 'center';
   const [editingMeta, setEditingMeta] = useState(false);
   const [draggingWidth, setDraggingWidth] = useState<number | null>(null);
@@ -83,12 +86,23 @@ export const ImageBlockView: React.FC<NodeViewProps> = ({
           className={`ow-image-frame${draggingWidth !== null ? ' is-resizing' : ''}`}
           style={{ width: `${displayedWidth}%` }}
         >
-          <img
-            src={src}
-            alt={alt}
-            className="ow-image-img"
-            draggable={false}
-          />
+          {src ? (
+            <img
+              src={src}
+              alt={alt}
+              className="ow-image-img"
+              draggable={false}
+            />
+          ) : (
+            <div className="ow-image-placeholder" role="status">
+              <span>
+                {i18n
+                  ? i18n.t('image.blockedPlaceholder')
+                  : 'Image removed (unsupported or unsafe format)'}
+              </span>
+              {alt && <span className="ow-image-placeholder-alt">{alt}</span>}
+            </div>
+          )}
           {editor.isEditable &&
             RESIZE_CORNERS.map((corner) => (
               <button

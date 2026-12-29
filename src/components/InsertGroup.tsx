@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import type { Editor } from '@tiptap/react';
+import { SAFE_IMAGE_ACCEPT } from '../core/htmlSanitizer';
 import { useI18n } from '../i18n/context';
 import {
   FileCode2,
@@ -14,6 +15,7 @@ import {
 interface InsertGroupProps {
   editor: Editor | null;
   disabled?: boolean;
+  onStatusMessage?: (message: string) => void;
 }
 
 /**
@@ -21,7 +23,7 @@ interface InsertGroupProps {
  * page break, image and table. The image button carries the hidden file
  * input that turns the chosen file into an embedded picture.
  */
-export const InsertGroup: React.FC<InsertGroupProps> = ({ editor, disabled }) => {
+export const InsertGroup: React.FC<InsertGroupProps> = ({ editor, disabled, onStatusMessage }) => {
   const { t } = useI18n();
   const imageInputRef = useRef<HTMLInputElement>(null);
 
@@ -33,9 +35,15 @@ export const InsertGroup: React.FC<InsertGroupProps> = ({ editor, disabled }) =>
     const reader = new FileReader();
     reader.onload = () => {
       const result = typeof reader.result === 'string' ? reader.result : '';
-      if (!result) return;
+      if (!result) {
+        onStatusMessage?.(t('status.unsupportedImage'));
+        return;
+      }
       const defaultAlt = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-      editor.chain().focus().setImageBlock({ src: result, alt: defaultAlt, width: 75 }).run();
+      const inserted = editor.chain().focus().setImageBlock({ src: result, alt: defaultAlt, width: 75 }).run();
+      if (!inserted) {
+        onStatusMessage?.(t('status.unsupportedImage'));
+      }
     };
     reader.readAsDataURL(file);
     e.target.value = '';
@@ -92,7 +100,7 @@ export const InsertGroup: React.FC<InsertGroupProps> = ({ editor, disabled }) =>
       <input
         ref={imageInputRef}
         type="file"
-        accept="image/*"
+        accept={SAFE_IMAGE_ACCEPT}
         style={{ display: 'none' }}
         onChange={handleImageFile}
       />

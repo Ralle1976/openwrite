@@ -33,8 +33,9 @@ function readBuildSha(): string {
 /**
  * The build carries the content-security policy of the app: everything is
  * served from the app origin, nothing runs inline (styles keep their
- * attribute exception for React), and the dictionaries of the proofing are
- * fetched from the same origin only.
+ * attribute exception for React), `<base>`, native `<form>` submissions, and
+ * plugin `<object>`/`<embed>` elements are disallowed, and the dictionaries
+ * of the proofing are fetched from the same origin only.
  */
 const contentSecurityPolicy = () => ({
   name: 'content-security-policy',
@@ -43,7 +44,7 @@ const contentSecurityPolicy = () => ({
     return html.replace(
       '<head>',
       `<head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'">`,
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'">`,
     );
   },
 });

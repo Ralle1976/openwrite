@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { WorkbenchProps } from '../components/Workbench';
 import { collectBandChanges, resolveAllBandChanges, resolveBandChange } from '../core/bandChangeReview';
 import type { DocumentTemplate } from '../core/templates';
+import { useI18n } from '../i18n/context';
 import type { BandEditing } from './useBandEditing';
 import type { DocumentSession } from './useDocumentSession';
 import type { DocumentPresentation } from './useDocumentPresentation';
@@ -38,6 +39,7 @@ export function useWorkbenchViewModel({
   importFile,
   onSelectTemplate,
 }: WorkbenchViewModelArgs): WorkbenchProps {
+  const { t } = useI18n();
   const bandChanges = useMemo(() => collectBandChanges(session.pageSetup), [session.pageSetup]);
 
   const docNodes = session.docSnapshot.content ?? [];
@@ -132,5 +134,6 @@ export function useWorkbenchViewModel({
     openChangeCount: presentation.openChangeCount,
     openCommentCount: presentation.openCommentCount,
     onImportFile: importFile,
+    onImageRejected: () => session.setStatusMessage(t('status.unsupportedImage')),
   };
 }

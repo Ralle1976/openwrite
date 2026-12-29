@@ -9,6 +9,7 @@ import { escapeHtml } from './htmlText';
 import { sanitizeHtmlUrl } from './htmlSanitizer';
 import { clampImageWidthPercent } from './imageAttrs';
 import { pictureAlignment } from './imageGeometry';
+import { formatBlockedImagePlaceholderText } from './importGuards';
 import { extractPlainText } from './metrics';
 import { PAGE_BREAK_HTML } from './pageBreakMarker';
 import { columnWidthsFor, tableColumnWidthsMm } from './tableGrid';
@@ -259,8 +260,11 @@ export function serializeBlockHtmlWithNotes(node: TipTapNode, footnoteNumbers?: 
       return `<table>${colGroup}<tbody>\n${bodyRows}\n</tbody>\n</table>`;
     }
     case 'image': {
-      const safeSrc = sanitizeHtmlUrl(String(node.attrs?.src ?? ''), true);
-      if (!safeSrc) return '';
+      const safeSrc =
+        typeof node.attrs?.src === 'string' ? sanitizeHtmlUrl(node.attrs.src, true) : '';
+      if (!safeSrc) {
+        return `<p>${escapeHtml(formatBlockedImagePlaceholderText(node.attrs))}</p>`;
+      }
       const alt = escapeHtml(String(node.attrs?.alt ?? ''));
       const caption = String(node.attrs?.caption ?? '').trim();
       const width = clampImageWidthPercent(node.attrs?.width);

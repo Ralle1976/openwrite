@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { HeaderFooterBand } from './HeaderFooterBand';
 import { PageWatermarkOverlay } from './PageWatermarkOverlay';
+import { sanitizeImportedHtml } from '../core/htmlSanitizer';
 import { pageBorderSurfaceStyle, pageColumnsBodyStyle } from '../core/pageLayoutCss';
 import type { BandSlot } from '../hooks/useBandEditing';
 import { resolveHeaderFooter } from '../core/headerFooterTemplate';
@@ -44,12 +45,13 @@ export const PagedPreview: React.FC<PagedPreviewProps> = ({
   const stackRef = useRef<HTMLDivElement>(null);
 
   const resolvedHtml = useMemo(() => {
+    const safeHtml = sanitizeImportedHtml(html);
     const withToc = doc
-      ? resolveTocInHtml(html, doc, pageSetup, {
+      ? resolveTocInHtml(safeHtml, doc, pageSetup, {
           defaultTitle: t('toc.title'),
           emptyLabel: t('toc.empty'),
         })
-      : html;
+      : safeHtml;
     return resolveBibliographyInHtml(withToc, sources, {
       defaultTitle: t('references.bibliographyTitle'),
       emptyLabel: t('references.bibliographyEmpty'),

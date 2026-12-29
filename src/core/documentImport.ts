@@ -1,7 +1,14 @@
 import type { PageSetupLoss } from './importPageSetup';
 import type { DocumentComment, DocumentSource, OpenWriteSidecarDocument, PageSetup, TipTapNode } from '../types/document';
 import { importHtmlDocument } from './htmlCodec';
-import { isImportableSidecarDoc, sanitizeImportedComments, sanitizeImportedSources } from './importGuards';
+import {
+  isImportableSidecarDoc,
+  sanitizeImportedComments,
+  sanitizeImportedSources,
+  sanitizeSidecarDoc,
+  SIDECAR_DEPTH_ERROR,
+  SidecarDepthError,
+} from './importGuards';
 import { importMarkdownDocument } from './markdown';
 import { normalizePageSetup } from './pageSetup';
 import { MAX_IMPORT_BYTES, decodeTextPayload } from './textPayload';
@@ -45,7 +52,21 @@ async function readSidecar(file: File, validateDoc: SidecarDocValidator): Promis
     return { ok: false, error: 'Invalid OpenWrite JSON' };
   }
 
-  if (!isImportableSidecarDoc(parsed.doc) || !validateDoc(parsed.doc)) {
+  if (!isImportableSidecarDoc(parsed.doc)) {
+    return { ok: false, error: 'Invalid OpenWrite JSON' };
+  }
+
+  let sanitizedDoc: TipTapNode;
+  try {
+    sanitizedDoc = sanitizeSidecarDoc(parsed.doc as TipTapNode);
+  } catch (error) {
+    if (error instanceof SidecarDepthError) {
+      return { ok: false, error: SIDECAR_DEPTH_ERROR };
+    }
+    return { ok: false, error: 'Invalid OpenWrite JSON' };
+  }
+
+  if (!validateDoc(sanitizedDoc)) {
     return { ok: false, error: 'Invalid OpenWrite JSON' };
   }
 
@@ -62,7 +83,7 @@ async function readSidecar(file: File, validateDoc: SidecarDocValidator): Promis
   return {
     ok: true,
     file: {
-      content: { kind: 'json', doc: parsed.doc as TipTapNode },
+      content: { kind: 'json', doc: sanitizedDoc },
       title: typeof parsed.title === 'string' ? parsed.title : '',
       comments: sanitizeImportedComments(parsed.comments),
       pageSetup: parsed.pageSetup ? normalizePageSetup(parsed.pageSetup) : undefined,

@@ -121,6 +121,15 @@ function auditRoot({ selector, editor }) {
       if (name.startsWith('on')) problems.push(`<${tag} ${name}>`);
       if (REQUEST_ATTRIBUTES.has(name)) problems.push(`<${tag} ${name}>`);
       if ((name === 'src' || name === 'srcset') && tag !== 'img') problems.push(`<${tag} ${name}>`);
+      if (name === 'src' && tag === 'img') {
+        const compact = attr.value.replace(/[\u0000-\u0020]+/g, '');
+        if (/^(javascript|vbscript):/i.test(compact)) {
+          problems.push(`<img src=${attr.value.slice(0, 40)}>`);
+        }
+        if (/^data:/i.test(compact) && !/^data:image\/(?:png|jpeg|jpg|gif|webp|bmp|avif);base64,/i.test(compact)) {
+          problems.push(`<img src=${attr.value.slice(0, 40)}>`);
+        }
+      }
       if (/^(xlink:)?href$/.test(name) && SCRIPT_URL.test(attr.value.replace(/[\u0000-\u0020]+/g, ''))) {
         problems.push(`<${tag} ${name}=${attr.value.slice(0, 40)}>`);
       }
@@ -292,12 +301,45 @@ async function importLevel(browser, baseUrl) {
     return file;
   };
   const interleaved = HOSTILE.map((vector, index) => `${vector.html}\n<p>KEPT-${index}</p>`).join('\n');
+  const hostileSidecar = {
+    version: '0.4',
+    title: 'Hostile Sidecar',
+    doc: {
+      type: 'doc',
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: 'JS-LINK ', marks: [{ type: 'link', attrs: { href: 'javascript:window.__mark("sidecar-js")' } }] },
+            { type: 'text', text: 'VBS-LINK ', marks: [{ type: 'link', attrs: { href: 'vbscript:msgbox(1)' } }] },
+            { type: 'text', text: 'ENT-LINK ', marks: [{ type: 'link', attrs: { href: '&#106;avascript:window.__mark("sidecar-ent")' } }] },
+            { type: 'text', text: 'DATA-LINK ', marks: [{ type: 'link', attrs: { href: 'data:text/html,<script>window.__mark("sidecar-data")</script>' } }] },
+            { type: 'text', text: 'SIDECAR-KEPT' },
+          ],
+        },
+        {
+          type: 'image',
+          attrs: { src: 'data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9IndpbmRvdy5fX21hcmsoJ3NpZGVjYXItc3ZnJykiLz4=', alt: 'Evil SVG' },
+        },
+        {
+          type: 'image',
+          attrs: { src: 'javascript:window.__mark("sidecar-img-js")', alt: 'Evil JS Image' },
+        },
+      ],
+    },
+    comments: [],
+  };
   const files = [
     { file: fixture('hostile.html', `<html><body>${interleaved}</body></html>`), name: 'hostile.html', prefix: 'KEPT-' },
     {
       file: fixture('hostile.md', HOSTILE.map((v, i) => `${v.html}\n\nKEPT-MD-${i}\n`).join('\n')),
       name: 'hostile.md',
       prefix: 'KEPT-MD-',
+    },
+    {
+      file: fixture('hostile.openwrite.json', JSON.stringify(hostileSidecar)),
+      name: 'hostile.openwrite.json',
+      sidecar: true,
     },
     { file: fixture('legit.html', `<html><body>${LEGIT.html}</body></html>`), name: 'legit.html' },
   ];
@@ -337,9 +379,18 @@ async function importLevel(browser, baseUrl) {
       }
       records.push(record);
     };
-    tally(newRecord('app boot'));
+    const bootRecord = newRecord('app boot');
+    const cspContent = await page.evaluate(
+      () => document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content') ?? '',
+    );
+    for (const directive of ["default-src 'self'", "base-uri 'none'", "form-action 'none'", "object-src 'none'"]) {
+      if (!cspContent.includes(directive)) {
+        bootRecord.problems.push(`missing CSP directive ${directive}`);
+      }
+    }
+    tally(bootRecord);
 
-    for (const { file, name, prefix } of files) {
+    for (const { file, name, prefix, sidecar } of files) {
       await page.setInputFiles('input[type="file"]', file);
       await page.waitForFunction(
         (imported) => document.body.innerText.includes(`Imported ${imported}`),
@@ -349,6 +400,26 @@ async function importLevel(browser, baseUrl) {
       await page.waitForTimeout(600);
       const record = newRecord(name);
       record.problems = await page.evaluate(auditRoot, { selector: EDITOR, editor: true });
+      if (sidecar) {
+        const text = await page.evaluate((root) => document.querySelector(root).textContent, EDITOR);
+        if (!text.includes('SIDECAR-KEPT')) record.missing = ['SIDECAR-KEPT'];
+        // Also switch to Paged Preview and verify preview DOM has zero unsafe href/src attributes.
+        const previewBtn = page.getByRole('button', { name: /Preview|Vorschau/i }).first();
+        if (await previewBtn.isVisible().catch(() => false)) {
+          await previewBtn.click();
+          await page.waitForSelector('.ow-paged-stack', { timeout: 5000 });
+          await page.waitForTimeout(300);
+          const previewProblems = await page.evaluate(auditRoot, { selector: '.ow-paged-stack', editor: true });
+          record.problems.push(...previewProblems);
+          const writeBtn = page.getByRole('button', { name: /Write|Schreiben/i }).first();
+          if (await writeBtn.isVisible().catch(() => false)) {
+            await writeBtn.click();
+            await page.waitForSelector(EDITOR, { timeout: 5000 });
+          }
+        }
+        tally(record);
+        continue;
+      }
       if (!prefix) {
         record.legit = legitGaps(await page.evaluate(readLegit, { selector: EDITOR, editor: true }));
         tally(record);

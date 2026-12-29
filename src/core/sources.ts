@@ -194,8 +194,9 @@ export function renderBibliographyListHtml(
   const items = sources
     .map((src) => {
       const formatted = escapeHtml(formatBibliographyEntry({ ...src, url: '' }));
-      const urlHtml = src.url
-        ? ` <a href="${escapeHtml(src.url)}" rel="noopener noreferrer">${escapeHtml(src.url)}</a>`
+      const safeUrl = normalizeSourceUrl(src.url);
+      const urlHtml = safeUrl
+        ? ` <a href="${escapeHtml(safeUrl)}" rel="noopener noreferrer">${escapeHtml(safeUrl)}</a>`
         : '';
       return `<li class="ow-bibliography-item">${formatted}${urlHtml}</li>`;
     })
