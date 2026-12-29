@@ -1,0 +1,174 @@
+{
+  "tablet-820x1180-coarse": {
+    "vw": 820,
+    "vh": 1180,
+    "coarse": true,
+    "touchQuery": true,
+    "sheetW": 551.8,
+    "sheetUnscaledW": 794,
+    "scale": 0.695,
+    "transform": "none",
+    "band": {
+      "w": 49.5,
+      "h": 30.6,
+      "minH": "44px"
+    },
+    "label": {
+      "w": 13.9,
+      "h": 17.8
+    },
+    "input": {
+      "w": 9,
+      "h": 9
+    },
+    "small": [
+      {
+        "sel": "span.ow-band-half",
+        "t": "Click or double-click to edit header/foo",
+        "w": 49.5,
+        "h": 30.6
+      },
+      {
+        "sel": "span.ow-band-half",
+        "t": "Click or double-click to edit header/foo",
+        "w": 30.6,
+        "h": 30.6
+      },
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Done",
+        "w": 9,
+        "h": 9
+      },
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Next",
+        "w": 9,
+        "h": 9
+      }
+    ]
+  },
+  "tablet-landscape-1180x820-coarse": {
+    "vw": 1180,
+    "vh": 820,
+    "coarse": true,
+    "touchQuery": true,
+    "sheetW": 643.7,
+    "sheetUnscaledW": 794,
+    "scale": 0.811,
+    "transform": "none",
+    "band": {
+      "w": 57.7,
+      "h": 35.7,
+      "minH": "44px"
+    },
+    "label": {
+      "w": 16.2,
+      "h": 20.7
+    },
+    "input": {
+      "w": 10.5,
+      "h": 10.5
+    },
+    "small": [
+      {
+        "sel": "span.ow-band-half",
+        "t": "Click or double-click to edit header/foo",
+        "w": 57.7,
+        "h": 35.7
+      },
+      {
+        "sel": "span.ow-band-half",
+        "t": "Click or double-click to edit header/foo",
+        "w": 35.7,
+        "h": 35.7
+      },
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Done",
+        "w": 10.5,
+        "h": 10.5
+      },
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Next",
+        "w": 10.5,
+        "h": 10.5
+      }
+    ]
+  },
+  "phone-393x852-coarse": {
+    "vw": 393,
+    "vh": 852,
+    "coarse": true,
+    "touchQuery": true,
+    "sheetW": 373,
+    "sheetUnscaledW": 373,
+    "scale": 1,
+    "transform": "none",
+    "band": {
+      "w": 71.1,
+      "h": 44,
+      "minH": "44px"
+    },
+    "label": {
+      "w": 20,
+      "h": 25.6
+    },
+    "input": {
+      "w": 13,
+      "h": 13
+    },
+    "small": [
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Done",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Next",
+        "w": 13,
+        "h": 13
+      }
+    ]
+  },
+  "phone-landscape-852x393-coarse": {
+    "vw": 852,
+    "vh": 393,
+    "coarse": true,
+    "touchQuery": true,
+    "sheetW": 793.7,
+    "sheetUnscaledW": 794,
+    "scale": 1,
+    "transform": "none",
+    "band": {
+      "w": 71.1,
+      "h": 44,
+      "minH": "44px"
+    },
+    "label": {
+      "w": 20,
+      "h": 25.6
+    },
+    "input": {
+      "w": 13,
+      "h": 13
+    },
+    "small": [
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Done",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "sel": "input",
+        "t": "Task item checkbox for Next",
+        "w": 13,
+        "h": 13
+      }
+    ]
+  }
+}

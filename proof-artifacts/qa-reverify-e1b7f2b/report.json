@@ -1,0 +1,970 @@
+{
+  "generatedAt": "2026-12-29T03:35:35.302Z",
+  "checks": [
+    {
+      "name": "F-table: import keeps table inside li",
+      "pass": true,
+      "detail": [
+        "1:FirstH1H2ab [table]",
+        "1:Second"
+      ]
+    },
+    {
+      "name": "F-table: markdown export keeps table",
+      "pass": false,
+      "detail": "---\ntitle: Table In List\n---\n\n- First\n  H1\nH2\na\nb\n- Second\n"
+    },
+    {
+      "name": "F-code: import keeps code block inside li",
+      "pass": true,
+      "detail": [
+        "1:Firstconst a = 1; const b = 2; [code]",
+        "1:Second"
+      ]
+    },
+    {
+      "name": "F-code: markdown export keeps fence",
+      "pass": false,
+      "detail": "---\ntitle: Code In List\n---\n\n1. First\n   const a = 1;\nconst b = 2;\n\n2. Second\n"
+    },
+    {
+      "name": "F-para: import puts After in outer item",
+      "pass": true,
+      "detail": [
+        "1:FirstAfter [nested]",
+        "2:a",
+        "1:Second"
+      ]
+    },
+    {
+      "name": "F-para: export separates After from nested list",
+      "pass": false,
+      "detail": "---\ntitle: Para After Nested\n---\n\n1. First\n   - a\n   After\n2. Second\n"
+    },
+    {
+      "name": "nested import outline (depth 1..3, start=10 kept)",
+      "pass": true,
+      "detail": [
+        "1:First [nested]",
+        "2:a",
+        "2:b",
+        "1:Second [nested]",
+        "2:Inner [nested]",
+        "3:Deep",
+        "2:Inner two",
+        "1:Third",
+        "1:Donenested",
+        "2:nested",
+        "1:Next",
+        "1:Quoted [nested]",
+        "2:q1",
+        "1:Ten [nested]",
+        "2:t",
+        "1:Eleven"
+      ]
+    },
+    {
+      "name": "compare-modal-escape-after-file-selected",
+      "pass": true,
+      "detail": {
+        "openBefore": 1,
+        "openAfter": 0
+      }
+    },
+    {
+      "name": "paged-preview-no-overflow",
+      "pass": true,
+      "detail": {
+        "pages": 5,
+        "overflowX": 0,
+        "editable": null
+      }
+    },
+    {
+      "name": "paged-preview-return-to-write",
+      "pass": true,
+      "detail": {
+        "back": "switched"
+      }
+    },
+    {
+      "name": "vp-tablet-light: write-mode",
+      "pass": true,
+      "detail": {
+        "ensureWrite": "already"
+      }
+    },
+    {
+      "name": "vp-tablet-light: no overflow-x",
+      "pass": true,
+      "detail": {
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "vp-tablet-light: sheet hit reaches content",
+      "pass": true,
+      "detail": "p."
+    },
+    {
+      "name": "vp-tablet-light: touch targets >=44 (label-aware)",
+      "pass": false,
+      "detail": {
+        "smallCount": 6,
+        "small": [
+          {
+            "sel": "span.ow-band-half",
+            "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+            "w": 49.5,
+            "h": 30.6,
+            "x": 301.2,
+            "y": 389
+          },
+          {
+            "sel": "span.ow-band-half",
+            "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+            "w": 30.6,
+            "h": 30.6,
+            "x": 716,
+            "y": 389
+          },
+          {
+            "sel": "input",
+            "t": "Task item checkbox for Donenested",
+            "w": 9,
+            "h": 9,
+            "x": 304,
+            "y": 708.2
+          },
+          {
+            "sel": "input",
+            "t": "Task item checkbox for Next",
+            "w": 9,
+            "h": 9,
+            "x": 304,
+            "y": 789.6
+          },
+          {
+            "sel": "span.ow-band-half",
+            "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+            "w": 41.4,
+            "h": 30.6,
+            "x": 301.2,
+            "y": 1042.8
+          },
+          {
+            "sel": "span.ow-band-half",
+            "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+            "w": 50.7,
+            "h": 30.6,
+            "x": 695.9,
+            "y": 1042.8
+          }
+        ],
+        "bands": [
+          {
+            "w": 49.5,
+            "h": 30.6,
+            "x": 301.2,
+            "y": 389,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          },
+          {
+            "w": 30.6,
+            "h": 30.6,
+            "x": 716,
+            "y": 389,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          },
+          {
+            "w": 41.4,
+            "h": 30.6,
+            "x": 301.2,
+            "y": 1042.8,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          },
+          {
+            "w": 50.7,
+            "h": 30.6,
+            "x": 695.9,
+            "y": 1042.8,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          }
+        ],
+        "labels": [
+          {
+            "w": 13.9,
+            "h": 17.8,
+            "x": 301.2,
+            "y": 705.4
+          },
+          {
+            "w": 13.9,
+            "h": 17.8,
+            "x": 301.2,
+            "y": 786.9
+          }
+        ],
+        "ribbonVisible": true,
+        "ribbonBtnCount": 16,
+        "ribbonSmall": []
+      }
+    },
+    {
+      "name": "vp-smartphone-light: write-mode",
+      "pass": true,
+      "detail": {
+        "ensureWrite": "already"
+      }
+    },
+    {
+      "name": "vp-smartphone-light: no overflow-x",
+      "pass": true,
+      "detail": {
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "vp-smartphone-light: sheet hit reaches content",
+      "pass": true,
+      "detail": "div.tiptap"
+    },
+    {
+      "name": "vp-smartphone-light: touch targets >=44 (label-aware)",
+      "pass": true,
+      "detail": {
+        "smallCount": 0,
+        "small": [],
+        "bands": [
+          {
+            "w": 71.1,
+            "h": 44,
+            "x": 25,
+            "y": 427,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          },
+          {
+            "w": 44,
+            "h": 44,
+            "x": 324,
+            "y": 427,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          }
+        ],
+        "labels": [
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 25,
+            "y": 882.2
+          },
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 25,
+            "y": 999.3
+          }
+        ],
+        "ribbonVisible": true,
+        "ribbonBtnCount": 16,
+        "ribbonSmall": []
+      }
+    },
+    {
+      "name": "vp-smartphone-dark: write-mode",
+      "pass": true,
+      "detail": {
+        "ensureWrite": "already"
+      }
+    },
+    {
+      "name": "vp-smartphone-dark: no overflow-x",
+      "pass": true,
+      "detail": {
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "vp-smartphone-dark: sheet hit reaches content",
+      "pass": true,
+      "detail": "div.tiptap"
+    },
+    {
+      "name": "vp-smartphone-dark: touch targets >=44 (label-aware)",
+      "pass": true,
+      "detail": {
+        "smallCount": 0,
+        "small": [],
+        "bands": [
+          {
+            "w": 71.1,
+            "h": 44,
+            "x": 25,
+            "y": 427,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          },
+          {
+            "w": 44,
+            "h": 44,
+            "x": 324,
+            "y": 427,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          }
+        ],
+        "labels": [
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 25,
+            "y": 882.2
+          },
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 25,
+            "y": 999.3
+          }
+        ],
+        "ribbonVisible": true,
+        "ribbonBtnCount": 16,
+        "ribbonSmall": []
+      }
+    },
+    {
+      "name": "vp-smartphone-landscape-light: write-mode",
+      "pass": true,
+      "detail": {
+        "ensureWrite": "already"
+      }
+    },
+    {
+      "name": "vp-smartphone-landscape-light: no overflow-x",
+      "pass": true,
+      "detail": {
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "vp-smartphone-landscape-light: sheet hit reaches content",
+      "pass": true,
+      "detail": "div.tiptap"
+    },
+    {
+      "name": "vp-smartphone-landscape-light: touch targets >=44 (label-aware)",
+      "pass": true,
+      "detail": {
+        "smallCount": 0,
+        "small": [],
+        "bands": [
+          {
+            "w": 71.1,
+            "h": 44,
+            "x": 48,
+            "y": 124,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          },
+          {
+            "w": 44,
+            "h": 44,
+            "x": 759.7,
+            "y": 124,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          }
+        ],
+        "labels": [
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 48,
+            "y": 579.2
+          },
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 48,
+            "y": 696.3
+          }
+        ],
+        "ribbonVisible": true,
+        "ribbonBtnCount": 6,
+        "ribbonSmall": []
+      }
+    },
+    {
+      "name": "vp-smartphone-landscape-dark: write-mode",
+      "pass": true,
+      "detail": {
+        "ensureWrite": "already"
+      }
+    },
+    {
+      "name": "vp-smartphone-landscape-dark: no overflow-x",
+      "pass": true,
+      "detail": {
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "vp-smartphone-landscape-dark: sheet hit reaches content",
+      "pass": true,
+      "detail": "div.tiptap"
+    },
+    {
+      "name": "vp-smartphone-landscape-dark: touch targets >=44 (label-aware)",
+      "pass": true,
+      "detail": {
+        "smallCount": 0,
+        "small": [],
+        "bands": [
+          {
+            "w": 71.1,
+            "h": 44,
+            "x": 48,
+            "y": 124,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          },
+          {
+            "w": 44,
+            "h": 44,
+            "x": 759.7,
+            "y": 124,
+            "display": "block",
+            "minHeight": "44px",
+            "minWidth": "44px",
+            "inViewport": true
+          }
+        ],
+        "labels": [
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 48,
+            "y": 579.2
+          },
+          {
+            "w": 20,
+            "h": 25.6,
+            "x": 48,
+            "y": 696.3
+          }
+        ],
+        "ribbonVisible": true,
+        "ribbonBtnCount": 6,
+        "ribbonSmall": []
+      }
+    },
+    {
+      "name": "zero-runtime-errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "zero-external-requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "shots": [
+    "desktop-light-compare-modal.png",
+    "desktop-light-paged-preview-nested.png",
+    "tablet-light-nested-lists.png",
+    "smartphone-light-nested-lists.png",
+    "smartphone-dark-nested-lists.png",
+    "smartphone-landscape-light-nested-lists.png",
+    "smartphone-landscape-dark-nested-lists.png",
+    "desktop-dark-nested-lists.png",
+    "desktop-light-nested-lists.png"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "tableInList": {
+    "imported": [
+      "1:FirstH1H2ab [table]",
+      "1:Second"
+    ],
+    "exported": "---\ntitle: Table In List\n---\n\n- First\n  H1\nH2\na\nb\n- Second\n"
+  },
+  "codeInList": {
+    "imported": [
+      "1:Firstconst a = 1; const b = 2; [code]",
+      "1:Second"
+    ],
+    "exported": "---\ntitle: Code In List\n---\n\n1. First\n   const a = 1;\nconst b = 2;\n\n2. Second\n"
+  },
+  "paraAfterNested": {
+    "imported": [
+      "1:FirstAfter [nested]",
+      "2:a",
+      "1:Second"
+    ],
+    "exported": "---\ntitle: Para After Nested\n---\n\n1. First\n   - a\n   After\n2. Second\n"
+  },
+  "nestedImported": [
+    "1:First [nested]",
+    "2:a",
+    "2:b",
+    "1:Second [nested]",
+    "2:Inner [nested]",
+    "3:Deep",
+    "2:Inner two",
+    "1:Third",
+    "1:Donenested",
+    "2:nested",
+    "1:Next",
+    "1:Quoted [nested]",
+    "2:q1",
+    "1:Ten [nested]",
+    "2:t",
+    "1:Eleven"
+  ],
+  "pagedPreview": {
+    "pages": 5,
+    "overflowX": 0,
+    "editable": null
+  },
+  "viewports": {
+    "tablet-light": {
+      "vw": 820,
+      "vh": 1180,
+      "overflowX": 0,
+      "writeMode": true,
+      "bands": [
+        {
+          "w": 49.5,
+          "h": 30.6,
+          "x": 301.2,
+          "y": 389,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 30.6,
+          "h": 30.6,
+          "x": 716,
+          "y": 389,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 41.4,
+          "h": 30.6,
+          "x": 301.2,
+          "y": 1042.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 50.7,
+          "h": 30.6,
+          "x": 695.9,
+          "y": 1042.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        }
+      ],
+      "labels": [
+        {
+          "w": 13.9,
+          "h": 17.8,
+          "x": 301.2,
+          "y": 705.4
+        },
+        {
+          "w": 13.9,
+          "h": 17.8,
+          "x": 301.2,
+          "y": 786.9
+        }
+      ],
+      "ribbonVisible": true,
+      "ribbonBtnCount": 16,
+      "ribbonSmall": [],
+      "smallCount": 6,
+      "small": [
+        {
+          "sel": "span.ow-band-half",
+          "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 49.5,
+          "h": 30.6,
+          "x": 301.2,
+          "y": 389
+        },
+        {
+          "sel": "span.ow-band-half",
+          "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 30.6,
+          "h": 30.6,
+          "x": 716,
+          "y": 389
+        },
+        {
+          "sel": "input",
+          "t": "Task item checkbox for Donenested",
+          "w": 9,
+          "h": 9,
+          "x": 304,
+          "y": 708.2
+        },
+        {
+          "sel": "input",
+          "t": "Task item checkbox for Next",
+          "w": 9,
+          "h": 9,
+          "x": 304,
+          "y": 789.6
+        },
+        {
+          "sel": "span.ow-band-half",
+          "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 41.4,
+          "h": 30.6,
+          "x": 301.2,
+          "y": 1042.8
+        },
+        {
+          "sel": "span.ow-band-half",
+          "t": "Click or double-click to edit header/footer ({{page}} / {{pages}}, {{date}})",
+          "w": 50.7,
+          "h": 30.6,
+          "x": 695.9,
+          "y": 1042.8
+        }
+      ],
+      "hit": "p.",
+      "proseX": 301.2,
+      "proseW": 445.3,
+      "bg": "rgb(232, 235, 240)",
+      "ensureWrite": "already"
+    },
+    "smartphone-light": {
+      "vw": 393,
+      "vh": 852,
+      "overflowX": 0,
+      "writeMode": true,
+      "bands": [
+        {
+          "w": 71.1,
+          "h": 44,
+          "x": 25,
+          "y": 427,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "x": 324,
+          "y": 427,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 59.6,
+          "h": 44,
+          "x": 25,
+          "y": 1344.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        },
+        {
+          "w": 72.9,
+          "h": 44,
+          "x": 295.1,
+          "y": 1344.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        }
+      ],
+      "labels": [
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 25,
+          "y": 882.2
+        },
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 25,
+          "y": 999.3
+        }
+      ],
+      "ribbonVisible": true,
+      "ribbonBtnCount": 16,
+      "ribbonSmall": [],
+      "smallCount": 0,
+      "small": [],
+      "hit": "div.tiptap",
+      "proseX": 25,
+      "proseW": 343,
+      "bg": "rgb(232, 235, 240)",
+      "ensureWrite": "already"
+    },
+    "smartphone-dark": {
+      "vw": 393,
+      "vh": 852,
+      "overflowX": 0,
+      "writeMode": true,
+      "bands": [
+        {
+          "w": 71.1,
+          "h": 44,
+          "x": 25,
+          "y": 427,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "x": 324,
+          "y": 427,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 59.6,
+          "h": 44,
+          "x": 25,
+          "y": 1344.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        },
+        {
+          "w": 72.9,
+          "h": 44,
+          "x": 295.1,
+          "y": 1344.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        }
+      ],
+      "labels": [
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 25,
+          "y": 882.2
+        },
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 25,
+          "y": 999.3
+        }
+      ],
+      "ribbonVisible": true,
+      "ribbonBtnCount": 16,
+      "ribbonSmall": [],
+      "smallCount": 0,
+      "small": [],
+      "hit": "div.tiptap",
+      "proseX": 25,
+      "proseW": 343,
+      "bg": "rgb(18, 18, 22)",
+      "ensureWrite": "already"
+    },
+    "smartphone-landscape-light": {
+      "vw": 852,
+      "vh": 393,
+      "overflowX": 0,
+      "writeMode": true,
+      "bands": [
+        {
+          "w": 71.1,
+          "h": 44,
+          "x": 48,
+          "y": 124,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "x": 759.7,
+          "y": 124,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 59.6,
+          "h": 44,
+          "x": 48,
+          "y": 1041.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        },
+        {
+          "w": 72.9,
+          "h": 44,
+          "x": 730.8,
+          "y": 1041.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        }
+      ],
+      "labels": [
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 48,
+          "y": 579.2
+        },
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 48,
+          "y": 696.3
+        }
+      ],
+      "ribbonVisible": true,
+      "ribbonBtnCount": 6,
+      "ribbonSmall": [],
+      "smallCount": 0,
+      "small": [],
+      "hit": "div.tiptap",
+      "proseX": 48,
+      "proseW": 755.7,
+      "bg": "rgb(232, 235, 240)",
+      "ensureWrite": "already"
+    },
+    "smartphone-landscape-dark": {
+      "vw": 852,
+      "vh": 393,
+      "overflowX": 0,
+      "writeMode": true,
+      "bands": [
+        {
+          "w": 71.1,
+          "h": 44,
+          "x": 48,
+          "y": 124,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 44,
+          "h": 44,
+          "x": 759.7,
+          "y": 124,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": true
+        },
+        {
+          "w": 59.6,
+          "h": 44,
+          "x": 48,
+          "y": 1041.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        },
+        {
+          "w": 72.9,
+          "h": 44,
+          "x": 730.8,
+          "y": 1041.8,
+          "display": "block",
+          "minHeight": "44px",
+          "minWidth": "44px",
+          "inViewport": false
+        }
+      ],
+      "labels": [
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 48,
+          "y": 579.2
+        },
+        {
+          "w": 20,
+          "h": 25.6,
+          "x": 48,
+          "y": 696.3
+        }
+      ],
+      "ribbonVisible": true,
+      "ribbonBtnCount": 6,
+      "ribbonSmall": [],
+      "smallCount": 0,
+      "small": [],
+      "hit": "div.tiptap",
+      "proseX": 48,
+      "proseW": 755.7,
+      "bg": "rgb(18, 18, 22)",
+      "ensureWrite": "already"
+    }
+  },
+  "pass": false
+}
