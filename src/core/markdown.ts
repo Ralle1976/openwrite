@@ -134,31 +134,30 @@ function serializeList(
   ordered: boolean,
   task: boolean,
   scope: BlockScope,
-  indent = '',
 ): string {
   const items = node.content ?? [];
   return items
     .map((item, idx) => {
       const checked = Boolean(item.attrs?.checked);
-      const prefix = task
-        ? `${indent}- [${checked ? 'x' : ' '}] `
-        : ordered
-          ? `${indent}${idx + 1}. `
-          : `${indent}- `;
+      const marker = ordered ? `${idx + 1}. ` : '- ';
+      const prefix = task ? `${marker}[${checked ? 'x' : ' '}] ` : marker;
+      // What lies inside an item lines up under its marker, where CommonMark looks for it: a
+      // line that starts left of it is read as a sibling of the list. The checkbox is text to
+      // CommonMark, so it does not widen the marker.
+      const content = ' '.repeat(marker.length);
 
       const lines: string[] = [];
       (item.content ?? []).forEach((child, childIdx) => {
         if (child.type === 'paragraph') {
           const line = serializeInline(child.content);
-          lines.push(childIdx === 0 ? `${prefix}${line}` : `${indent}  ${line}`);
+          lines.push(`${childIdx === 0 ? prefix : content}${line}`);
         } else if (LINE_BLOCKS.has(child.type)) {
           // The fallback below reads text only; an image keeps its caption in attrs.
-          // The marker opens the first line alone, so a caption or a quoted line never starts a second item.
           const [first, ...rest] = (serializeBlock(child, scope) ?? '').split('\n');
-          lines.push(`${childIdx === 0 ? prefix : `${indent}  `}${first}`);
-          lines.push(...rest.map((line) => `${indent}  ${line}`));
+          lines.push(`${childIdx === 0 ? prefix : content}${first}`);
+          lines.push(...rest.map((line) => content + line));
         } else {
-          lines.push(`${indent}  ${extractPlainText(child, { finalText: true })}`);
+          lines.push(`${content}${extractPlainText(child, { finalText: true })}`);
         }
       });
       return lines.join('\n');
@@ -174,11 +173,8 @@ function serializeTable(node: TipTapNode): string {
   });
 }
 
-/**
- * The Markdown of one block, or null for a block the file cannot carry. A list
- * indents what lies inside it by `indent`.
- */
-function serializeBlock(node: TipTapNode, scope: BlockScope, indent = ''): string | null {
+/** The Markdown of one block, or null for a block the file cannot carry. */
+function serializeBlock(node: TipTapNode, scope: BlockScope): string | null {
   switch (node.type) {
     case 'heading': {
       const level = Math.min(6, Math.max(1, Number(node.attrs?.level ?? 1)));
@@ -210,11 +206,11 @@ function serializeBlock(node: TipTapNode, scope: BlockScope, indent = ''): strin
       return `${fence}${lang}\n${code}\n${fence}`;
     }
     case 'bulletList':
-      return serializeList(node, false, false, scope, indent);
+      return serializeList(node, false, false, scope);
     case 'orderedList':
-      return serializeList(node, true, false, scope, indent);
+      return serializeList(node, true, false, scope);
     case 'taskList':
-      return serializeList(node, false, true, scope, indent);
+      return serializeList(node, false, true, scope);
     case 'horizontalRule':
       return '---';
     case 'pageBreak':
