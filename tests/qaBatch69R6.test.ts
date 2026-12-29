@@ -203,7 +203,7 @@ describe('#69 R6', () => {
       '  *KEEPCAP*',
       '',
       `1. ${imageLine}`,
-      '  *KEEPCAP*',
+      '   *KEEPCAP*',
       '',
       `- [ ] ${imageLine}`,
       '  *KEEPCAP*',
