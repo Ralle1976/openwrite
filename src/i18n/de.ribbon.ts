@@ -149,7 +149,7 @@ export const deRibbon = {
   // Clear-all question
   'clearAll.title': 'Alles löschen?',
   'clearAll.body':
-    'Dokument, Titel, Randnoten, Seitenlayout, Aufzeichnung der Änderungen und die Wörter der Schreibprüfung werden aus diesem Browser entfernt, und der Schalter der Aufbewahrung wird ausgeschaltet. Ungespeicherte Änderungen sind verloren.',
+    'Dokument, Titel, Randnoten, Seitenlayout, Aufzeichnung der Änderungen, die Wörter der Schreibprüfung, die Dokumente der Bibliothek und die Datensätze des Serienbriefs werden aus diesem Browser entfernt, und der Schalter der Aufbewahrung wird ausgeschaltet. Ungespeicherte Änderungen sind verloren.',
   'clearAll.confirm': 'Alles löschen',
   'clearAll.cancel': 'Weiterarbeiten',
 

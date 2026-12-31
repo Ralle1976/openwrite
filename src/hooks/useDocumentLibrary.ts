@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { useI18n } from '../i18n/context';
 import { TEMPLATE_KEYS } from '../i18n/templateKeys';
 import {
@@ -69,6 +69,9 @@ export function useDocumentLibrary({
   const [entries, setEntries] = useState<LibraryEntry[]>([]);
   const [activeEntryId, setActiveEntryId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  // Set by Clear All: a load still on its way must not bring the swept
+  // entries back into the list.
+  const forgottenRef = useRef(false);
 
   // The entries load once at the start: behind the keeping switch of the
   // store, so a browser without the keeping answers with an empty library.
@@ -76,7 +79,7 @@ export function useDocumentLibrary({
     let cancelled = false;
     void store.load().then((result) => {
       if (cancelled) return;
-      setEntries(result.value);
+      if (!forgottenRef.current) setEntries(result.value);
       setLoaded(true);
     });
     return () => {
@@ -284,6 +287,16 @@ export function useDocumentLibrary({
     setStatusMessage(t('library.discarded'));
   }, [setStatusMessage, store, t]);
 
+  /**
+   * Clear All: the list in memory goes with the stored array the sweep took.
+   * Nothing is written and no status is set — the click says what it did.
+   */
+  const forgetLibrary = useCallback(() => {
+    forgottenRef.current = true;
+    setEntries([]);
+    setActiveEntryId(null);
+  }, []);
+
   return {
     entries,
     activeEntryId,
@@ -297,6 +310,7 @@ export function useDocumentLibrary({
     duplicateEntry,
     deleteEntry,
     discardLibrary,
+    forgetLibrary,
     exportBundle,
     importBundle,
   };

@@ -10,8 +10,9 @@ interface ClearAllModalProps {
 
 /**
  * The question of Clear All: it names what the click throws away, and the
- * accepted click hands back to the session hook, which empties the browser
- * and resets the session in memory. Cancel leaves everything standing.
+ * accepted click hands back to the shell, which empties the browser and
+ * resets the session — and what stands beside it in memory — through the
+ * session hook. Cancel leaves everything standing.
  */
 export const ClearAllModal: React.FC<ClearAllModalProps> = ({ onClose, onConfirm }) => {
   const { t } = useI18n();

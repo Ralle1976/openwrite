@@ -118,6 +118,7 @@ function proofingOf(overrides: Partial<ProofingController> = {}): ProofingContro
     setSetting: vi.fn(),
     ignore: vi.fn(),
     resetIgnored: vi.fn(),
+    resetAll: vi.fn(),
     addWord: vi.fn(),
     removeWord: vi.fn(),
     importWords: vi.fn(() => 0),

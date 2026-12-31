@@ -53,6 +53,11 @@ export interface ProofingController {
   setSetting: (setting: ProofLanguageSetting) => void;
   ignore: (key: string) => void;
   resetIgnored: () => void;
+  /**
+   * Clear All: the words of the writer go with the stored state the sweep took
+   * and the panel closes. Nothing is written and no status is set.
+   */
+  resetAll: () => void;
   addWord: (word: string) => void;
   removeWord: (word: string) => void;
   /** The words of a dictionary file, merged in; returns how many are new. */
@@ -114,12 +119,15 @@ export function useProofing({
   // Nothing is written before the stored state has been read, or the default
   // would overwrite it.
   const loadedRef = useRef(false);
+  // Set by Clear All: a load still on its way must not bring the swept words
+  // back into the state.
+  const forgottenRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     void store.load().then((result) => {
       if (cancelled) return;
-      setState(normalizeProofingState(result.value));
+      if (!forgottenRef.current) setState(normalizeProofingState(result.value));
       loadedRef.current = true;
     });
     return () => {
@@ -251,6 +259,12 @@ export function useProofing({
     setState((current) => ({ ...current, ignored: [] }));
   }, []);
 
+  const resetAll = useCallback(() => {
+    forgottenRef.current = true;
+    setState({ ...DEFAULT_PROOFING_STATE });
+    setOpen(false);
+  }, []);
+
   const addWord = useCallback((word: string) => {
     setState((current) => ({
       ...current,
@@ -315,6 +329,7 @@ export function useProofing({
     setSetting,
     ignore,
     resetIgnored,
+    resetAll,
     addWord,
     removeWord,
     importWords,

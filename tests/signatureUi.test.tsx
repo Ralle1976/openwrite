@@ -39,6 +39,7 @@ const mockProofing: ProofingController = {
   setSetting: vi.fn(),
   ignore: vi.fn(),
   resetIgnored: vi.fn(),
+  resetAll: vi.fn(),
   applyFix: vi.fn(),
   addWord: vi.fn(),
   removeWord: vi.fn(),

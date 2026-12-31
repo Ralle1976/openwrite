@@ -209,6 +209,9 @@ export const SourcesTab: React.FC<SourcesTabProps> = ({
                   citationCounts.get(`id:${src.id}`) ??
                   citationCounts.get(`key:${src.citationKey.toLowerCase()}`) ??
                   0;
+                // Checked again on the way to the DOM: a source may reach the
+                // list through a path no form has validated.
+                const safeUrl = normalizeSourceUrl(src.url);
                 return (
                   <article key={src.id} className="ow-comment-card ow-reference-card ow-source-card">
                     <div className="ow-comment-card-head">
@@ -242,15 +245,15 @@ export const SourcesTab: React.FC<SourcesTabProps> = ({
                     <div className="ow-source-card-meta">
                       {[src.author, src.year, src.publisher].filter(Boolean).join(' · ')}
                     </div>
-                    {src.url && (
+                    {safeUrl && (
                       <a
                         className="ow-source-card-url"
-                        href={src.url}
+                        href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         <ExternalLink size={11} />
-                        <span>{src.url}</span>
+                        <span>{safeUrl}</span>
                       </a>
                     )}
 

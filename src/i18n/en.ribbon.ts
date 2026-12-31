@@ -149,7 +149,7 @@ export const enRibbon = {
   // Clear-all question
   'clearAll.title': 'Delete everything?',
   'clearAll.body':
-    'The document, its title, the margin notes, the page setup, the recording of the changes and the words of the proofing are removed from this browser, and the switch of the keeping is thrown off. Unsaved changes are lost.',
+    'The document, its title, the margin notes, the page setup, the recording of the changes, the words of the proofing, the documents of the library and the records of the mail merge are removed from this browser, and the switch of the keeping is thrown off. Unsaved changes are lost.',
   'clearAll.confirm': 'Delete everything',
   'clearAll.cancel': 'Keep working',
 

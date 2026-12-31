@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LIBRARY_STORE_KEY } from '../src/core/documentLibrary';
 import { KEEP_SETTING_KEY } from '../src/core/keepSetting';
 import {
   SESSION_CONTENT_KEYS,
@@ -78,6 +79,20 @@ describe('discardStoredSession', () => {
 
     expect(storage.getItem(DOCUMENT_KEY)).toBeNull();
     expect(storage.getItem(KEEP_SETTING_KEY)).toBeNull();
+  });
+
+  it('takes the local storage copy of the library too — where IndexedDB fails, the entries live there', async () => {
+    const storage = createMemoryStorage({
+      [LIBRARY_STORE_KEY]: '[{"id":"entry-1","title":"Kept letter"}]',
+      'openwrite:locale': 'en',
+    });
+    stubWindow(storage);
+
+    await discardStoredSession(true);
+
+    expect(SESSION_CONTENT_KEYS).toContain(LIBRARY_STORE_KEY);
+    expect(storage.getItem(LIBRARY_STORE_KEY)).toBeNull();
+    expect(storage.getItem('openwrite:locale')).toBe('en');
   });
 
   it('resolves where there is no storage and no IndexedDB at all', async () => {

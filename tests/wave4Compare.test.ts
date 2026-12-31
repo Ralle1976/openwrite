@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { computeDiff, parseDocToParagraphs } from '../src/core/docCompare';
+import { compareBlockHtml } from '../src/core/docCompareHtml';
 
 const file = (name: string, content: string) => new File([content], name, { type: 'text/plain' });
 
@@ -63,5 +64,41 @@ describe('Document compare', () => {
       'equal',
       'equal',
     ]);
+  });
+});
+
+describe('Comparison blocks carry the safe inline subset only (#84)', () => {
+  // The hostile parts of a file: an overlay block, event handlers, a link that
+  // would run script, and an image — none of it may reach the modal as markup.
+  const hostile =
+    'Overlay <a href="https://example.org/a" target="_blank" style="color:red">safe</a> and ' +
+    '<a href="javascript:alert(1)" target="_blank">unsafe</a>,<strong>bold</strong> <em>italic</em> ' +
+    '<img src="x" onerror="alert(1)">red';
+  const safe =
+    '<p>Overlay <a href="https://example.org/a" target="_blank" rel="noopener noreferrer">safe</a> and ' +
+    'unsafe,<strong>bold</strong> <em>italic</em> red</p>';
+
+  const block = (html: string) =>
+    new DOMParser().parseFromString(html, 'text/html').body.firstElementChild!;
+
+  it('drops style and every attribute of a block and keeps its marks and checked links', () => {
+    const styled = `<p style="position:fixed;inset:0;z-index:2147483647;background:#fff" onclick="alert(1)" class="ow-x">${hostile}</p>`;
+    expect(compareBlockHtml(block(styled))).toBe(safe);
+  });
+
+  it('keeps text that arrives as markup entities escaped', () => {
+    expect(compareBlockHtml(block('<p>a &lt;script&gt;alert(1)&lt;/script&gt; b</p>'))).toBe(
+      '<p>a &lt;script&gt;alert(1)&lt;/script&gt; b</p>',
+    );
+  });
+
+  it('reads HTML and Markdown files through that serializer', async () => {
+    const html = `<!doctype html><html><body><p style="position:fixed;inset:0" onclick="alert(1)">${hostile}</p></body></html>`;
+    const md = `${hostile}\n`;
+    for (const input of [file('x.html', html), file('x.md', md)]) {
+      const paragraphs = await parseDocToParagraphs(input);
+      expect(paragraphs).toHaveLength(1);
+      expect(paragraphs[0].html).toBe(safe);
+    }
   });
 });

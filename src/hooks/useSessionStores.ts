@@ -1,6 +1,7 @@
 import { useMemo, type Dispatch, type RefObject, type SetStateAction } from 'react';
 import { createLocalSessionStore, type LocalSessionStore } from '../core/sessionStore';
 import { guardSessionDocStore } from '../core/sessionHydration';
+import { sanitizeImportedComments } from '../core/importGuards';
 import {
   DEFAULT_COMMENTS,
   DEFAULT_DOCUMENT_CONTENT,
@@ -24,6 +25,14 @@ export interface SessionStores {
   commentsStore: LocalSessionStore<DocumentComment[]>;
   pageSetupStore: LocalSessionStore<PageSetup>;
   sourcesStore: LocalSessionStore<DocumentSource[]>;
+}
+
+/**
+ * The margin notes a stored session carries, read the way an import reads
+ * them: a note without a usable id falls out, as on every other way in.
+ */
+export function normalizeStoredComments(raw: unknown): DocumentComment[] {
+  return Array.isArray(raw) ? sanitizeImportedComments(raw) : DEFAULT_COMMENTS;
 }
 
 /**
@@ -69,7 +78,7 @@ export function useSessionStores(
       createLocalSessionStore<DocumentComment[]>({
         key: COMMENTS_KEY,
         fallback: DEFAULT_COMMENTS,
-        normalize: (raw) => (Array.isArray(raw) ? (raw as DocumentComment[]) : DEFAULT_COMMENTS),
+        normalize: normalizeStoredComments,
       }),
     [],
   );

@@ -256,7 +256,8 @@ export function useDocumentSession(workbenchState: WorkbenchState): DocumentSess
    * resetting editor can land in it, and the session then resets in memory —
    * the default document, the default title, no margin notes, the default
    * page setup, the recording off and the notice cleared. The switch of the
-   * keeping is thrown off with the click, like the entry it wrote.
+   * keeping is thrown off with the click, like the entry it wrote. The note
+   * draft of the margin goes too: it quotes the text of the document.
    */
   const clearEverything = useCallback(() => {
     setKeepingOn(false);
@@ -272,12 +273,14 @@ export function useDocumentSession(workbenchState: WorkbenchState): DocumentSess
     setPageSetup(DEFAULT_PAGE_SETUP);
     setUnreadable(null);
     setActiveModal(null);
+    workbenchState.setPendingDraft(null);
+    workbenchState.setActiveCommentId(null);
     trackChanges.setTracking(false);
     trackChanges.setAuthor(DEFAULT_TRACK_CHANGES_SESSION.author);
     workbenchState.setStarterDismissed(false);
     workbenchState.setSelectedWords(0);
     setStatusMessage(t('status.clearedEverything'));
-  }, [editor, trackChanges.setTracking, trackChanges.setAuthor, workbenchState.setSelectedWords, workbenchState.setStarterDismissed, t]);
+  }, [editor, trackChanges.setTracking, trackChanges.setAuthor, workbenchState.setPendingDraft, workbenchState.setActiveCommentId, workbenchState.setSelectedWords, workbenchState.setStarterDismissed, t]);
 
   /**
    * Throwing the switch: on, the keeping writes the entry and the session of

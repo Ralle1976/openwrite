@@ -1,6 +1,6 @@
 import type { DocumentSource, TipTapNode } from '../../types/document';
 import { extractPlainText } from '../metrics';
-import { formatBibliographyEntry } from '../sources';
+import { formatBibliographyEntry, normalizeSourceUrl } from '../sources';
 import { PAGE_BREAK_STYLE } from '../odtDocumentStyles';
 import type { ChangeRegistry } from '../odtChanges';
 import { serializeInlineOdt, type OdtNoteRenderer } from '../odtInline';
@@ -35,8 +35,11 @@ export function serializeBibliographyOdt(
   ];
   for (const src of sources) {
     const label = encodeOdfText(formatBibliographyEntry({ ...src, url: '' }));
-    const linkXml = src.url
-      ? ` <text:a xlink:type="simple" xlink:href="${escapeXml(src.url)}" text:style-name="Internet_20_link">${encodeOdfText(src.url)}</text:a>`
+    // Validated here as well as where a source is saved: the export may be
+    // handed a source that no form has checked.
+    const safeUrl = normalizeSourceUrl(src.url);
+    const linkXml = safeUrl
+      ? ` <text:a xlink:type="simple" xlink:href="${escapeXml(safeUrl)}" text:style-name="Internet_20_link">${encodeOdfText(safeUrl)}</text:a>`
       : '';
     chunks.push(`<text:p text:style-name="Text_20_body">${label}${linkXml}</text:p>`);
   }

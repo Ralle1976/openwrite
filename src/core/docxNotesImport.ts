@@ -8,6 +8,7 @@
  * section the editor knows.
  */
 import { decodeHtmlEntities } from './htmlSanitizer';
+import { escapeHtml } from './htmlText';
 import type { FootnoteKind } from './footnotes';
 import { ArchiveLimitError, loadDocumentArchive } from './zipGuards';
 
@@ -151,7 +152,9 @@ function noteParagraphHtml(bodyXml: string): string[] {
     const text = [...p.matchAll(/<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g)]
       .map((m) => m[1])
       .join('');
-    if (text.trim()) blocks.push(`<p>${decodeHtmlEntities(text)}</p>`);
+    // The text is decoded and then escaped again: a note that carries its
+    // tags as literal text (`&lt;div&gt;`) stays text instead of becoming markup.
+    if (text.trim()) blocks.push(`<p>${escapeHtml(decodeHtmlEntities(text))}</p>`);
   }
   return blocks.length > 0 ? blocks : ['<p></p>'];
 }

@@ -109,7 +109,17 @@ export function useShellViewModel({
       onRestartTour: session.restartTour,
       onOpenShortcuts: () => session.setActiveModal('shortcuts'),
       onOpenTemplates: session.openTemplates,
-      onConfirmClearAll: session.clearEverything,
+      // Clear All reaches what stands beside the session in memory too — the
+      // library, the words of the proofing and the records of the mail merge —
+      // so nothing of the cleared session can be opened or written back in
+      // this tab. The resets are silent: the status keeps what the click says.
+      onConfirmClearAll: () => {
+        session.clearEverything();
+        library.forgetLibrary();
+        proofing.resetAll();
+        merge.clearSource();
+        dismissImportNotice();
+      },
     },
   };
 }

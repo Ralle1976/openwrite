@@ -10,7 +10,7 @@ import {
   TRACK_CHANGES_KEY,
 } from './sessionKeys';
 import { KEEP_SETTING_KEY } from './keepSetting';
-import { LIBRARY_DB_NAME } from './documentLibrary';
+import { LIBRARY_DB_NAME, LIBRARY_STORE_KEY } from './documentLibrary';
 import { SESSION_STORE_NAME } from './sessionStore';
 
 /**
@@ -19,7 +19,9 @@ import { SESSION_STORE_NAME } from './sessionStore';
  * The language and the tour flag are preferences without document content,
  * so the discard leaves them standing. The switch of the keeping carries no
  * content either; only Clear All takes it away as well, so that the click
- * leaves the browser with nothing of the session.
+ * leaves the browser with nothing of the session. The library keeps its own
+ * database, but a browser whose IndexedDB fails keeps the array under its key
+ * in the local storage: that copy goes with the sweep.
  */
 export const SESSION_CONTENT_KEYS = [
   DOCUMENT_KEY,
@@ -31,6 +33,7 @@ export const SESSION_CONTENT_KEYS = [
   TRACK_CHANGES_KEY,
   SOURCES_KEY,
   SIGNATURE_VAULT_KEY,
+  LIBRARY_STORE_KEY,
 ];
 
 /** The IndexedDB database every session store writes into. */

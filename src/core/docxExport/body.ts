@@ -14,7 +14,7 @@ import {
 } from 'docx';
 import type { DocumentSource, TipTapNode } from '../../types/document';
 import { extractPlainText } from '../metrics';
-import { docHasBibliographyNode, formatBibliographyEntry } from '../sources';
+import { docHasBibliographyNode, formatBibliographyEntry, normalizeSourceUrl } from '../sources';
 import { extractTocHeadings } from '../toc';
 import { convertImageNode } from '../docxImages';
 import { convertSignatureDocxBlocks } from './signatureBlocks';
@@ -47,13 +47,16 @@ function docxBibliographyParagraphs(sources: readonly DocumentSource[], headingT
   ];
   for (const src of sources) {
     const label = formatBibliographyEntry({ ...src, url: '' });
+    // The URL is validated here and not only where a source is saved: a caller
+    // may hand over a source no form has seen.
+    const safeUrl = normalizeSourceUrl(src.url);
     const runs: Array<TextRun | ExternalHyperlink> = [new TextRun({ text: label })];
-    if (src.url) {
+    if (safeUrl) {
       runs.push(new TextRun({ text: ' ' }));
       runs.push(
         new ExternalHyperlink({
-          link: src.url,
-          children: [new TextRun({ text: src.url, style: 'Hyperlink' })],
+          link: safeUrl,
+          children: [new TextRun({ text: safeUrl, style: 'Hyperlink' })],
         }),
       );
     }

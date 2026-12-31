@@ -6,7 +6,7 @@
 import type { TipTapNode } from '../types/document';
 import { marked } from 'marked';
 import { importHtmlDocument, sanitizeImportedHtml } from './htmlCodec';
-import { escapeHtml } from './htmlText';
+import { compareBlockHtml, nodeToHtml } from './docCompareHtml';
 import { isImportableSidecarDoc, sanitizeSidecarDoc } from './importGuards';
 import { readFrontMatter } from './markdownEscape';
 import { MAX_IMPORT_BYTES, decodeTextPayload } from './textPayload';
@@ -114,7 +114,7 @@ function fromHtml(html: string, onProgress?: (stage: string) => void): DocParagr
     paragraphs.push({
       index: index++,
       text,
-      html: element.outerHTML,
+      html: compareBlockHtml(element),
       nodeType,
       ...(nodeType === 'heading' ? { attrs: { level: Number(tag.slice(1)) } } : {}),
     });
@@ -161,31 +161,6 @@ function getTextContent(node: TipTapNode): string {
     return node.content.map(getTextContent).join('');
   }
   return '';
-}
-
-/** The marks a comparison shows, as the tags they stand for. */
-const MARK_TAGS: Record<string, string> = {
-  bold: 'strong',
-  italic: 'em',
-  underline: 'u',
-  strike: 's',
-  code: 'code',
-};
-
-/** Simple node to HTML conversion for comparison display. */
-function nodeToHtml(node: TipTapNode): string {
-  if (node.type === 'text') {
-    // The text of a stored document is escaped: the comparison renders it.
-    const text = escapeHtml(node.text ?? '');
-    return (node.marks ?? []).reduce(
-      (html, mark) => (MARK_TAGS[mark.type] ? `<${MARK_TAGS[mark.type]}>${html}</${MARK_TAGS[mark.type]}>` : html),
-      text,
-    );
-  }
-
-  const tag = node.type === 'heading' ? `h${node.attrs?.level ?? 1}` : node.type === 'blockquote' ? 'blockquote' : 'p';
-  const content = (node.content ?? []).map(nodeToHtml).join('');
-  return `<${tag}>${content}</${tag}>`;
 }
 
 /** Compute diff between two paragraph arrays using LCS (Longest Common Subsequence). */
