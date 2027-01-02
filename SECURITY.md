@@ -11,6 +11,25 @@ OpenWrite is a **local-first, client-side document processor**. Documents never 
 - **Archive & XML Zip-Bomb Guards**: `src/core/zipGuards.ts` enforces entry count caps, total uncompressed byte limits, and compression ratio guards on `.docx` and `.odt` imports before parsing XML.
 - **Offline Dictionary Integrity**: Built-in `nspell` dictionaries (`en_US`, `de_DE_frami`) are fetched at build time from hash-pinned manifests and served strictly from the application's own origin.
 
+## HTTP Security Headers
+
+The build is static, so the server that delivers it sets the headers. The values live in the repository:
+
+| Header | Value |
+| :--- | :--- |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` |
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY` |
+| `Referrer-Policy` | `no-referrer` |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=(), local-fonts=()` |
+| `Content-Security-Policy` | one for the app, one for `help.html` / `hilfe.html` (their captions are `data:` tracks) |
+
+- **nginx** (the layer of `openwrite.ralle1976.cloud`): [`deploy/nginx/security-headers.conf`](deploy/nginx/security-headers.conf) and [`deploy/nginx/csp-map.conf`](deploy/nginx/csp-map.conf) are the source of truth. nginx does **not** read `_headers`, and a merge does not change the server: the operator copies the two files to it (see [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)).
+- **Hosts that read `_headers`** (Netlify, Cloudflare Pages): [`public/_headers`](public/_headers) mirrors the same values and is copied into `dist/`. It sets the CSP on the pages only (`/`, `index.html`, the help pages), while nginx sends it with every response.
+- `tests/securityHeaders.test.ts` fails when the two disagree on a page or when the policy switches off a feature the app uses (`fullscreen`, clipboard); `npm run proof:headers` walks the built app under both header sets in a browser.
+
+The CSP `<meta>` tag of the build (above) applies on every host on top of these headers.
+
 ## Supported Versions
 
 Security fixes land on the `main` branch and in current releases.

@@ -20,11 +20,13 @@ import { formatSummary, gateStatus } from './gateReport.mjs';
 
 const GATES = [
   { id: 'typecheck', label: 'TypeScript strict check', cmd: 'npx tsc --noEmit', needsBrowser: false },
-  { id: 'tests', label: 'Vitest unit suite', cmd: 'npm test', needsBrowser: false },
+  // The build runs before the tests, as in CI: they compare dist/ with public/.
   { id: 'build', label: 'Production build', cmd: 'npm run build', needsBrowser: false },
+  { id: 'tests', label: 'Vitest unit suite', cmd: 'npm test', needsBrowser: false },
   { id: 'proof:bundle', label: 'Bundle budget gate', cmd: 'npm run proof:bundle', needsBrowser: false },
   { id: 'proof', label: 'Visual proof', cmd: 'npm run proof', needsBrowser: true },
   { id: 'proof:imports', label: 'Import-guard replay proof', cmd: 'npm run proof:imports', needsBrowser: true },
+  { id: 'proof:headers', label: 'Delivery security header proof', cmd: 'npm run proof:headers', needsBrowser: true },
   { id: 'proof:sanitizer', label: 'HTML sanitizer proof', cmd: 'npm run proof:sanitizer', needsBrowser: true },
   { id: 'proof:break', label: 'Page-break replay proof', cmd: 'npm run proof:break', needsBrowser: true },
   { id: 'proof:band', label: 'Header/footer on-page edit proof', cmd: 'npm run proof:band', needsBrowser: true },

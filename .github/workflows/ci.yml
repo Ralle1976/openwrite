@@ -51,6 +51,7 @@ jobs:
         run: npx --yes playwright@1.65.2 install --with-deps chromium
       - run: npm run proof
       - run: npm run proof:imports
+      - run: npm run proof:headers
       - run: npm run proof:sanitizer
       - run: npm run proof:session
       - run: npm run proof:veto

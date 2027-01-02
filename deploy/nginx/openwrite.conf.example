@@ -1,0 +1,17 @@
+# OpenWrite — example server block for the built `dist/` folder.
+# TLS, host name and caching belong to the operator; the two includes are what
+# the app needs. `csp-map.conf` goes to conf.d/ and
+# `security-headers.conf` to snippets/openwrite/, both in the nginx
+# configuration directory.
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    include snippets/openwrite/security-headers.conf;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
