@@ -19,3 +19,6 @@ Echte lokale Pfade (absolut, `/home/…`, `C:\…`, `NVME2M_…`), interne Hostn
 | `qa-export-tables.md` | Export-Round-Trip und Tabellenrechnung (Batch #21–#30) |
 | `qa-reverify-ea0cd3a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #21–#30 (Merge-Commit `ea0cd3a`, PR #43) |
 | `qa-security-batch-69-70.md` | Security-Hardening-Batch #69 & #70 (Sidecar-URL-Sanitizing & Build-CSP) |
+| `qa-batch-71.md` | Nested Ordered Lists: Einrückung nach Marker-Breite & ungenutzter Parameter (`indent`) entfernt (Batch #71) |
+| `qa-batch-79.md` | HTTP-Sicherheitsheader der ausgelieferten Antwort (HSTS, `X-Frame-Options`, `X-Content-Type-Options`) (Batch #79) |
+| `qa-batch-92.md` | Datenschutz-Header der ausgelieferten Antwort (`Referrer-Policy`, `Permissions-Policy`) (Batch #92) |
