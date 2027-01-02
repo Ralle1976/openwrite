@@ -1,0 +1,2743 @@
+{
+  "commit": "e9749c7",
+  "pr": 91,
+  "startedAt": "2027-01-02T15:04:56.991Z",
+  "checks": [
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=false body.bg=rgb(232, 235, 240)"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":300,\"y\":130,\"w\":840,\"h\":640,\"right\":1140,\"bottom\":770}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "tab-quickStart 112x34, tab-features 98x34, tab-shortcuts 104x34, tab-videos 88x34"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x48"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":317,\"y\":242,\"w\":395,\"h\":247.625,\"right\":712,\"bottom\":489.625}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=4"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":4}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=true body.bg=rgb(18, 18, 22)"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":300,\"y\":130,\"w\":840,\"h\":640,\"right\":1140,\"bottom\":770}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "tab-quickStart 112x34, tab-features 98x34, tab-shortcuts 104x34, tab-videos 88x34"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x48"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":317,\"y\":242,\"w\":395,\"h\":247.625,\"right\":712,\"bottom\":489.625}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=4"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":4}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=false body.bg=rgb(232, 235, 240)"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":540,\"y\":220,\"w\":840,\"h\":640,\"right\":1380,\"bottom\":860}"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "tab-quickStart 112x34, tab-features 98x34, tab-shortcuts 104x34, tab-videos 88x34"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x48"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":557,\"y\":332,\"w\":395,\"h\":247.625,\"right\":952,\"bottom\":579.625}"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=4"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":4}"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=false body.bg=rgb(232, 235, 240)"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":16,\"y\":270,\"w\":788,\"h\":640,\"right\":804,\"bottom\":910}"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "min 88x44"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x44"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":33,\"y\":408,\"w\":369,\"h\":231.375,\"right\":402,\"bottom\":639.375}"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=1"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":1}"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=true body.bg=rgb(18, 18, 22)"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":170,\"y\":90,\"w\":840,\"h\":640,\"right\":1010,\"bottom\":730}"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "min 88x44"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x44"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":187,\"y\":228,\"w\":395,\"h\":247.625,\"right\":582,\"bottom\":475.625}"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=1"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":1}"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=false body.bg=rgb(232, 235, 240)"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":16,\"y\":16,\"w\":361,\"h\":820,\"right\":377,\"bottom\":836}"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "min 86x44"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x44"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":33,\"y\":154,\"w\":327,\"h\":205.125,\"right\":360,\"bottom\":359.125}"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=1"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":1}"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=true body.bg=rgb(18, 18, 22)"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":16,\"y\":16,\"w\":361,\"h\":820,\"right\":377,\"bottom\":836}"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "min 86x44"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x44"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":33,\"y\":154,\"w\":327,\"h\":205.125,\"right\":360,\"bottom\":359.125}"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=4"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":4}"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=false body.bg=rgb(232, 235, 240)"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":16,\"y\":16,\"w\":820,\"h\":361,\"right\":836,\"bottom\":377}"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "min 88x44"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x44"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":33,\"y\":154,\"w\":385,\"h\":241.375,\"right\":418,\"bottom\":395.375}"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=4"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":4}"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "fullscreen-attempt",
+      "pass": false,
+      "detail": "{\"ok\":false,\"error\":\"TypeError: Disallowed by permissions policy\"}"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": false,
+      "detail": "{\"fullscreenAllowedByPolicy\":false,\"fullscreenEnabled\":false,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "name": "no-runtime-errors",
+      "pass": false,
+      "detail": "console.error: Permissions policy violation: fullscreen is not allowed in this document."
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "DENY"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "nosniff"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=false body.bg=rgb(232, 235, 240)"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":300,\"y\":130,\"w\":840,\"h\":640,\"right\":1140,\"bottom\":770}"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "tab-quickStart 112x34, tab-features 98x34, tab-shortcuts 104x34, tab-videos 88x34"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x48"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":317,\"y\":242,\"w\":395,\"h\":247.625,\"right\":712,\"bottom\":489.625}"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=1"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": true,
+      "detail": "{\"fullscreenAllowedByPolicy\":true,\"fullscreenEnabled\":true,\"hasControls\":true,\"readyState\":1}"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "fullscreen-attempt",
+      "pass": true,
+      "detail": "{\"ok\":true,\"exit\":true}"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": true,
+      "detail": "{\"fullscreenAllowedByPolicy\":true,\"fullscreenEnabled\":true,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "name": "no-runtime-errors",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "hsts-delivered",
+      "pass": true,
+      "detail": "absent (control: expected absent)"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "xfo-delivered",
+      "pass": true,
+      "detail": "absent (control: expected absent)"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "nosniff-delivered",
+      "pass": true,
+      "detail": "absent (control: expected absent)"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "editor-ready",
+      "pass": true,
+      "detail": "contenteditable"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "color-scheme-applied",
+      "pass": true,
+      "detail": "matchMedia dark=false body.bg=rgb(232, 235, 240)"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "typing-lands-in-editor",
+      "pass": true,
+      "detail": "typed text present"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "no-horizontal-overflow",
+      "pass": true,
+      "detail": "scrollWidth-innerWidth=0"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "dialog-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":300,\"y\":130,\"w\":840,\"h\":640,\"right\":1140,\"bottom\":770}"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "tabs-no-overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "tabs-44px-touch",
+      "pass": true,
+      "detail": "tab-quickStart 112x34, tab-features 98x34, tab-shortcuts 104x34, tab-videos 88x34"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "play-button-44px",
+      "pass": true,
+      "detail": "48x48"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "play-button-hit",
+      "pass": true,
+      "detail": "elementFromPoint hits button=true"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "film-inside-viewport",
+      "pass": true,
+      "detail": "{\"x\":317,\"y\":242,\"w\":395,\"h\":247.625,\"right\":712,\"bottom\":489.625}"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "copy-promises-fullscreen",
+      "pass": true,
+      "detail": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "video-has-controls",
+      "pass": true,
+      "detail": "readyState=4"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "fullscreen-allowed-by-policy",
+      "pass": true,
+      "detail": "{\"fullscreenAllowedByPolicy\":true,\"fullscreenEnabled\":true,\"hasControls\":true,\"readyState\":4}"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "fullscreen-attempt",
+      "pass": true,
+      "detail": "{\"ok\":true,\"exit\":true}"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "escape-closes-help",
+      "pass": true,
+      "detail": "detached"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "offline-help-fullscreen-allowed",
+      "pass": true,
+      "detail": "{\"fullscreenAllowedByPolicy\":true,\"fullscreenEnabled\":true,\"hasControls\":true,\"readyState\":0}"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "no-external-requests",
+      "pass": true,
+      "detail": "17 requests, all same-origin"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "no-csp-violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "no-nosniff-blocks",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "name": "no-runtime-errors",
+      "pass": true,
+      "detail": "0"
+    }
+  ],
+  "screenshots": [
+    "desktop-1440x900-light-editor.png",
+    "desktop-1440x900-light-help-videos.png",
+    "desktop-1440x900-light-help-video-playing.png",
+    "desktop-1440x900-light-offline-help.png",
+    "desktop-1440x900-dark-editor.png",
+    "desktop-1440x900-dark-help-videos.png",
+    "desktop-1440x900-dark-help-video-playing.png",
+    "desktop-1440x900-dark-offline-help.png",
+    "fhd-1920x1080-light-editor.png",
+    "fhd-1920x1080-light-help-videos.png",
+    "fhd-1920x1080-light-help-video-playing.png",
+    "tablet-820x1180-light-editor.png",
+    "tablet-820x1180-light-help-videos.png",
+    "tablet-820x1180-light-help-video-playing.png",
+    "tablet-1180x820-dark-editor.png",
+    "tablet-1180x820-dark-help-videos.png",
+    "tablet-1180x820-dark-help-video-playing.png",
+    "phone-393x852-light-editor.png",
+    "phone-393x852-light-help-videos.png",
+    "phone-393x852-light-help-video-playing.png",
+    "phone-393x852-light-offline-help.png",
+    "phone-393x852-dark-editor.png",
+    "phone-393x852-dark-help-videos.png",
+    "phone-393x852-dark-help-video-playing.png",
+    "phone-393x852-dark-offline-help.png",
+    "phone-852x393-light-editor.png",
+    "phone-852x393-light-help-videos.png",
+    "phone-852x393-light-help-video-playing.png",
+    "nginx-live-desktop-1440x900-light-editor.png",
+    "nginx-live-desktop-1440x900-light-help-videos.png",
+    "nginx-live-desktop-1440x900-light-help-video-playing.png",
+    "nginx-live-desktop-1440x900-light-offline-help.png",
+    "none-desktop-1440x900-light-editor.png",
+    "none-desktop-1440x900-light-help-videos.png",
+    "none-desktop-1440x900-light-help-video-playing.png",
+    "none-desktop-1440x900-light-offline-help.png"
+  ],
+  "runs": [
+    {
+      "run": "headers-file/desktop-1440x900/light",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 4
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 300,
+          "y": 130,
+          "w": 840,
+          "h": 640,
+          "right": 1140,
+          "bottom": 770
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 844,
+          "clientH": 536
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 313,
+            "y": 184,
+            "w": 111.828125,
+            "h": 34,
+            "right": 424.828125,
+            "bottom": 218
+          },
+          {
+            "id": "tab-features",
+            "x": 426.828125,
+            "y": 184,
+            "w": 97.8125,
+            "h": 34,
+            "right": 524.640625,
+            "bottom": 218
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 526.640625,
+            "y": 184,
+            "w": 104.03125,
+            "h": 34,
+            "right": 630.671875,
+            "bottom": 218
+          },
+          {
+            "id": "tab-videos",
+            "x": 632.671875,
+            "y": 184,
+            "w": 88.3125,
+            "h": 34,
+            "right": 720.984375,
+            "bottom": 218
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 490.5,
+          "y": 341.8125,
+          "w": 48,
+          "h": 48,
+          "right": 538.5,
+          "bottom": 389.8125,
+          "hit": true
+        },
+        "film": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 644.265625,
+            "y": 731,
+            "w": 183.796875,
+            "h": 28,
+            "right": 828.0625,
+            "bottom": 759
+          },
+          {
+            "text": "Restart the tour",
+            "x": 836.0625,
+            "y": 731,
+            "w": 105.59375,
+            "h": 28,
+            "right": 941.65625,
+            "bottom": 759
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 949.65625,
+            "y": 731,
+            "w": 173.34375,
+            "h": 28,
+            "right": 1123,
+            "bottom": 759
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "headers-file/desktop-1440x900/dark",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 4
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 300,
+          "y": 130,
+          "w": 840,
+          "h": 640,
+          "right": 1140,
+          "bottom": 770
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 844,
+          "clientH": 536
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 313,
+            "y": 184,
+            "w": 111.828125,
+            "h": 34,
+            "right": 424.828125,
+            "bottom": 218
+          },
+          {
+            "id": "tab-features",
+            "x": 426.828125,
+            "y": 184,
+            "w": 97.8125,
+            "h": 34,
+            "right": 524.640625,
+            "bottom": 218
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 526.640625,
+            "y": 184,
+            "w": 104.03125,
+            "h": 34,
+            "right": 630.671875,
+            "bottom": 218
+          },
+          {
+            "id": "tab-videos",
+            "x": 632.671875,
+            "y": 184,
+            "w": 88.3125,
+            "h": 34,
+            "right": 720.984375,
+            "bottom": 218
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 490.5,
+          "y": 341.8125,
+          "w": 48,
+          "h": 48,
+          "right": 538.5,
+          "bottom": 389.8125,
+          "hit": true
+        },
+        "film": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 644.265625,
+            "y": 731,
+            "w": 183.796875,
+            "h": 28,
+            "right": 828.0625,
+            "bottom": 759
+          },
+          {
+            "text": "Restart the tour",
+            "x": 836.0625,
+            "y": 731,
+            "w": 105.59375,
+            "h": 28,
+            "right": 941.65625,
+            "bottom": 759
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 949.65625,
+            "y": 731,
+            "w": 173.34375,
+            "h": 28,
+            "right": 1123,
+            "bottom": 759
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "headers-file/fhd-1920x1080/light",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 4
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 1920,
+          "vh": 1080
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 540,
+          "y": 220,
+          "w": 840,
+          "h": 640,
+          "right": 1380,
+          "bottom": 860
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 844,
+          "clientH": 536
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 553,
+            "y": 274,
+            "w": 111.828125,
+            "h": 34,
+            "right": 664.828125,
+            "bottom": 308
+          },
+          {
+            "id": "tab-features",
+            "x": 666.828125,
+            "y": 274,
+            "w": 97.8125,
+            "h": 34,
+            "right": 764.640625,
+            "bottom": 308
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 766.640625,
+            "y": 274,
+            "w": 104.03125,
+            "h": 34,
+            "right": 870.671875,
+            "bottom": 308
+          },
+          {
+            "id": "tab-videos",
+            "x": 872.671875,
+            "y": 274,
+            "w": 88.3125,
+            "h": 34,
+            "right": 960.984375,
+            "bottom": 308
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 730.5,
+          "y": 431.8125,
+          "w": 48,
+          "h": 48,
+          "right": 778.5,
+          "bottom": 479.8125,
+          "hit": true
+        },
+        "film": {
+          "x": 557,
+          "y": 332,
+          "w": 395,
+          "h": 247.625,
+          "right": 952,
+          "bottom": 579.625
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 557,
+          "y": 332,
+          "w": 395,
+          "h": 247.625,
+          "right": 952,
+          "bottom": 579.625,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 884.265625,
+            "y": 821,
+            "w": 183.796875,
+            "h": 28,
+            "right": 1068.0625,
+            "bottom": 849
+          },
+          {
+            "text": "Restart the tour",
+            "x": 1076.0625,
+            "y": 821,
+            "w": 105.59375,
+            "h": 28,
+            "right": 1181.65625,
+            "bottom": 849
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 1189.65625,
+            "y": 821,
+            "w": 173.34375,
+            "h": 28,
+            "right": 1363,
+            "bottom": 849
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "headers-file/tablet-820x1180/light",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 1
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 820,
+          "vh": 1180
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 16,
+          "y": 270,
+          "w": 788,
+          "h": 640,
+          "right": 804,
+          "bottom": 910
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 928,
+          "clientH": 504
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 29,
+            "y": 340,
+            "w": 111.828125,
+            "h": 44,
+            "right": 140.828125,
+            "bottom": 384
+          },
+          {
+            "id": "tab-features",
+            "x": 142.828125,
+            "y": 340,
+            "w": 97.8125,
+            "h": 44,
+            "right": 240.640625,
+            "bottom": 384
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 242.640625,
+            "y": 340,
+            "w": 104.03125,
+            "h": 44,
+            "right": 346.671875,
+            "bottom": 384
+          },
+          {
+            "id": "tab-videos",
+            "x": 348.671875,
+            "y": 340,
+            "w": 88.3125,
+            "h": 44,
+            "right": 436.984375,
+            "bottom": 384
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 193.5,
+          "y": 501.6875,
+          "w": 48,
+          "h": 44,
+          "right": 241.5,
+          "bottom": 545.6875,
+          "hit": true
+        },
+        "film": {
+          "x": 33,
+          "y": 408,
+          "w": 369,
+          "h": 231.375,
+          "right": 402,
+          "bottom": 639.375
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 33,
+          "y": 408,
+          "w": 369,
+          "h": 231.375,
+          "right": 402,
+          "bottom": 639.375,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 308.265625,
+            "y": 855,
+            "w": 183.796875,
+            "h": 44,
+            "right": 492.0625,
+            "bottom": 899
+          },
+          {
+            "text": "Restart the tour",
+            "x": 500.0625,
+            "y": 855,
+            "w": 105.59375,
+            "h": 44,
+            "right": 605.65625,
+            "bottom": 899
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 613.65625,
+            "y": 855,
+            "w": 173.34375,
+            "h": 44,
+            "right": 787,
+            "bottom": 899
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "headers-file/tablet-1180x820/dark",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 1
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 1180,
+          "vh": 820
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 170,
+          "y": 90,
+          "w": 840,
+          "h": 640,
+          "right": 1010,
+          "bottom": 730
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 905,
+          "clientH": 504
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 183,
+            "y": 160,
+            "w": 111.828125,
+            "h": 44,
+            "right": 294.828125,
+            "bottom": 204
+          },
+          {
+            "id": "tab-features",
+            "x": 296.828125,
+            "y": 160,
+            "w": 97.8125,
+            "h": 44,
+            "right": 394.640625,
+            "bottom": 204
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 396.640625,
+            "y": 160,
+            "w": 104.03125,
+            "h": 44,
+            "right": 500.671875,
+            "bottom": 204
+          },
+          {
+            "id": "tab-videos",
+            "x": 502.671875,
+            "y": 160,
+            "w": 88.3125,
+            "h": 44,
+            "right": 590.984375,
+            "bottom": 204
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 360.5,
+          "y": 329.8125,
+          "w": 48,
+          "h": 44,
+          "right": 408.5,
+          "bottom": 373.8125,
+          "hit": true
+        },
+        "film": {
+          "x": 187,
+          "y": 228,
+          "w": 395,
+          "h": 247.625,
+          "right": 582,
+          "bottom": 475.625
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 187,
+          "y": 228,
+          "w": 395,
+          "h": 247.625,
+          "right": 582,
+          "bottom": 475.625,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 514.265625,
+            "y": 675,
+            "w": 183.796875,
+            "h": 44,
+            "right": 698.0625,
+            "bottom": 719
+          },
+          {
+            "text": "Restart the tour",
+            "x": 706.0625,
+            "y": 675,
+            "w": 105.59375,
+            "h": 44,
+            "right": 811.65625,
+            "bottom": 719
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 819.65625,
+            "y": 675,
+            "w": 173.34375,
+            "h": 44,
+            "right": 993,
+            "bottom": 719
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "headers-file/phone-393x852/light",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 1
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 393,
+          "vh": 852
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 16,
+          "y": 16,
+          "w": 361,
+          "h": 820,
+          "right": 377,
+          "bottom": 836
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 1606,
+          "clientH": 632
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 21,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 107.25,
+            "bottom": 130
+          },
+          {
+            "id": "tab-features",
+            "x": 109.25,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 195.5,
+            "bottom": 130
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 197.5,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 283.75,
+            "bottom": 130
+          },
+          {
+            "id": "tab-videos",
+            "x": 285.75,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 372,
+            "bottom": 130
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 172.5,
+          "y": 234.5625,
+          "w": 48,
+          "h": 44,
+          "right": 220.5,
+          "bottom": 278.5625,
+          "hit": true
+        },
+        "film": {
+          "x": 33,
+          "y": 154,
+          "w": 327,
+          "h": 205.125,
+          "right": 360,
+          "bottom": 359.125
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 33,
+          "y": 154,
+          "w": 327,
+          "h": 205.125,
+          "right": 360,
+          "bottom": 359.125,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 33,
+            "y": 729,
+            "w": 327,
+            "h": 44,
+            "right": 360,
+            "bottom": 773
+          },
+          {
+            "text": "Restart the tour",
+            "x": 33,
+            "y": 781,
+            "w": 105.59375,
+            "h": 44,
+            "right": 138.59375,
+            "bottom": 825
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 186.65625,
+            "y": 781,
+            "w": 173.34375,
+            "h": 44,
+            "right": 360,
+            "bottom": 825
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "headers-file/phone-393x852/dark",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 4
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 393,
+          "vh": 852
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 16,
+          "y": 16,
+          "w": 361,
+          "h": 820,
+          "right": 377,
+          "bottom": 836
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 1606,
+          "clientH": 632
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 21,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 107.25,
+            "bottom": 130
+          },
+          {
+            "id": "tab-features",
+            "x": 109.25,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 195.5,
+            "bottom": 130
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 197.5,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 283.75,
+            "bottom": 130
+          },
+          {
+            "id": "tab-videos",
+            "x": 285.75,
+            "y": 86,
+            "w": 86.25,
+            "h": 44,
+            "right": 372,
+            "bottom": 130
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 172.5,
+          "y": 234.5625,
+          "w": 48,
+          "h": 44,
+          "right": 220.5,
+          "bottom": 278.5625,
+          "hit": true
+        },
+        "film": {
+          "x": 33,
+          "y": 154,
+          "w": 327,
+          "h": 205.125,
+          "right": 360,
+          "bottom": 359.125
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 33,
+          "y": 154,
+          "w": 327,
+          "h": 205.125,
+          "right": 360,
+          "bottom": 359.125,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 33,
+            "y": 729,
+            "w": 327,
+            "h": 44,
+            "right": 360,
+            "bottom": 773
+          },
+          {
+            "text": "Restart the tour",
+            "x": 33,
+            "y": 781,
+            "w": 105.59375,
+            "h": 44,
+            "right": 138.59375,
+            "bottom": 825
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 186.65625,
+            "y": 781,
+            "w": 173.34375,
+            "h": 44,
+            "right": 360,
+            "bottom": 825
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "headers-file/phone-852x393/light",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": false,
+          "fullscreenEnabled": false,
+          "hasControls": true,
+          "readyState": 4
+        },
+        "attempt": {
+          "ok": false,
+          "error": "TypeError: Disallowed by permissions policy"
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 852,
+          "vh": 393
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 16,
+          "y": 16,
+          "w": 820,
+          "h": 361,
+          "right": 836,
+          "bottom": 377
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 893,
+          "clientH": 225
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 29,
+            "y": 86,
+            "w": 111.828125,
+            "h": 44,
+            "right": 140.828125,
+            "bottom": 130
+          },
+          {
+            "id": "tab-features",
+            "x": 142.828125,
+            "y": 86,
+            "w": 97.8125,
+            "h": 44,
+            "right": 240.640625,
+            "bottom": 130
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 242.640625,
+            "y": 86,
+            "w": 104.03125,
+            "h": 44,
+            "right": 346.671875,
+            "bottom": 130
+          },
+          {
+            "id": "tab-videos",
+            "x": 348.671875,
+            "y": 86,
+            "w": 88.3125,
+            "h": 44,
+            "right": 436.984375,
+            "bottom": 130
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 201.5,
+          "y": 252.6875,
+          "w": 48,
+          "h": 44,
+          "right": 249.5,
+          "bottom": 296.6875,
+          "hit": true
+        },
+        "film": {
+          "x": 33,
+          "y": 154,
+          "w": 385,
+          "h": 241.375,
+          "right": 418,
+          "bottom": 395.375
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 33,
+          "y": 154,
+          "w": 385,
+          "h": 241.375,
+          "right": 418,
+          "bottom": 395.375,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 340.265625,
+            "y": 322,
+            "w": 183.796875,
+            "h": 44,
+            "right": 524.0625,
+            "bottom": 366
+          },
+          {
+            "text": "Restart the tour",
+            "x": 532.0625,
+            "y": 322,
+            "w": 105.59375,
+            "h": 44,
+            "right": 637.65625,
+            "bottom": 366
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 645.65625,
+            "y": 322,
+            "w": 173.34375,
+            "h": 44,
+            "right": 819,
+            "bottom": 366
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "nginx-live/desktop-1440x900/light",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": true,
+          "fullscreenEnabled": true,
+          "hasControls": true,
+          "readyState": 1
+        },
+        "attempt": {
+          "ok": true,
+          "exit": true
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 300,
+          "y": 130,
+          "w": 840,
+          "h": 640,
+          "right": 1140,
+          "bottom": 770
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 844,
+          "clientH": 536
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 313,
+            "y": 184,
+            "w": 111.828125,
+            "h": 34,
+            "right": 424.828125,
+            "bottom": 218
+          },
+          {
+            "id": "tab-features",
+            "x": 426.828125,
+            "y": 184,
+            "w": 97.8125,
+            "h": 34,
+            "right": 524.640625,
+            "bottom": 218
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 526.640625,
+            "y": 184,
+            "w": 104.03125,
+            "h": 34,
+            "right": 630.671875,
+            "bottom": 218
+          },
+          {
+            "id": "tab-videos",
+            "x": 632.671875,
+            "y": 184,
+            "w": 88.3125,
+            "h": 34,
+            "right": 720.984375,
+            "bottom": 218
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 490.5,
+          "y": 341.8125,
+          "w": 48,
+          "h": 48,
+          "right": 538.5,
+          "bottom": 389.8125,
+          "hit": true
+        },
+        "film": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 644.265625,
+            "y": 731,
+            "w": 183.796875,
+            "h": 28,
+            "right": 828.0625,
+            "bottom": 759
+          },
+          {
+            "text": "Restart the tour",
+            "x": 836.0625,
+            "y": 731,
+            "w": 105.59375,
+            "h": 28,
+            "right": 941.65625,
+            "bottom": 759
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 949.65625,
+            "y": 731,
+            "w": 173.34375,
+            "h": 28,
+            "right": 1123,
+            "bottom": 759
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    },
+    {
+      "run": "none/desktop-1440x900/light",
+      "fullscreen": {
+        "signals": {
+          "fullscreenAllowedByPolicy": true,
+          "fullscreenEnabled": true,
+          "hasControls": true,
+          "readyState": 4
+        },
+        "attempt": {
+          "ok": true,
+          "exit": true
+        }
+      },
+      "measure": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "docOverflowX": 0,
+        "dialog": {
+          "x": 300,
+          "y": 130,
+          "w": 840,
+          "h": 640,
+          "right": 1140,
+          "bottom": 770
+        },
+        "dialogInsideViewport": true,
+        "bodyScroll": {
+          "scrollH": 844,
+          "clientH": 536
+        },
+        "tabs": [
+          {
+            "id": "tab-quickStart",
+            "x": 313,
+            "y": 184,
+            "w": 111.828125,
+            "h": 34,
+            "right": 424.828125,
+            "bottom": 218
+          },
+          {
+            "id": "tab-features",
+            "x": 426.828125,
+            "y": 184,
+            "w": 97.8125,
+            "h": 34,
+            "right": 524.640625,
+            "bottom": 218
+          },
+          {
+            "id": "tab-shortcuts",
+            "x": 526.640625,
+            "y": 184,
+            "w": 104.03125,
+            "h": 34,
+            "right": 630.671875,
+            "bottom": 218
+          },
+          {
+            "id": "tab-videos",
+            "x": 632.671875,
+            "y": 184,
+            "w": 88.3125,
+            "h": 34,
+            "right": 720.984375,
+            "bottom": 218
+          }
+        ],
+        "tabOverlaps": [],
+        "play": {
+          "x": 490.5,
+          "y": 341.8125,
+          "w": 48,
+          "h": 48,
+          "right": 538.5,
+          "bottom": 389.8125,
+          "hit": true
+        },
+        "film": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625
+        },
+        "filmInsideViewport": true,
+        "video": {
+          "x": 317,
+          "y": 242,
+          "w": 395,
+          "h": 247.625,
+          "right": 712,
+          "bottom": 489.625,
+          "controls": false
+        },
+        "footerButtons": [
+          {
+            "text": "Browse Examples & Templates",
+            "x": 644.265625,
+            "y": 731,
+            "w": 183.796875,
+            "h": 28,
+            "right": 828.0625,
+            "bottom": 759
+          },
+          {
+            "text": "Restart the tour",
+            "x": 836.0625,
+            "y": 731,
+            "w": 105.59375,
+            "h": 28,
+            "right": 941.65625,
+            "bottom": 759
+          },
+          {
+            "text": "Show all keyboard shortcuts",
+            "x": 949.65625,
+            "y": 731,
+            "w": 173.34375,
+            "h": 28,
+            "right": 1123,
+            "bottom": 759
+          }
+        ],
+        "scrollText": "Silent film with captions, 23 s · Full screen on a large display makes the text readable · The film shows the German app; its captions are in English"
+      }
+    }
+  ],
+  "browser": "159.0.8154.6",
+  "finishedAt": "2027-01-02T15:05:43.589Z",
+  "summary": {
+    "total": 230,
+    "failed": 32
+  }
+}

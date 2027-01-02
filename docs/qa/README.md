@@ -19,3 +19,4 @@ Echte lokale Pfade (absolut, `/home/…`, `C:\…`, `NVME2M_…`), interne Hostn
 | `qa-export-tables.md` | Export-Round-Trip und Tabellenrechnung (Batch #21–#30) |
 | `qa-reverify-ea0cd3a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #21–#30 (Merge-Commit `ea0cd3a`, PR #43) |
 | `qa-security-batch-69-70.md` | Security-Hardening-Batch #69 & #70 (Sidecar-URL-Sanitizing & Build-CSP) |
+| `qa-reverify-e9749c7.md` | Re-Verify & Cross-Audit nach PR #91 (HTTP-Sicherheitsheader, `_headers`, `ws`-Bump; Merge-Commit `e9749c7`) |
