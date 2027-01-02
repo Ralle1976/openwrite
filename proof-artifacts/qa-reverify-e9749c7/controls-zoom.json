@@ -1,0 +1,12 @@
+{
+  "headers-file": {
+    "permissionsPolicy": "fullscreen=(), microphone=(), camera=(), geolocation=(), payment=(), battery=(), localfonts=()",
+    "fullscreenAllowed": false,
+    "fullscreenButton": []
+  },
+  "nginx-live": {
+    "permissionsPolicy": "camera=(), microphone=(), geolocation=()",
+    "fullscreenAllowed": true,
+    "fullscreenButton": []
+  }
+}

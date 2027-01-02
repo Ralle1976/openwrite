@@ -1,0 +1,118 @@
+{
+  "url": "https://openwrite.ralle1976.cloud/help.html",
+  "probedAt": "2027-01-02T15:06:12.448Z",
+  "console": [],
+  "tracks": [
+    {
+      "label": "Record and accept changes",
+      "readyState": 0,
+      "tracks": [
+        {
+          "lang": "de",
+          "mode": "disabled",
+          "cues": null
+        },
+        {
+          "lang": "en",
+          "mode": "showing",
+          "cues": 6
+        }
+      ],
+      "networkState": 1,
+      "error": null
+    },
+    {
+      "label": "Mail merge with a recipient list",
+      "readyState": 0,
+      "tracks": [
+        {
+          "lang": "de",
+          "mode": "disabled",
+          "cues": null
+        },
+        {
+          "lang": "en",
+          "mode": "showing",
+          "cues": 6
+        }
+      ],
+      "networkState": 1,
+      "error": null
+    },
+    {
+      "label": "Columns, watermark and page border",
+      "readyState": 0,
+      "tracks": [
+        {
+          "lang": "de",
+          "mode": "disabled",
+          "cues": null
+        },
+        {
+          "lang": "en",
+          "mode": "showing",
+          "cues": 5
+        }
+      ],
+      "networkState": 1,
+      "error": null
+    },
+    {
+      "label": "Sort a table and calculate a sum",
+      "readyState": 0,
+      "tracks": [
+        {
+          "lang": "de",
+          "mode": "disabled",
+          "cues": null
+        },
+        {
+          "lang": "en",
+          "mode": "showing",
+          "cues": 6
+        }
+      ],
+      "networkState": 1,
+      "error": null
+    }
+  ],
+  "csp": "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; media-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none';",
+  "buildSha": "350a565",
+  "permissionsPolicy": "camera=(), microphone=(), geolocation=()",
+  "trackSrcs": [
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    },
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    },
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    },
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    },
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    },
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    },
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    },
+    {
+      "kind": "captions",
+      "srcHead": "data:text/vtt;base64,V0VCVlRUC"
+    }
+  ],
+  "cspViolations": [],
+  "allConsole": []
+}

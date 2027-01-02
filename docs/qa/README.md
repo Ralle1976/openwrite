@@ -22,3 +22,4 @@ Echte lokale Pfade (absolut, `/home/…`, `C:\…`, `NVME2M_…`), interne Hostn
 | `qa-reverify-034a59a.md` | Re-Verify & Full-Workflow-Audit nach dem Batch #44–#53 (Merge-Commit `034a59a`, PR #55) |
 | `qa-batch-71.md` | Batch #71: Nested ordered lists indent by marker width + drop unused indent param |
 | `qa-reverify-e1b7f2b.md` | Re-Verify & Full-Workflow-Audit nach den Batches #69/#70 & #71 (Merge-Commit `e1b7f2b`, Issues #72–#78) |
+| `qa-reverify-e9749c7.md` | Re-Verify & Cross-Audit nach PR #91 (HTTP-Sicherheitsheader, `_headers`, `ws`-Bump; Merge-Commit `e9749c7`) |
